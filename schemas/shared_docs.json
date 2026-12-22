@@ -1,0 +1,125 @@
+{
+ "schema_id": "shared-docs",
+ "version": "0.4",
+ "owner": "개인 실험",
+ "title": "행정정보 공동이용으로 대체되는(될 수 있는) 제출 서류",
+ "scope": {
+  "sources": [
+   "law"
+  ],
+  "asof": "2026-12-10"
+ },
+ "instructions": "조문이 신청인·기관에게 내게 하는 서류를 서류마다 하나씩 찾고, 원문이 담당 공무원의 행정정보 공동이용 확인(전자정부법 제36조)을 정했는지 표시한다. 등기사항증명서·주민등록표·사업자등록증명·건축물대장처럼 행정기관이 이미 가진 정보면 원문에 없어도 sharing=대체 가능 후보. 서류가 없으면 items=[]. 신청서·신고서·서식(별지 제○호서식) 자체는 doc에 넣지 않는다(첨부 서류만). doc은 서류 이름만 30자 이내. target은 서류를 내는 신청인 기준: 국민·기업이 내면 국민·기업. '○○에 관한 사항', '○○ 실적'처럼 서류에 적을 기재사항은 doc이 아니다(낼 서류 이름만). 신청하는 쪽이 법인·의료기관·사업자 등 민간이면 target=국민·기업. '○○에 관한 사항', '○○ 실적', '○○ 현황'처럼 서류·서·증이 붙지 않은 기재사항은 doc이 아니다.",
+ "fields": {
+  "doc": {
+   "type": "string",
+   "required": true,
+   "desc": "서류 이름 원문 그대로"
+  },
+  "sharing": {
+   "type": "enum",
+   "enum": [
+    "공동이용 확인 명시",
+    "대체 가능 후보",
+    "본인만 낼 수 있음",
+    "불명"
+   ],
+   "required": true,
+   "desc": "공동이용 대체 여부"
+  },
+  "procedure": {
+   "type": "string",
+   "required": false,
+   "desc": "어떤 신청·신고에 내는지 20자 이내"
+  },
+  "target": {
+   "type": "enum",
+   "enum": [
+    "국민·기업",
+    "기관→국민",
+    "기관 간",
+    "혼합·불명"
+   ],
+   "required": true,
+   "desc": "서류를 내는 쪽: 신청인이 국민·기업이면 국민·기업, 기관이 기관에 내면 기관 간"
+  }
+ },
+ "evidence": {
+  "field": "q",
+  "required": true,
+  "rule": "원문에서 그대로 복사한 30~120자",
+  "min_len": 15
+ },
+ "models": {
+  "first": "upstage:solar-mini-4-5",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "note": "Solar Mini 4.5 + g1+g2 가드 비노출 감사 통과(법령 1.00%, 복지로 3.77%)"
+ },
+ "routing": {
+  "first": "upstage:solar-mini-4-5",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "retry_low_jev": false,
+  "budget_usd": 15.0
+ },
+ "judge": {
+  "question": "원문과 '추출' JSON을 비교하라. 판단 기준은 두 가지뿐이다: (1) 각 doc이 원문에서 실제로 내거나 첨부하게 한 서류 이름인가(기재사항·신청서 서식 자체는 아님), (2) sharing이 '공동이용 확인 명시'인 항목은 원문에 행정정보 공동이용·담당 공무원 확인 문구가 실제로 있는가. '대체 가능 후보'는 원문에 공동이용 문구가 없어도 행정기관이 가진 정보(등기·주민등록·대장·증명서 등)이면 맞는 것으로 본다. 둘 다 맞으면 1에 가깝게, 서류를 지어냈거나 명시 여부를 틀렸으면 0에 가깝게.",
+  "threshold": 0.7
+ },
+ "graph": {
+  "org_fields": []
+ },
+ "postrules": [
+  {
+   "type": "drop_if",
+   "field": "doc",
+   "max_len": 30
+  },
+  {
+   "type": "drop_if",
+   "field": "doc",
+   "regex": "(신청서|신고서|서식)$"
+  },
+  {
+   "type": "set_if",
+   "when": [
+    {
+     "field": "target",
+     "equals": "기관 간"
+    },
+    {
+     "field": "q",
+     "regex": "신청인|신고인|민원인|하려는 자|받으려는 자"
+    }
+   ],
+   "set": {
+    "target": "국민·기업"
+   }
+  },
+  {
+   "type": "drop_if",
+   "field": "doc",
+   "regex": "(에 관한 사항|실적|내용)$"
+  },
+  {
+   "type": "set_if",
+   "when": [
+    {
+     "field": "target",
+     "equals": "기관 간"
+    },
+    {
+     "field": "q",
+     "regex": "법인|의료기관|사업자|업자|단체"
+    }
+   ],
+   "set": {
+    "target": "국민·기업"
+   }
+  }
+ ],
+ "model_choice": {
+  "rule": "표본 비노출 교차감사 진성 해로운 오류 H ≤ 5% 통과 시 Solar 전수, 미달 시 Eco 전환",
+  "model": "solar",
+  "solar_test": "법령 1.00%(1/100) · 복지로 3.77%(9/239) 통과 (docs/SCHEMA_BENCHMARKS.md)"
+ }
+}

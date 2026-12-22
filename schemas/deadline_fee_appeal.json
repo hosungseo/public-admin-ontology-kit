@@ -1,0 +1,129 @@
+{
+ "schema_id": "deadline-fee-appeal",
+ "version": "1.0",
+ "owner": "개인 실험",
+ "title": "법령·행정규칙의 절차 기한·수수료·불복절차(이의신청·행정심판)",
+ "scope": {
+  "sources": [
+   "law",
+   "admrul"
+  ],
+  "asof": "2026-12-15"
+ },
+ "instructions": "법령·행정규칙 조문에서 (1) 절차 기한(처리기간·신청/신고기한·제출/보완/납부기한·유효/갱신기간의 일수와 기산점), (2) 수수료(금액·산정기준·면제·감면), (3) 불복절차(이의신청·이의제기·행정심판·심사청구·재심사의 제기 기한·기산점·접수/심리 기관)를 항목으로 추출한다. 한 조문에 기한·수수료·불복이 여러 건 있으면 건마다 항목을 나눈다. 구체적 기한·수수료·불복 규정이 없고 단순 목적·정의·선언만 있으면 {\"items\": []}로 둔다. 원문에 없는 일수·기산점·금액·면제·기관을 추론해 채우지 말고 원문에 없으면 빈 문자열(\"\")로 둔다. 인용 q는 채운 핵심 값(일수·기산점·금액·면제·불복기관 등)을 원문에서 그대로 확인할 수 있도록 한 글자도 바꾸지 않고 20~150자로 복사한다(복수 구간은 ' / '로 연결, 줄임표 금지).",
+ "fields": {
+  "category": {
+   "type": "enum",
+   "enum": [
+    "기한",
+    "수수료",
+    "불복"
+   ],
+   "required": true,
+   "desc": "항목 대분류(절차 기한=기한, 수수료 금액·면제=수수료, 이의신청·행정심판·심사청구·재심사=불복)"
+  },
+  "sub_kind": {
+   "type": "enum",
+   "enum": [
+    "처리기간",
+    "신청·신고기한",
+    "제출·보완·납부기한",
+    "유효·갱신기간",
+    "수수료(금액)",
+    "수수료(면제·감면)",
+    "수수료(위임·기준)",
+    "이의신청",
+    "행정심판",
+    "심사청구·재심사",
+    "기타 불복"
+   ],
+   "required": true,
+   "desc": "세부 유형"
+  },
+  "subject": {
+   "type": "string",
+   "required": true,
+   "desc": "적용 대상 절차·처분·행위(25자 이내, 원문 낱말로)"
+  },
+  "duration": {
+   "type": "string",
+   "required": false,
+   "desc": "기한·일수 원문 그대로(예: 30일 이내, 90일 이내, 14일, 2년). 없으면 빈 문자열"
+  },
+  "start_point": {
+   "type": "string",
+   "required": false,
+   "desc": "기산점 원문 그대로(예: 처분이 있음을 안 날부터, 신청서를 받은 날부터, 사유가 발생한 날부터). 없으면 빈 문자열"
+  },
+  "fee_amount": {
+   "type": "string",
+   "required": false,
+   "desc": "수수료 금액 또는 산정기준 원문 그대로(예: 1만원, 별표 2, 대통령령으로 정하는 수수료). 없으면 빈 문자열"
+  },
+  "fee_exemption": {
+   "type": "string",
+   "required": false,
+   "desc": "수수료 면제·감면 대상 또는 조건 원문 그대로(예: 국가·지방자치단체 면제, 국민기초생활수급자 감면). 없으면 빈 문자열"
+  },
+  "appeal_org": {
+   "type": "string",
+   "required": false,
+   "desc": "불복(이의신청·행정심판 등) 접수·심리 기관 원문 그대로(예: 중앙행정심판위원회, 행정안전부장관, 처분청). 없으면 빈 문자열"
+  },
+  "condition": {
+   "type": "string",
+   "required": false,
+   "desc": "연장·예외·단서 등 부가 조건(30자 이내, 원문에 있을 때만). 없으면 빈 문자열"
+  }
+ },
+ "evidence": {
+  "multi_span": true,
+  "field": "q",
+  "required": true,
+  "rule": "채운 핵심 값(일수·기산점·금액·면제·불복기관 등)을 확인할 수 있도록 원문에서 그대로 복사한 20~150자(복수 구간은 ' / '로 연결)",
+  "min_len": 15
+ },
+ "slot_key": {
+  "mode": "sentence_code",
+  "field": "sub_kind"
+ },
+ "models": {
+  "first": "upstage:solar-mini-4-5",
+  "escalate": "upstage:solar-mini-4-5"
+ },
+ "routing": {
+  "first": "upstage:solar-mini-4-5",
+  "escalate": "upstage:solar-mini-4-5",
+  "retry_low_jev": false,
+  "budget_usd": 15.0
+ },
+ "judge": {
+  "question": "원문과 '추출' JSON을 비교하라. 기한(일수/기산점), 수수료(금액/면제), 불복절차(이의신청·행정심판 기한/기관)가 원문에 실제로 있고 각 칸과 인용 q가 원문과 맞으면 1에 가깝게, 지어냈거나 틀렸으면 0에 가깝게.",
+  "threshold": 0.7
+ },
+ "graph": {
+  "org_fields": [
+   "appeal_org"
+  ]
+ },
+ "proviso_guard": {
+  "keys": [
+   "subject",
+   "duration",
+   "fee_amount",
+   "appeal_org"
+  ]
+ },
+ "postrules": [
+  {
+   "type": "drop_unless",
+   "field": "q",
+   "regex": "이내|까지|기한|기간|일|월|년|즉시|지체 없이|수수료|면제|감면|무료|이의|심판|심사청구|재심사|불복|재결"
+  }
+ ],
+ "graderules": [
+  {
+   "type": "dedupe"
+  }
+ ]
+}

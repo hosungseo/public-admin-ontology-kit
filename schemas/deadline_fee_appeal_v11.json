@@ -1,0 +1,186 @@
+{
+ "name": "deadline_fee_appeal_v11",
+ "schema_id": "deadline-fee-appeal",
+ "version": "1.1",
+ "supersedes": "deadline-fee-appeal@1.0",
+ "owner": "개인 실험",
+ "title": "조례·법령·행정규칙의 절차 기한·수수료·불복절차 (서브쿼트 의무화 v1.1)",
+ "scope": {
+  "sources": [
+   "ordin",
+   "law",
+   "admrul"
+  ],
+  "asof": "2026-12-19"
+ },
+ "instructions": "각 입력 번호(N1, N2 등) 키를 절대 생략하지 말고 모든 번호에 답한다. 조례·법령·행정규칙 조문에서 (1) 절차 기한(처리기간·신청/신고기한·제출/보완/납부기한·유효/갱신기간), (2) 수수료(금액·면제/감면·위임/기준), (3) 불복절차(이의신청·행정심판·심사청구/재심사)를 항목으로 추출한다. [서브쿼트(원문 직결) 의무화 — WRONG_VALUE 원천 차단] ① start_point를 채우면 반드시 원문에서 기산점 구절을 한 글자도 바꾸지 않고 q_start_point에 그대로 복사한다(q_start_point는 반드시 q 안에도 그대로 포함되어야 한다). 원문에 없는 기산점('고지서를 재발행한 때', '보조금을 지원받은 때' 등)을 추론해 채우지 말고, 종료일·만료일이나 작성 기준 시점('매월 말 기준으로') 또는 단순 조건절('~하는 경우')을 기산점으로 오기하지 말며, 원문에 명시적 기산점이 없거나 고정 날짜이면 start_point와 q_start_point를 모두 빈 문자열(\"\")로 둔다. ② duration을 채우면 반드시 해당 기간 구절을 원문 그대로 q_duration에 복사한다(q 안에 포함). ③ fee_amount 또는 fee_exemption을 채우면 반드시 해당 수수료 구절을 원문 그대로 q_fee에 복사한다(q 안에 포함; 면제·감면 각 호 없이 '다음 각 호의 어느 하나에 해당하는 경우' 도입문구만 단독 인용 금지). [복합조문 분리 및 비대상 제외 — WRONG_KIND·NON_TARGET 원천 차단] ① 독촉장 복합기한 분리: 한 문장에 독촉장 발부기한(예: 15일 이내)과 독촉장 납부기한(예: 10일 이내)이 함께 있으면 절대 단일 항목으로 합치지 말고 각각 분리하거나 명확한 납부기한만 별도 항목으로 추출한다. ② 수수료 제외 대상: 전자수입증지·계좌이체 등 납부방식, 분납·분할납부 방법, 수수료 과오납 반환·환불 규정(면제·감면 아님), 대행업자에 대한 수수료 지급, 가산금·연체료·과태료·이행강제금·변상금·과징금·벌금·포상금·장려금·보상금·보조금·징수비용·교부금·부정감면 추징/환수는 수수료가 아니므로 절대 추출하지 않는다. ③ 기한 제외 대상: 매각대금·교환차금 등의 분할납부 허용기간(5년/10년/20년 이내 분납) 및 납부/징수 유예기간, 재신청 금지/제한 기간('5년 이내 재신청 불가'), 실체적 자격·위기 요건 기간('부적합 결정 후 3개월 이내'), 선납·반복 주기('2개월마다', '연 2회'), 임계값 표현('이후/이상/초과/미만'), 체납·미납 요건절('납부하지 아니한 경우'), 공무원 휴가·연가, 위원 임기·회의록·인사청문, 문서 보관·보존기간, 공고·게시 최소기간, 배출·운영 시간대, 착공·대출 상환·융자, 탈퇴·해지 환불 조건 기간은 절대 추출하지 않는다. ④ 대분류·세부유형 정합: category='기한'은 fee_amount·fee_exemption을 비우고 duration을 반드시 채운다. category='수수료'는 duration·start_point를 비우고 fee_amount 또는 fee_exemption을 반드시 채운다. '처리기간'은 행정기관의 발급·교부·고지·환불·지급·통지·결정·처리 및 상급기관·의회 제출 의무에 쓰며(이를 '제출·보완·납부기한'으로 오분류 금지), 임차인·사용자의 물품 반환은 제외한다. '신청·신고기한'은 q 안에 신청·신고·청구·등록·허가 단서가 있을 때만 쓰며(불복·이의신청·행정심판 기한은 '불복' 대분류로 분류), '유효·갱신기간'은 q 안에 유효·갱신·지정·위탁·허가·사용·임대기간 단서가 있을 때만 쓴다. 행정기관장이 직권으로 요구하는 재심사는 민원인 불복절차가 아니므로 제외한다. 구체적 대상 규정이 없으면 {\"items\": []}로 둔다. [원문 인용(q)] q는 채운 모든 칸과 서브쿼트(q_start_point·q_duration·q_fee)를 원문에서 그대로 확인할 수 있도록 한 글자도 바꾸지 않고 15~150자로 복사한다(복수 구간은 ' / '로 연결, 줄임표 금지).",
+ "fields": {
+  "category": {
+   "type": "enum",
+   "enum": [
+    "기한",
+    "수수료",
+    "불복"
+   ],
+   "required": true,
+   "desc": "항목 대분류(절차 기한=기한, 수수료 금액·면제·기준=수수료, 이의신청·행정심판·심사청구/재심사=불복)"
+  },
+  "sub_kind": {
+   "type": "enum",
+   "enum": [
+    "처리기간",
+    "신청·신고기한",
+    "제출·보완·납부기한",
+    "유효·갱신기간",
+    "수수료(금액)",
+    "수수료(면제·감면)",
+    "수수료(위임·기준)",
+    "이의신청",
+    "행정심판",
+    "심사청구·재심사"
+   ],
+   "required": true,
+   "desc": "세부 유형(대분류와 일치해야 함; 모호한 기타 불복 제외)"
+  },
+  "subject": {
+   "type": "string",
+   "required": true,
+   "desc": "적용 대상 절차·처분·행위(25자 이내, q 안의 원문 낱말로)"
+  },
+  "duration": {
+   "type": "string",
+   "required": false,
+   "desc": "기한·일수 원문 그대로(예: 30일 이내, 14일, 2년). 임계값(이후/이상/초과/미만)·주기(연 N회) 금지. category='수수료'이면 반드시 빈 문자열(\"\")"
+  },
+  "q_duration": {
+   "type": "string",
+   "required": false,
+   "desc": "duration을 채웠을 때 필수: duration의 근거 원문 구절을 q 안에서 한 글자도 바꾸지 않고 복사(단일 기간만, 복합 독촉장 합치기 금지). duration이 비어 있으면 빈 문자열(\"\")"
+  },
+  "start_point": {
+   "type": "string",
+   "required": false,
+   "desc": "명시적 기산점 원문 그대로(예: 처분이 있음을 안 날부터, 신청서를 받은 날부터). 추론·종료일·조건절(~경우) 금지. 없으면 빈 문자열(\"\")"
+  },
+  "q_start_point": {
+   "type": "string",
+   "required": false,
+   "desc": "start_point를 채웠을 때 필수: 기산점을 직접 명시하는 원문 구절을 q 안에서 한 글자도 바꾸지 않고 그대로 복사(예: 신청서를 받은 날부터). start_point가 비어 있으면 빈 문자열(\"\")"
+  },
+  "fee_amount": {
+   "type": "string",
+   "required": false,
+   "desc": "수수료 금액 또는 산정기준 원문 그대로(예: 1만원, 별표 2). 납부방식(전자수입증지)·분납·가산금·과태료 금지. category='기한'이면 반드시 빈 문자열(\"\")"
+  },
+  "fee_exemption": {
+   "type": "string",
+   "required": false,
+   "desc": "수수료 면제·감면 대상 또는 조건 원문 그대로(예: 국민기초생활수급자 면제). 대행업자 지급·감경 제외 조항 금지. 없으면 빈 문자열(\"\")"
+  },
+  "q_fee": {
+   "type": "string",
+   "required": false,
+   "desc": "fee_amount 또는 fee_exemption을 채웠을 때 필수: 해당 수수료 금액·기준·면제 근거 구절을 q 안에서 원문 그대로 복사. 둘 다 비어 있으면 빈 문자열(\"\")"
+  },
+  "appeal_org": {
+   "type": "string",
+   "required": false,
+   "desc": "불복 접수·심리 기관 원문 그대로(예: 행정심판위원회, 처분청). 없으면 빈 문자열(\"\")"
+  },
+  "condition": {
+   "type": "string",
+   "required": false,
+   "desc": "연장·예외·단서 등 부가 조건(30자 이내, 원문에 있을 때만). 없으면 빈 문자열(\"\")"
+  }
+ },
+ "evidence": {
+  "multi_span": true,
+  "field": "q",
+  "required": true,
+  "rule": "채운 모든 핵심 값과 서브쿼트(q_start_point·q_duration·q_fee)를 원문에서 그대로 확인할 수 있도록 한 글자도 바꾸지 않고 복사한 15~150자(복수 구간은 ' / '로 연결, 줄임표 금지)",
+  "min_len": 15
+ },
+ "subquotes": {
+  "start_point": {
+   "field": "q_start_point",
+   "required_when_filled": true,
+   "must_be_in_q": true
+  },
+  "duration": {
+   "field": "q_duration",
+   "required_when_filled": true,
+   "must_be_in_q": true
+  },
+  "fee_amount": {
+   "field": "q_fee",
+   "required_when_filled": true,
+   "must_be_in_q": true
+  },
+  "fee_exemption": {
+   "field": "q_fee",
+   "required_when_filled": true,
+   "must_be_in_q": true
+  }
+ },
+ "slot_key": {
+  "mode": "sentence_code",
+  "field": "sub_kind"
+ },
+ "models": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco"
+ },
+ "routing": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "retry_low_jev": false,
+  "budget_usd": 15.0
+ },
+ "judge": {
+  "question": "원문과 '추출' JSON을 비교하라. 기한(일수/명시적 기산점 q_start_point), 수수료(금액/면제 q_fee), 불복절차가 원문에 실제로 있고 비대상(납부방식·분납·가산금·재신청금지·복합독촉장)을 섞지 않았으며 서브쿼트가 원문과 정확히 맞으면 1에 가깝게, 기산점을 추론하거나 유형을 혼동했으면 0에 가깝게.",
+  "threshold": 0.7
+ },
+ "graph": {
+  "org_fields": [
+   "appeal_org"
+  ]
+ },
+ "proviso_guard": {
+  "keys": [
+   "subject",
+   "duration",
+   "fee_amount",
+   "appeal_org"
+  ]
+ },
+ "postrules": [
+  {
+   "type": "drop_unless",
+   "field": "q",
+   "regex": "이내|까지|기한|기간|일|월|년|즉시|지체\\s*없이|수수료|사용료|이용료|면제|감면|무료|이의|심판|심사청구|재심사|불복|재결"
+  },
+  {
+   "type": "drop_if",
+   "field": "q",
+   "regex": "(?:기간|기한)을\\s*붙인\\s*독촉장|독촉장을\\s*(?:발부|발급).*?(?:(?:기간|기한)을\\s*붙인|납부(?:기간|기한))"
+  },
+  {
+   "type": "drop_if",
+   "field": "duration",
+   "regex": "(?:이후|이상|초과|미만|부터|마다)\\s*$|\\d+\\s*년에\\s*\\d+\\s*회|연\\s*\\d+\\s*회|월\\s*\\d+\\s*회|매년\\s*\\d+\\s*회|이내에\\s*\\d+\\s*(?:일|월|개월|년)\\s*이내"
+  },
+  {
+   "type": "drop_if",
+   "field": "fee_amount",
+   "regex": "전자수입증지|수입증지|분납|분할\\s*납부|계좌이체|신용카드|가산금|연체료|과태료|이행강제금|변상금|포상금|징수비용"
+  },
+  {
+   "type": "dedupe"
+  }
+ ],
+ "graderules": [
+  {
+   "type": "dedupe"
+  }
+ ]
+}

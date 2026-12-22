@@ -1,0 +1,107 @@
+{
+ "schema_id": "org_structure",
+ "version": "1.1",
+ "owner": "개인 실험",
+ "title": "직제(조직 규정)의 기구 설치·소속·분장 사무",
+ "scope": {
+  "sources": [
+   "law"
+  ],
+  "filter": {
+   "law_names": [
+    "○○와 그 소속기관 직제",
+    "○○와 그 소속기관 직제 시행규칙"
+   ]
+  },
+  "asof": "2026-12-21"
+ },
+ "instructions": "직제·직제 시행규칙 조문에서 설치되거나 소속이 정해지는 행정기구(실·국·과·팀·담당관·관·본부·센터·소속기관·지방청·세무서·공관·출장소 등)를 항목마다 하나씩 찾는다. 직위(장관·차관·청장·국장·과장·서장 등 사람)는 기구가 아니다(대변인·감사관·○○관·○○담당관 같은 보좌기관은 기구로 본다). parent는 원문이 그 기구를 두는 바로 위 기구 이름이다. '다만, ○○청에는 …을 둔다'처럼 단서 문장이면 parent는 그 ○○청이고 applies_to에도 ○○청을 적는다. 단서 안의 '청장 밑에'는 그 단서 기관의 장이다. 원문에 상위 기구가 드러나지 않으면 parent는 빈 문자열이고 confidence는 확인 필요. 정원·직급·직무등급만 정하는 조문, 기구가 나오지 않는 조문은 items=[].",
+ "fields": {
+  "unit": {
+   "type": "string",
+   "required": true,
+   "desc": "기구 이름 원문 낱말 그대로"
+  },
+  "parent": {
+   "type": "string",
+   "required": false,
+   "desc": "바로 위 기구 이름 원문 낱말 그대로. 기관 본부 직속이면 기관 이름. 모르면 빈 문자열"
+  },
+  "applies_to": {
+   "type": "string",
+   "required": false,
+   "desc": "단서 문장이 적용되는 기관(예: 서울지방국세청). 없으면 빈 문자열"
+  },
+  "unit_type": {
+   "type": "enum",
+   "enum": [
+    "보조기관",
+    "보좌기관",
+    "소속기관",
+    "특별지방행정기관",
+    "하부조직",
+    "출장소",
+    "공관",
+    "기타"
+   ],
+   "required": true,
+   "desc": "기구 유형"
+  },
+  "confidence": {
+   "type": "enum",
+   "enum": [
+    "원문 확정",
+    "추정",
+    "확인 필요"
+   ],
+   "required": true,
+   "desc": "상위 기구를 원문이 직접 정하면 원문 확정, 문맥상 그렇게 보이면 추정, 알 수 없으면 확인 필요"
+  },
+  "basis": {
+   "type": "string",
+   "required": false,
+   "desc": "근거 조·항(예: 제26조제1항). 별표면 별표 번호"
+  },
+  "duties": {
+   "type": "string",
+   "required": false,
+   "desc": "이 조문에 그 기구의 분장 사무가 있으면 '; '로 구분한 30자 이내 요약 최대 5개, 없으면 빈 문자열"
+  }
+ },
+ "evidence": {
+  "field": "q",
+  "required": true,
+  "rule": "그 기구 이름이 들어 있는 부분을 원문에서 그대로, 끊김 없이 복사한 10~200자(목록이 길면 기구 이름 앞뒤만; 중간 생략·말줄임 금지)",
+  "min_len": 10
+ },
+ "guards": {
+  "min_quote_chars": 10,
+  "max_quote_chars": 400,
+  "max_items_per_unit": 80
+ },
+ "models": {
+  "first": "upstage:solar-mini-4-5",
+  "escalate": "upstage:solar-pro4",
+  "note": "직제 태깅은 Solar mini로 먼저 하고 걸린 것만 Solar pro로 다시 한다."
+ },
+ "routing": {
+  "first": "upstage:solar-mini-4-5",
+  "escalate": "upstage:solar-pro4",
+  "retry_low_jev": false,
+  "budget_usd": 4.5
+ },
+ "judge": {
+  "question": "원문과 '추출'을 비교하라. 각 항목의 unit이 원문에 나오는 기구 이름이고, parent가 원문이 그 기구를 두는 바로 위 기구(단서 문장이면 단서 기관)이며, unit_type과 confidence가 원문과 맞으면 1에 가깝게, 직위를 기구로 잡았거나 상위 기구를 지어냈으면 0에 가깝게.",
+  "threshold": 0.7
+ },
+ "graph": {
+  "org_fields": [
+   "parent",
+   "applies_to"
+  ]
+ },
+ "model_choice": {
+  "model": "solar",
+  "note": "표본 감사 전 잠정. 결과는 편집기 규칙을 덮어쓰지 않고 검토 목록에만 쓴다."
+ }
+}

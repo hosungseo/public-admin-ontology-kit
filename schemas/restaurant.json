@@ -1,0 +1,127 @@
+{
+ "schema_id": "biz-restaurant",
+ "version": "0.2",
+ "owner": "개인 실험",
+ "title": "음식점 창업·운영에 걸리는 인허가·신고·과태료",
+ "scope": {
+  "sources": [
+   "law"
+  ],
+  "filter": {
+   "law_names": [
+    "식품위생법(법·령·규칙)",
+    "다중이용업소법(법·령)",
+    "주류 면허법",
+    "옥외광고물법",
+    "국민건강증진법",
+    "부가가치세법",
+    "소방시설법",
+    "하수도법",
+    "폐기물관리법",
+    "원산지표시법"
+   ],
+   "keywords": [
+    "신고",
+    "허가",
+    "과태료",
+    "등록",
+    "인가",
+    "지정"
+   ],
+   "context_words": [
+    "영업",
+    "식품접객",
+    "음식",
+    "다중이용업",
+    "주류",
+    "원산지",
+    "광고물",
+    "금연",
+    "사업자"
+   ]
+  },
+  "asof": "2026-12-10"
+ },
+ "instructions": "일반음식점·휴게음식점을 차리거나 운영하는 사업자에게 걸리는 인허가·신고·의무·과태료만 찾는다. 음식점과 관계없는 업종(분뇨수집업 등)만 다루는 조문이면 items를 빈 배열로 둔다.",
+ "fields": {
+  "kind": {
+   "type": "enum",
+   "enum": [
+    "영업허가",
+    "영업신고",
+    "영업등록",
+    "변경신고",
+    "휴업·폐업신고",
+    "교육이수",
+    "시설·표시 의무",
+    "금지행위",
+    "과태료",
+    "행정처분",
+    "기타"
+   ],
+   "required": true,
+   "desc": "걸리는 일의 종류"
+  },
+  "stage": {
+   "type": "enum",
+   "enum": [
+    "창업 전",
+    "운영 중",
+    "변경·폐업"
+   ],
+   "required": true,
+   "desc": "사업 단계"
+  },
+  "fit": {
+   "type": "enum",
+   "enum": [
+    "음식점 직접",
+    "조건부(규모·업태에 따라)"
+   ],
+   "required": true,
+   "desc": "음식점에 걸리는 정도"
+  },
+  "authority": {
+   "type": "string",
+   "required": false,
+   "desc": "받는 기관. 원문에 없으면 빈 문자열"
+  },
+  "what": {
+   "type": "string",
+   "required": true,
+   "desc": "사업자가 할 일 또는 금지 20자 이내"
+  }
+ },
+ "evidence": {
+  "field": "q",
+  "required": true,
+  "rule": "원문에서 그대로 복사한 30~120자",
+  "min_len": 15
+ },
+ "routing": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "retry_low_jev": false,
+  "budget_usd": 15.0
+ },
+ "judge": {
+  "question": "원문과 '추출' JSON을 비교하라. 추출된 각 항목이 원문에 실제로 정해진 내용이고 종류(kind)와 하는 사람·기관이 원문과 맞으면 1에 가깝게, 원문에 없는 내용을 지어냈거나 종류가 틀렸으면 0에 가깝게.",
+  "threshold": 0.7
+ },
+ "graph": {
+  "org_fields": [
+   "authority"
+  ]
+ },
+ "models": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "note": "오너 결정 2026-12-10: 추출은 eco만. GLM·Qwen4·솔라는 감사 모델 구축 뒤 재검토"
+ },
+ "model_choice": {
+  "rule": "솔라 미니 4.5 표본 100행 → 감사 해로운 오류 ≤5%면 솔라 전수, 아니면 eco (오너 결정 2026-12-10)",
+  "model": "eco",
+  "solar_test": "미시험(오너 결정 전 전수 완료)",
+  "audit": []
+ }
+}

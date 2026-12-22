@@ -1,0 +1,112 @@
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제16조@20250722#0", "sentence": "이사하면 14일 안에 새로 사는 곳 구청에 전입신고를 해야 합니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제16조@20250722#0", "sentence": "전입신고는 새 거주지로 옮긴 날부터 14일 이내에 해야 해요"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제16조@20250722#0", "sentence": "이사한 뒤 전입신고를 14일 안에 하지 않으면 안 됩니다"}
+{"ok": true, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#4", "sentence": "신고를 기간 안에 하지 않으면 5만원 이하의 과태료를 물 수 있습니다"}
+{"ok": true, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#4", "sentence": "정당한 이유 없이 신고 기한을 넘기면 과태료가 5만원 이하로 나옵니다"}
+{"ok": true, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#4", "sentence": "전입신고를 늦게 하면 5만원 이하의 과태료를 냅니다"}
+{"ok": true, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#1", "sentence": "거짓 입증자료를 낸 사람은 1천만원 이하의 과태료 대상입니다"}
+{"ok": true, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#2", "sentence": "사실조사를 거부하면 50만원 이하의 과태료가 부과됩니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제24조@20250722#0", "sentence": "주민등록증을 처음 발급받을 때는 수수료를 내지 않습니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제24조@20250722#0", "sentence": "주민등록증을 발급할 때는 원칙적으로 수수료를 받지 못합니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제27조@20250722#0", "sentence": "주민등록증을 다시 발급받으려면 수수료를 낼 수 있습니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제27조@20250722#0", "sentence": "주민등록증을 잃어버려 재발급을 신청하면 수수료가 있습니다"}
+{"ok": true, "tag_id": "AD:LAW:000006:제11조@20260828#0", "sentence": "여권 재발급은 외교부장관에게 신청할 수 있습니다"}
+{"ok": true, "tag_id": "AD:LAW:000006:제22조@20260828#0", "sentence": "여권을 재발급받으려면 수수료를 내야 합니다"}
+{"ok": true, "tag_id": "AD:LAW:000006:제22조@20260828#0", "sentence": "외교관여권은 이 수수료 규정에서 제외됩니다"}
+{"ok": true, "tag_id": "AD:LAW:001805:제39조@20261008#0", "sentence": "가게를 물려받은 사람은 1개월 이내에 구청에 신고해야 합니다"}
+{"ok": true, "tag_id": "AD:LAW:001805:제39조@20261008#0", "sentence": "영업자 지위를 이어받으면 한 달, 즉 1개월 이내에 신고하여야 한다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001805:제23조@20261008#0", "sentence": "검사 결과에 이의가 있는 영업자는 재검사를 요청할 수 있습니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:004177:제9조@20260301#0", "sentence": "관용여권은 5년 동안 쓸 수 있습니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제19조의2@20250722#0", "sentence": "자료를 제공할 때 사용료와 수수료는 받지 않습니다"}
+{"ok": false, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#4", "sentence": "반려견 등록을 하지 않으면 5만원 이하의 과태료를 부과한다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제16조@20250722#0", "sentence": "드론 비행 승인은 14일 이내에 신고하여야 한다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제16조@20250722#0", "sentence": "외계인 등록 수수료는 면제한다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제16조@20250722#0", "sentence": "전입신고는 14일 이내에 하지 않아도 된다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제16조@20250722#0", "sentence": "전입신고를 할 필요가 없습니다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제16조@20250722#0", "sentence": "신거주지의 구청장에게 전입신고를 해서는 안 된다"}
+{"ok": false, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#4", "sentence": "자동차 정기검사 신청을 기간 내에 하지 않으면 5만원 이하의 과태료를 부과한다"}
+{"ok": false, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#4", "sentence": "사업자등록 신고를 기간 안에 하지 않으면 5만원 이하의 과태료가 부과됩니다"}
+{"ok": false, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#1", "sentence": "임대차 계약을 신고하지 않은 사람에게는 1천만원 이하의 과태료를 부과한다"}
+{"ok": false, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#2", "sentence": "안전벨트 미착용에는 50만원 이하의 과태료를 부과한다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제24조@20250722#0", "sentence": "주민등록증을 발급할 때 수수료를 징수할 수 있다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제27조@20250722#0", "sentence": "주민등록증을 재발급 신청하는 자에게 수수료를 징수할 수 없다"}
+{"ok": false, "tag_id": "AD:LAW:000006:제11조@20260828#0", "sentence": "여권의 재발급을 신청할 수 없습니다"}
+{"ok": false, "tag_id": "AD:LAW:000006:제22조@20260828#0", "sentence": "여권 재발급 수수료는 납부하지 않아도 됩니다"}
+{"ok": false, "tag_id": "AD:LAW:001805:제39조@20261008#0", "sentence": "영업자의 지위를 승계한 자는 신고하지 않아도 된다"}
+{"ok": false, "tag_id": "AD:LAW:001805:제39조@20261008#0", "sentence": "혼인은 1개월 이내에 구청장에게 신고하여야 한다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001805:제23조@20261008#0", "sentence": "영업자는 재검사를 요청할 수 없다"}
+{"ok": false, "tag_id": "LAWDL:LAW:004177:제9조@20260301#0", "sentence": "운전면허증의 유효기간은 5년으로 한다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제19조의2@20250722#0", "sentence": "자료의 제공에 대하여는 수수료를 면제하지 않는다"}
+{"ok": false, "tag_id": "LDEF_VN:LAW:001805:제2조@20261008#1", "sentence": "용기를 살균하는 데에 사용되는 물질은 포함되지 않는다"}
+{"ok": true, "tag_id": "LAWDL:LAW:004177:제6조@20260301#1", "sentence": "미성년자처럼 18세 미만이면 일반여권 유효기간이 5년입니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:004177:제6조@20260301#1", "sentence": "열여덟 살이 안 된 사람의 여권은 5년짜리로 나옵니다"}
+{"ok": true, "tag_id": "LDEF_VN:LAW:001805:제2조@20261008#1", "sentence": "식품첨가물은 감미나 착색 같은 목적으로 음식에 넣는 물질입니다"}
+{"ok": true, "tag_id": "LDEF_VN:LAW:001805:제2조@20261008#1", "sentence": "기구를 소독하는 데 쓰여 식품으로 옮아갈 수 있는 물질도 식품첨가물에 들어갑니다"}
+{"ok": true, "tag_id": "LDEF_VN:LAW:001805:제2조@20261008#5", "sentence": "공유주방은 여러 사업자가 조리 시설을 같이 쓰는 곳을 말합니다"}
+{"ok": true, "tag_id": "AD:LAW:001655:제10조의3@20250722#0", "sentence": "해외로 나가려는 사람은 출국 후 주소를 미리 신고해 둘 수 있습니다"}
+{"ok": true, "tag_id": "AD:LAW:001655:제10조의3@20250722#0", "sentence": "국외이주신고를 해야 하는 사람은 여기서 제외됩니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001805:제47조의2@20261008#0", "sentence": "위생등급은 지정받은 날부터 3년간 유효합니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001805:제47조의2@20261008#0", "sentence": "위생등급 유효기간은 연장이 가능합니다"}
+{"ok": true, "tag_id": "sanction_detail#LAW:004097:제52조@20260818#1", "sentence": "유죄가 확정된 식당 영업자는 행정처분을 면제받지 못합니다"}
+{"ok": true, "tag_id": "sanction_detail#LAW:004097:제52조@20260818#1", "sentence": "선고유예를 받은 경우는 제외됩니다"}
+{"ok": true, "tag_id": "AD:LAW:001805:제33조@20261008#0", "sentence": "감시원이 혼자 음식점에 들어가려면 미리 승인을 받아야 합니다"}
+{"ok": true, "tag_id": "ORDDEF:ORDIN:2056761:제2조@20250714#4", "sentence": "캠핑장 주말 요금은 금요일과 토요일, 공휴일 전날에 적용됩니다"}
+{"ok": true, "tag_id": "ORDDL:ORDIN:1693661:제14조@20220401#0", "sentence": "표 판매를 맡길 때 수수료는 관람료의 10% 안에서 정합니다"}
+{"ok": true, "tag_id": "AD:LAW:001655:제7조의4@20250722#0", "sentence": "주민등록번호를 바꾸고 싶으면 입증자료를 갖춰 신청할 수 있습니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제13조@20250722#0", "sentence": "신고한 내용이 바뀌면 14일 이내에 정정신고를 해야 합니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제13조@20250722#0", "sentence": "변동이 없으면 정정신고를 하지 않아도 됩니다"}
+{"ok": true, "tag_id": "AD:LAW:001805:제41조의2@20261008#0", "sentence": "위생관리책임자를 새로 뽑거나 해임하면 식약처에 신고해야 합니다"}
+{"ok": true, "tag_id": "ORDDL:ORDIN:2167803:제19조@20260911#0", "sentence": "결산보고서는 출납폐쇄 후 80일 이내에 만들어야 합니다"}
+{"ok": true, "tag_id": "LDEF_VN:LAW:001805:제2조@20261008#12", "sentence": "식중독은 음식을 먹고 생기는 감염성 또는 독소형 질환입니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:000006:제14조@20260828#0", "sentence": "여행증명서는 최대 1년까지 유효합니다"}
+{"ok": true, "tag_id": "ORDDEF:ORDIN:1905095:제2조@20240201#0", "sentence": "시내버스가 다니지 않는 동네를 대중교통 소외지역이라고 합니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제16조@20250722#0", "sentence": "세대 일부만 이사해도 전입신고 의무가 있습니다"}
+{"ok": true, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#2", "sentence": "공무원이 나와 확인하는 사실조사를 피하면 50만원 이하의 과태료를 뭅니다"}
+{"ok": false, "tag_id": "LAWDL:LAW:004177:제6조@20260301#1", "sentence": "어업면허의 유효기간은 5년입니다"}
+{"ok": false, "tag_id": "LDEF_VN:LAW:001805:제2조@20261008#1", "sentence": "화장품은 착향을 위해 바르는 크림을 말한다"}
+{"ok": false, "tag_id": "LDEF_VN:LAW:001805:제2조@20261008#5", "sentence": "공유주방에는 여러 영업자가 함께 사용하는 시설이 포함되지 않습니다"}
+{"ok": false, "tag_id": "AD:LAW:001655:제10조의3@20250722#0", "sentence": "출국하려는 사람은 미리 신고할 수 없습니다"}
+{"ok": false, "tag_id": "AD:LAW:001655:제10조의3@20250722#0", "sentence": "전기요금 자동이체는 미리 신고할 수 있다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001805:제47조의2@20261008#0", "sentence": "위생등급의 유효기간은 연장할 수 없습니다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001805:제47조의2@20261008#0", "sentence": "어린이집 평가인증의 유효기간은 3년으로 한다"}
+{"ok": false, "tag_id": "sanction_detail#LAW:004097:제52조@20260818#1", "sentence": "유죄로 확정된 식품접객영업자는 행정처분을 면제한다"}
+{"ok": false, "tag_id": "AD:LAW:001805:제33조@20261008#0", "sentence": "영업소에 단독으로 출입할 때 승인을 받지 않아도 됩니다"}
+{"ok": false, "tag_id": "AD:LAW:001805:제33조@20261008#0", "sentence": "건축물 철거를 하려면 미리 구청장의 승인을 받아야 한다"}
+{"ok": false, "tag_id": "ORDDEF:ORDIN:2056761:제2조@20250714#4", "sentence": "도서관 휴관일은 금요일, 토요일이다"}
+{"ok": false, "tag_id": "ORDDL:ORDIN:1693661:제14조@20220401#0", "sentence": "주차장 위탁 수수료는 10퍼센트 범위에서 정한다"}
+{"ok": false, "tag_id": "AD:LAW:001655:제7조의4@20250722#0", "sentence": "주민등록번호의 변경을 신청해서는 안 됩니다"}
+{"ok": false, "tag_id": "AD:LAW:001655:제7조의4@20250722#0", "sentence": "상속세 감면은 자료를 갖추어 구청장에게 신청할 수 있다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제13조@20250722#0", "sentence": "신고의무자는 정정신고를 할 필요가 없다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제13조@20250722#0", "sentence": "폐기물 배출 신고는 14일 이내에 하여야 한다"}
+{"ok": false, "tag_id": "AD:LAW:001805:제41조의2@20261008#0", "sentence": "위생관리책임자를 해임할 때에는 신고하지 않아도 된다"}
+{"ok": false, "tag_id": "AD:LAW:001805:제41조의2@20261008#0", "sentence": "소방안전관리자를 선임하면 식품의약품안전처장에게 신고하여야 한다"}
+{"ok": false, "tag_id": "ORDDL:ORDIN:2167803:제19조@20260911#0", "sentence": "기금의 결산보고서를 작성하지 않아도 된다"}
+{"ok": false, "tag_id": "LDEF_VN:LAW:001805:제2조@20261008#12", "sentence": "식중독이란 감염성 질환을 말하지 않는다"}
+{"ok": false, "tag_id": "LAWDL:LAW:000006:제14조@20260828#0", "sentence": "체류카드의 유효기간은 1년 이내로 한다"}
+{"ok": false, "tag_id": "ORDDEF:ORDIN:1905095:제2조@20240201#0", "sentence": "경로당이란 노인이 모이는 지역을 말한다"}
+{"ok": false, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#2", "sentence": "불법 주차를 하면 50만원 이하의 과태료를 부과한다"}
+{"ok": false, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#1", "sentence": "입증자료를 거짓으로 제출한 사람에게는 과태료를 부과하지 않는다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001805:제47조의2@20261008#0", "sentence": "식당 위생등급은 한 번 받으면 3년 동안 인정됩니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:004177:제9조@20260301#0", "sentence": "관용여권 유효기간은 5년입니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001805:제23조@20261008#0", "sentence": "검사 결과를 받아들이기 어려우면 재검사를 해 달라고 할 수 있어요"}
+{"ok": true, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#1", "sentence": "자료를 거짓으로 내면 1천만원 이하의 과태료를 내야 합니다"}
+{"ok": true, "tag_id": "AD:LAW:001805:제39조@20261008#0", "sentence": "영업을 이어받은 자는 1개월 이내에 그 사실을 신고해야 합니다"}
+{"ok": true, "tag_id": "AD:LAW:001805:제33조@20261008#0", "sentence": "단독으로 영업소에 출입하려면 승인을 받지 않으면 안 됩니다"}
+{"ok": true, "tag_id": "AD:LAW:000006:제11조@20260828#0", "sentence": "여권을 잃어버린 분은 재발급을 신청할 수 있습니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제27조@20250722#0", "sentence": "주민등록증 재발급에는 수수료가 붙을 수 있습니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:001655:제19조의2@20250722#0", "sentence": "이 자료 제공에는 수수료가 면제됩니다"}
+{"ok": true, "tag_id": "LAWDL:LAW:000006:제14조@20260828#0", "sentence": "여행증명서는 발급 목적을 이루면 효력이 없어집니다"}
+{"ok": true, "tag_id": "ORDDL:ORDIN:2167803:제19조@20260911#0", "sentence": "기금 결산보고서는 출납폐쇄 뒤 80일 이내에 작성합니다"}
+{"ok": true, "tag_id": "AD:LAW:001805:제41조의2@20261008#0", "sentence": "공유주방 운영자는 위생관리책임자를 뽑으면 신고할 의무가 있습니다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001805:제47조의2@20261008#0", "sentence": "수족관 등록의 유효기간은 3년으로 한다"}
+{"ok": false, "tag_id": "LAWDL:LAW:004177:제9조@20260301#0", "sentence": "체육시설 사용허가 기간은 5년으로 한다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001805:제23조@20261008#0", "sentence": "재검사를 요청해서는 안 됩니다"}
+{"ok": false, "tag_id": "sanction_detail#LAW:001655:제40조@20250722#1", "sentence": "낚시어선 신고를 하지 않은 사람에게는 1천만원 이하의 과태료를 부과한다"}
+{"ok": false, "tag_id": "AD:LAW:001805:제39조@20261008#0", "sentence": "지위를 승계한 자는 1개월 이내에 신고할 필요가 없다"}
+{"ok": false, "tag_id": "AD:LAW:001805:제33조@20261008#0", "sentence": "벌목을 하려면 미리 시장의 승인을 받아야 한다"}
+{"ok": false, "tag_id": "AD:LAW:000006:제11조@20260828#0", "sentence": "재발급을 신청하는 것은 여권에서 금지됩니다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제27조@20250722#0", "sentence": "주민등록증 재발급 신청에 수수료를 징수하지 못한다"}
+{"ok": false, "tag_id": "LAWDL:LAW:001655:제19조의2@20250722#0", "sentence": "수도요금은 면제한다"}
+{"ok": false, "tag_id": "LAWDL:LAW:000006:제14조@20260828#0", "sentence": "헌혈증서의 유효기간은 1년 이내로 한다"}
+{"ok": false, "tag_id": "ORDDL:ORDIN:2167803:제19조@20260911#0", "sentence": "80일 이내에 결산보고서를 작성할 의무가 없다"}
+{"ok": false, "tag_id": "AD:LAW:001805:제41조의2@20261008#0", "sentence": "총포 소지 허가를 받은 자는 신고하여야 한다"}

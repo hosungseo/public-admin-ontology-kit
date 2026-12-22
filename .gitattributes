@@ -1,0 +1,3 @@
+# Evidence hashes and quotes are compared byte for byte, so line endings must never be rewritten.
+* -text
+*.gz binary

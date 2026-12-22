@@ -1,0 +1,85 @@
+{
+ "schema_id": "penalty",
+ "version": "0.3",
+ "owner": "개인 실험",
+ "title": "과태료·벌칙 대상 행위와 금액",
+ "scope": {
+  "sources": [
+   "law"
+  ],
+  "asof": "2026-12-10"
+ },
+ "instructions": "'징역 또는 벌금', '징역 또는 금고'처럼 '또는'으로 묶인 형벌은 둘로 나누지 말고 한 항목으로 적는다(sanction=징역 또는 벌금, max_amount에 두 형을 원문대로). 벌칙·과태료 조문에서 처벌 대상 행위와 금액(또는 형량)을 항목마다 하나씩 찾는다. 금액·형량은 원문 문자열 그대로. 다른 조문을 가리키기만 하면(제10조를 위반한 자) act에 그 지시를 그대로 적는다. 처벌 조문이 아니면 items=[].",
+ "fields": {
+  "sanction": {
+   "type": "enum",
+   "enum": [
+    "과태료",
+    "벌금",
+    "징역·금고",
+    "징역 또는 벌금",
+    "금고 또는 벌금",
+    "과징금",
+    "이행강제금",
+    "기타"
+   ],
+   "required": true,
+   "desc": "제재 종류"
+  },
+  "max_amount": {
+   "type": "string",
+   "required": false,
+   "desc": "상한 금액·형량 원문 그대로(예: 300만원 이하). 없으면 빈 문자열"
+  },
+  "act": {
+   "type": "string",
+   "required": true,
+   "desc": "대상 행위 30자 이내"
+  },
+  "cited_article": {
+   "type": "string",
+   "required": false,
+   "desc": "행위가 정해진 조문 지시(예: 제10조제1항). 없으면 빈 문자열"
+  }
+ },
+ "evidence": {
+  "field": "q",
+  "required": true,
+  "rule": "원문에서 그대로 복사한 30~120자",
+  "min_len": 15
+ },
+ "models": {
+  "first": "upstage:solar-mini-4-5",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "note": "비노출 교차감사 진성 H=0.00% 통과 — 기본 Solar Mini 4.5, 보완 에스컬레이션 Eco (docs/SCHEMA_BENCHMARKS.md)"
+ },
+ "routing": {
+  "first": "upstage:solar-mini-4-5",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "retry_low_jev": false,
+  "budget_usd": 15.0
+ },
+ "judge": {
+  "question": "원문과 '추출' JSON을 비교하라. 각 항목의 제재 종류·상한 금액(형량)·대상 행위가 원문과 정확히 맞으면 1에 가깝게, 금액이나 종류가 틀렸거나 지어냈으면 0에 가깝게.",
+  "threshold": 0.7
+ },
+ "graph": {
+  "org_fields": []
+ },
+ "postrules": [
+  {
+   "type": "merge_alternatives",
+   "group_by": "act",
+   "parts": [
+    "징역·금고",
+    "벌금",
+    "금고 또는 벌금"
+   ],
+   "merged": "징역 또는 벌금"
+  }
+ ],
+ "model_choice": {
+  "model": "solar",
+  "note": "Solar Mini 4.5 비노출 교차감사 H=0.00% 통과 (docs/SCHEMA_BENCHMARKS.md 참조)"
+ }
+}

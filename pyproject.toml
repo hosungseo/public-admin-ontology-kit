@@ -1,0 +1,33 @@
+[project]
+name = "public-admin-ontology-kit"
+version = "3.0.0"
+description = "공공행정온톨로지키트 (Public Administration Ontology Kit): full-text search over Korean statutes, ordinances and agency rules, official agency replies, and citation checks over MCP"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0 (code), CC BY 4.0 (data/)" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ontology-guard = "governance.citation_guard:main"
+ontology-certify = "governance.certify:main"
+ontology-serve = "governance.serve:main"
+ontology-source = "governance.source_search:main"
+ontology-replies = "governance.replies:main"
+ontology-rulecheck = "rulecheck.__main__:main"
+ontology-graph = "governance.graph:main"
+ontology-ingest = "governance.ingest:main"
+ontology-digest = "governance.digest_loop:main"
+ontology-schema = "governance.schema_cli:main"
+ontology-bridges = "governance.deterministic_bridges:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["public_admin_ontology_kit", "governance", "tag", "audit", "mcp", "rulecheck"]
+
+[tool.setuptools.package-data]
+rulecheck = ["data/*"]

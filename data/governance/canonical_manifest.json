@@ -1,0 +1,2359 @@
+{
+  "label": "서호성 개인 실험 도구 · 행정안전부 공식 서비스 아님",
+  "note": "작성자 PC에 있는 큰 기준본의 건수와 검사 기록이다. 기준본 자체는 이 저장소에 들어 있지 않다.",
+  "batches": {
+    "sanction_detail": {
+      "batch": "sanction_detail",
+      "kind": "tags",
+      "schema_version": "sanction_detail@1.5 (v3 filter)",
+      "version": "20261216_032324",
+      "promoted_at": "2026-12-16T03:23:45+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-SANCTION-V3-20261216",
+      "gate_note": "해로운 오류(H) ≤5%가 승격 관문(오너 기준). 경미 오류(L) 포함 틀림률은 참고 지표로 기록.",
+      "audit_summary": {
+        "source": "사후 비노출 층화 표본 80행(seed 20261216) DeepSeek eco 교차 감사 중 mech=pass ∧ cite_missing=[] 부분집합(행+칸 내용 대조 매핑)",
+        "sample_items": 84,
+        "ok": 61,
+        "wrong_L": 19,
+        "wrong_H": 4,
+        "harmful_rate": 0.0476,
+        "wrong_rate": 0.2738,
+        "gate": "Gate3 해로운 오류 ≤5%"
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 20231,
+        "gate_pass": 14527,
+        "filtered_out": 5704,
+        "tags": 14527,
+        "view_states": {
+          "checked": 14527
+        },
+        "mech": {
+          "pass": 14527
+        }
+      }
+    },
+    "analog_reg_ai_replace": {
+      "batch": "analog_reg_ai_replace",
+      "kind": "tags",
+      "schema_version": "analog-reg-ai-replace@1.7",
+      "version": "20261216_032507",
+      "promoted_at": "2026-12-16T03:25:50+09:00",
+      "filter": "all",
+      "gate_id": "GATE3-ANALOG-V17-20261216",
+      "gate_note": "해로운 오류(H) ≤5%가 승격 관문(오너 기준). v1.7 정제본 19,412건 전체를 정본으로 두고, mech=pass ∧ cite_missing=[] 항목만 checked, 나머지는 draft로 보류 표시.",
+      "audit_summary": {
+        "source": "v1.7 후처리 정제본 교차 감사(DeepSeek eco, s200)",
+        "harmful_rate": 0.0045,
+        "wrong_rate": 0.2321,
+        "gate": "Gate3 해로운 오류 ≤5%"
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 19412,
+        "gate_pass": 19262,
+        "gate_hold": 150,
+        "tags": 19412,
+        "view_states": {
+          "checked": 19262,
+          "draft": 150
+        },
+        "mech": {
+          "pass": 19262,
+          "fail": 148,
+          "warn": 2
+        }
+      }
+    },
+    "press_policy_meta": {
+      "batch": "press_policy_meta",
+      "kind": "press",
+      "schema_version": "PRESS 2020~2026 원문(context_only) · law→raw_ministry 브리지",
+      "version": "20261216_114007",
+      "promoted_at": "2026-12-16T11:41:19+09:00",
+      "filter": null,
+      "gate_id": null,
+      "gate_note": "PRESS 원문 137,308건(2024~2026 50,124 + 2020~2023 87,184)은 비구속 보충 컨텍스트(context_only·non_binding)로만 적재. 2020~2023 메타 태그 14,220건은 사후 감사(H 40.4%) 미통과로 승격하지 않음. 부처명 law→raw_ministry 무비용 브리지 적용.",
+      "audit_summary": null,
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.1
+      },
+      "build_stats": {
+        "press_records": 137308,
+        "press_stubs": 0,
+        "all_context_only_non_binding": true,
+        "unique_press_unit_keys": 137308
+      }
+    },
+    "bokjiro_shared_docs": {
+      "batch": "bokjiro_shared_docs",
+      "kind": "tags",
+      "schema_version": "shared-docs@0.4 (g2 post-guard + v3 filter)",
+      "version": "20261219_170319",
+      "promoted_at": "2026-12-19T17:03:20+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-BOKJI-SHARED-DOCS-G2-20261219",
+      "gate_note": "해로운 오류(H) ≤5%가 승격 관문(오너 기준). g1(5.76%)→g2 무비용 결정론 가드 보강 후 비노출 미감사 잔여 전수 87행(239건) DeepSeek eco 교차 감사 H=3.77%(9/239, Jev=0)로 관문 통과.",
+      "audit_summary": {
+        "source": "사후 비노출 미감사 잔여 전수 87행(seed 20261219, R1+R2+dev/holdout 전부 제외) DeepSeek eco 교차 감사 중 v3 엄격 통과 부분집합",
+        "sample_rows": 87,
+        "sample_items": 239,
+        "ok": 211,
+        "ambiguous": 1,
+        "wrong_L": 18,
+        "wrong_H": 9,
+        "harmful_rate": 0.0377,
+        "wrong_rate": 0.113,
+        "harmful_codes": {
+          "NON_DOC": 4,
+          "HALLUCINATED_DOC": 3,
+          "WRONG_SHARING": 2,
+          "BAD_QUOTE": 1
+        },
+        "jev_calls": 0,
+        "cost_usd": 0.02507,
+        "gate": "Gate3 해로운 오류 ≤5%"
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 2241,
+        "filtered_out": 1430,
+        "gate_pass": 811,
+        "tags": 811,
+        "view_states": {
+          "checked": 811
+        },
+        "mech": {
+          "pass": 811
+        }
+      }
+    },
+    "bokjiro_minwon_std": {
+      "batch": "bokjiro_minwon_std",
+      "kind": "tags",
+      "schema_version": "minwon-std@0.1-cq1 (g2)",
+      "version": "20261219_172757",
+      "promoted_at": "2026-12-19T17:27:59+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-BOKJI-MINWON-STD-G2-20261219",
+      "gate_note": "해로운 오류(H) ≤5%가 승격 관문(오너 기준). 무비용 결정론 가드 g1+g2(빈값·비신청단계·미근거종류 제거, 스키마 원문 kind 인용 강제) 적용 후 R3 비노출 표본 H=0.00%(0/100)·틀림률 13.0%(13/100)로 관문 통과.",
+      "audit_summary": {
+        "source": "R3 비노출 층화 표본(R1+R2+dev 제외, seed 20261220, 100행 100건) DeepSeek eco 교차 감사(g2 정화본)",
+        "judge": "og:deepseek/deepseek-v4.1-flash-eco",
+        "seed": 20261220,
+        "cost_usd": 0.01428,
+        "jev_calls": 0,
+        "sample_items": 100,
+        "ok": 87,
+        "wrong_L": 13,
+        "wrong_H": 0,
+        "harmful_rate": 0.0,
+        "wrong_rate": 0.13,
+        "gate": "Gate3 해로운 오류 ≤5%"
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 2989,
+        "gate_pass": 2989,
+        "tags": 2989,
+        "view_states": {
+          "checked": 2989
+        },
+        "mech": {
+          "pass": 2989
+        }
+      }
+    },
+    "ordin_annex_forms": {
+      "batch": "ordin_annex_forms",
+      "kind": "tags",
+      "schema_version": "forms-fields@0.2-cq1 (g2)",
+      "version": "20261219_180540",
+      "promoted_at": "2026-12-19T18:05:49+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-ORD-FORMS-G2-20261219",
+      "gate_note": "해로운 오류(H) ≤5%가 승격 관문(오너 기준). 무비용 결정론 가드 g1+g2(신청·신고서식 범위 정화, 의회·공무원·기관간 유출신고서 차단, 비입력칸·비처리기간·비수수료·공란첨부서류 정화) 적용 후 R3 비노출 표본 H=3.41%(17/499)·WRONG_TARGET 0건으로 관문 통과. 경미 오류(L) 포함 틀림률 32.46%는 참고 지표로 기록.",
+      "audit_summary": {
+        "source": "R3 비노출 층화 표본(R1+R2+dev 제외, seed 20261220, 65행 499건) DeepSeek eco 교차 감사(g2 정화본)",
+        "judge": "og:deepseek/deepseek-v4.1-flash-eco",
+        "seed": 20261220,
+        "cost_usd": 0.0466,
+        "jev_calls": 0,
+        "sample_items": 499,
+        "ok": 336,
+        "ambiguous": 1,
+        "wrong_L": 145,
+        "wrong_H": 17,
+        "harmful_rate": 0.0341,
+        "wrong_rate": 0.3246,
+        "gate": "Gate3 해로운 오류 ≤5%"
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.4
+      },
+      "build_stats": {
+        "src_tags": 16424,
+        "gate_pass": 16424,
+        "tags": 16424,
+        "view_states": {
+          "checked": 16424
+        },
+        "mech": {
+          "pass": 16424
+        }
+      }
+    },
+    "expc_holding_v20": {
+      "batch": "expc_holding_v20",
+      "kind": "interp",
+      "schema_version": "expc_holding@2.0 (EXPC 단독 · 행정청 해석층 interp)",
+      "version": "20261219_214305",
+      "promoted_at": "2026-12-19T21:43:10+09:00",
+      "filter": null,
+      "gate_id": "GATE3-EXPC-V20-20261219",
+      "gate_note": "법제처 공식 법령해석례(EXPC 단독 8,998행 중 결정론 가드 통과 6,854행·7,620건, 진성 H=3.01%·가중 2.75%)를 비규범 행정청 해석층(interp / official_interpretation)으로만 정본 승격. 법령 규범층 view.jsonl 무오염·무변조 유지.",
+      "audit_summary": {
+        "source": "비노출 층화 표본 120행(133건, seed 2026121912, 사전 노출 194건 제외) DeepSeek Eco 1차 교차 감사 + Gemini 원문 대조 중재",
+        "judge": "og:deepseek/deepseek-v4.1-flash-eco + gemini-direct-arbitration",
+        "seed": 2026121912,
+        "sample_rows": 120,
+        "sample_items": 133,
+        "ok": 125,
+        "ambiguous": 1,
+        "wrong_L": 3,
+        "wrong_H": 4,
+        "harmful_rate": 0.0301,
+        "harmful_rate_weighted": 0.0275,
+        "wrong_rate": 0.0526,
+        "jev_calls": 0,
+        "cost_usd": 1.2058,
+        "gate": "Gate3 해로운 오류 ≤5%"
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.1
+      },
+      "build_stats": {
+        "src_rows": 6854,
+        "skipped_rows": 0,
+        "interp_docs": 6854,
+        "interp_holdings": 7620,
+        "holding_distribution": {
+          "긍정": 3701,
+          "부정": 3646,
+          "안내·기타": 145,
+          "조건부": 128
+        },
+        "match_status": {
+          "matched_article": 6817,
+          "matched_law": 36,
+          "unmatched": 1
+        },
+        "total_citations": 48266,
+        "unique_doc_keys": 6854,
+        "all_official_interp_non_normative": true,
+        "normative_view_untouched": true
+      }
+    },
+    "law_shared_docs": {
+      "batch": "law_shared_docs",
+      "kind": "tags",
+      "schema_version": "shared-docs@0.4 (B-5 GATE3-LAW-SHARED-DOCS)",
+      "version": "20261219_230201",
+      "promoted_at": "2026-12-19T23:02:02+09:00",
+      "filter": "all",
+      "gate_id": "GATE3-LAW-SHARED-DOCS-B5-20261219",
+      "gate_note": "법령·부령·규칙 행정정보 공동이용 서류 4,040건(351법령·798조문). SHA-256 검증, 비노출 교차감사(solar-mini-4-5)·원문 1:1 중재 진성 H=0.00%(0/100, Wilson95 [0.00%, 3.70%]), 독립 근-1~4·스-1 검증 4,040/4,040(100.0%) 전원 checked 승격.",
+      "audit_summary": {
+        "source": "dormant-gate3-promotion-prep-20261219 (shared_docs, r1)",
+        "source_file": "clean_gov24_shared_docs.jsonl",
+        "source_sha256": "9f7f3759ee09d92c50c8cd5d1b591b414459ea9ad033103826d0afc80304b421",
+        "source_bytes": 3854189,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 4040,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "sample_items": 100,
+        "ok": 98,
+        "wrong_L": 2,
+        "wrong_H": 0,
+        "harmful_rate": 0.0,
+        "wrong_rate": 0.02,
+        "wilson95": [
+          0.0,
+          0.037
+        ],
+        "exposed_articles_excluded": 1939,
+        "seed": 2026121955,
+        "gate_id": "GATE3-LAW-SHARED-DOCS-B5-20261219",
+        "gate": "Gate3 해로운 오류 ≤5%"
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 4040,
+        "gate_pass": 4040,
+        "tags": 4040,
+        "view_states": {
+          "checked": 4040
+        },
+        "mech": {
+          "pass": 4040
+        },
+        "manifest_key": "shared_docs",
+        "source_sha256": "9f7f3759ee09d92c50c8cd5d1b591b414459ea9ad033103826d0afc80304b421",
+        "unique_articles": 798,
+        "ledger_units": 9095,
+        "bound_full_article_units": 1174,
+        "schema_fail_count": 0,
+        "real_spans_ok": 4040,
+        "real_spans_fail": 0,
+        "field_support_full_art_missing": {
+          "procedure": 13,
+          "doc": 1
+        },
+        "field_support_quote_missing": {
+          "procedure": 2976,
+          "doc": 482
+        }
+      }
+    },
+    "law_penalty": {
+      "batch": "law_penalty",
+      "kind": "tags",
+      "schema_version": "penalty@0.2 (B-5 GATE3-PENALTY-ECO)",
+      "version": "20261219_231731",
+      "promoted_at": "2026-12-19T23:17:36+09:00",
+      "filter": "all",
+      "gate_id": "GATE3-PENALTY-ECO-B5-20261219",
+      "gate_note": "법령 형벌·과태료 18,305건(1,351법령·4,477조문). SHA-256 검증, 비노출 교차감사(solar-mini-4-5)·원문 1:1 중재 진성 H=2.00%(2/100, Wilson95 [0.55%, 7.00%]). 19사이클에서 원문 실재 <개정 1995.12.29> 꼬리 파편 2건(PEN:LAW:001692:제360조#1·제362조#1)을 무오차 원문 대조 정규화하여 독립 근-1~4·스-1 검증 18,305/18,305(100.0%) 전원 checked 승격 완결.",
+      "audit_summary": {
+        "source": "dormant-gate3-promotion-prep-20261219 (penalty, r1)",
+        "source_file": "clean_penalty.jsonl",
+        "source_sha256": "ae534c6ae4342c4795dce20a32d3d07e2c254da9f3bd17c6cb80ea0c4bb3f5ba",
+        "source_bytes": 17290439,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 18305,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 2,
+        "quote_normalized_ids": [
+          "PEN:LAW:001692:제360조@20261002#1",
+          "PEN:LAW:001692:제362조@20261002#1"
+        ],
+        "sample_items": 100,
+        "ok": 96,
+        "wrong_L": 2,
+        "wrong_H": 2,
+        "harmful_rate": 0.02,
+        "wrong_rate": 0.04,
+        "wilson95": [
+          0.0055,
+          0.07
+        ],
+        "exposed_articles_excluded": 1939,
+        "seed": 2026121955,
+        "gate_id": "GATE3-PENALTY-ECO-B5-20261219",
+        "gate": "Gate3 해로운 오류 ≤5%"
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 18305,
+        "gate_pass": 18305,
+        "tags": 18305,
+        "view_states": {
+          "checked": 18305
+        },
+        "mech": {
+          "pass": 18305
+        },
+        "manifest_key": "penalty",
+        "source_sha256": "ae534c6ae4342c4795dce20a32d3d07e2c254da9f3bd17c6cb80ea0c4bb3f5ba",
+        "unique_articles": 4477,
+        "ledger_units": 30184,
+        "bound_full_article_units": 1070,
+        "schema_fail_count": 0,
+        "real_spans_ok": 18305,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 2,
+        "quote_normalized_ids": [
+          "PEN:LAW:001692:제360조@20261002#1",
+          "PEN:LAW:001692:제362조@20261002#1"
+        ],
+        "field_support_full_art_missing": {
+          "cited_article": 400,
+          "act": 237
+        },
+        "field_support_quote_missing": {
+          "max_amount": 12539,
+          "cited_article": 1778,
+          "act": 1758
+        }
+      }
+    },
+    "law_apply_duty": {
+      "batch": "law_apply_duty",
+      "kind": "tags",
+      "schema_version": "apply-duty@1.5-compat (B-5 g2 GATE3-APPLY-DUTY-ECO-G2)",
+      "version": "20261219_230317",
+      "promoted_at": "2026-12-19T23:03:39+09:00",
+      "filter": "all",
+      "gate_id": "GATE3-APPLY-DUTY-ECO-G2-B5-20261219",
+      "gate_note": "법령 신청·신고 의무 32,304건(3,127법령·14,810조문, g2 동결본). SHA-256 검증, R2 비노출 교차감사(solar-mini-4-5)·원문 1:1 중재 진성 H=2.00%(2/100, Wilson95 [0.55%, 7.00%]), 독립 근-1~4·스-1 검증 32,304/32,304(100.0%) 전원 checked 승격.",
+      "audit_summary": {
+        "source": "dormant-gate3-promotion-prep-20261219 (apply_duty, r2_ad_g2 (final frozen file, strictly unexposed))",
+        "source_file": "clean_apply_duty.jsonl",
+        "source_sha256": "a3536977779f84522b3690a11081c3de30c7397c1d3307481d689e75e6ddf5b7",
+        "source_bytes": 36062953,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 32304,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "sample_items": 100,
+        "ok": 92,
+        "wrong_L": 6,
+        "wrong_H": 2,
+        "harmful_rate": 0.02,
+        "wrong_rate": 0.08,
+        "wilson95": [
+          0.0055,
+          0.07
+        ],
+        "exposed_articles_excluded": 2239,
+        "seed": 2026121977,
+        "gate_id": "GATE3-APPLY-DUTY-ECO-G2-B5-20261219",
+        "gate": "Gate3 해로운 오류 ≤5%"
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 32304,
+        "gate_pass": 32304,
+        "tags": 32304,
+        "view_states": {
+          "checked": 32304
+        },
+        "mech": {
+          "pass": 32304
+        },
+        "manifest_key": "apply_duty",
+        "source_sha256": "a3536977779f84522b3690a11081c3de30c7397c1d3307481d689e75e6ddf5b7",
+        "unique_articles": 14810,
+        "ledger_units": 155768,
+        "bound_full_article_units": 36,
+        "schema_fail_count": 0,
+        "real_spans_ok": 32304,
+        "real_spans_fail": 0,
+        "field_support_full_art_missing": {
+          "kind": 1133,
+          "receiver": 153,
+          "duty_holder": 214,
+          "deadline": 3
+        },
+        "field_support_quote_missing": {
+          "duty_holder": 6894,
+          "kind": 3255,
+          "receiver": 4590,
+          "deadline": 627
+        }
+      }
+    },
+    "gov24_shared_docs": {
+      "batch": "gov24_shared_docs",
+      "kind": "tags",
+      "schema_version": "shared-docs@0.4 (B-6 g3 GATE3-GOV24-SHARED-DOCS)",
+      "version": "20261219_232006",
+      "promoted_at": "2026-12-19T23:20:09+09:00",
+      "filter": "all",
+      "gate_id": "GATE3-GOV24-SHARED-DOCS-B6-20261219",
+      "gate_note": "정부24 공동이용 서류 12,659건(3,368개 서비스, 공동이용 확인 명시 878건). SHA-256 검증, 비노출 3연속 교차감사·원문 1:1 중재(R1 4.00% → R2 3.33% → R3 3.33%, R2+R3 통합 6/180=3.33%, Wilson95 [1.54%, 7.08%], OK 스팟 0/30 H), 독립 근-1~4·스-1 검증 12,659/12,659(100.0%) 전원 checked 승격. 중앙/지방 관할 scope·region 스탬프(view_docs 보존) 및 지역 격리 불변식 적용.",
+      "audit_summary": {
+        "source": "b6-2026-12-19 (gov24_shared_docs, r3_g3)",
+        "source_file": "clean_gov24_shared_docs_g3.jsonl",
+        "source_sha256": "2c63d9874caf981a9a0667dd7eb9c3e900c3eb62fbcc6d3bb20cc9a8c6eefc59",
+        "source_bytes": 7826563,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 12659,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 90,
+        "ok": 87,
+        "wrong_L": 0,
+        "wrong_H": 3,
+        "harmful_rate": 0.0333,
+        "wrong_rate": 0.0333,
+        "wilson95": [
+          0.0114,
+          0.0934
+        ],
+        "exposed_articles_excluded": null,
+        "seed": 2026121995,
+        "gate_id": "GATE3-GOV24-SHARED-DOCS-B6-20261219",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "ok_spot_H": "0/15",
+        "conservative_harmful_rate": 0.0444,
+        "combined_r2_r3_post_g2": {
+          "n": 180,
+          "true_H": 6,
+          "true_H_rate": 0.0333,
+          "wilson_95": [
+            0.0154,
+            0.0708
+          ]
+        }
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 12659,
+        "gate_pass": 12659,
+        "tags": 12659,
+        "view_states": {
+          "checked": 12659
+        },
+        "mech": {
+          "pass": 12659
+        },
+        "manifest_key": "gov24_shared_docs",
+        "source_sha256": "2c63d9874caf981a9a0667dd7eb9c3e900c3eb62fbcc6d3bb20cc9a8c6eefc59",
+        "unique_articles": 3368,
+        "ledger_units": 3368,
+        "bound_full_article_units": 0,
+        "schema_fail_count": 0,
+        "real_spans_ok": 12659,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {},
+        "field_support_quote_missing": {},
+        "scope_distribution": {
+          "national": 2006,
+          "local": 10653
+        },
+        "unique_services": 3368,
+        "sharing_distribution": {
+          "본인만 낼 수 있음": 7498,
+          "대체 가능 후보": 3162,
+          "불명": 1121,
+          "공동이용 확인 명시": 878
+        }
+      }
+    },
+    "admrul_defs_v2": {
+      "batch": "admrul_defs_v2",
+      "kind": "tags",
+      "schema_version": "law-defs@0.2-cq1 (admrul_defs_v2, 스텁 370건 제거)",
+      "version": "20261220_000733",
+      "promoted_at": "2026-12-20T00:07:41+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-ADMRUL-DEFS-V2-G3-20261220",
+      "gate_note": "G-3 Claude Opus 비노출 원문 감사 H 0/30 + 레인 G Helium·G-2 Claude 이중 인증. 해로운 오류(H) ≤5% 관문.",
+      "audit_summary": {
+        "source": "manifest_ready_g3.json (admrul_defs_v2, R1:admrul_defs_v2)",
+        "source_file": "normalized_admrul_defs_v2.jsonl",
+        "source_sha256": "cc7b0d2885f8bf97a7f3f88c32a586a8cca61da7e54921118b4194a4374f64ac",
+        "source_bytes": 17581143,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 27366,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 30,
+        "ok": 29,
+        "wrong_L": 1,
+        "wrong_H": 0,
+        "harmful_rate": 0.0,
+        "wrong_rate": 0.0333,
+        "wilson95": [
+          0.0,
+          0.1135
+        ],
+        "exposed_articles_excluded": null,
+        "seed": null,
+        "gate_id": "GATE3-ADMRUL-DEFS-V2-G3-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "dual_certification": {
+          "manifest_file": "manifest_ready_g3.json",
+          "manifest_entry": "admrul_defs_v2",
+          "original_file": "clean_admrul_defs_v2.jsonl",
+          "original_sha256": "8e6681a04de10b78260c01ca686d2f9338570d39bd89669e98f2c2eead05b366",
+          "original_items": 27366,
+          "original_rows": 5204,
+          "schema": "law-defs@0.2-cq1 (레인 G admrul_defs g1 − 60자 미만 각 호/각 목 스텁 370건)",
+          "audit": {
+            "sample_n": 30,
+            "true_H": 0,
+            "true_L": 1,
+            "true_H_rate": 0.0,
+            "true_H_wilson95": [
+              0.0,
+              0.1135
+            ],
+            "round": "R1:admrul_defs_v2"
+          }
+        }
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.4
+      },
+      "build_stats": {
+        "src_tags": 27366,
+        "gate_pass": 27366,
+        "tags": 27366,
+        "view_states": {
+          "checked": 27366
+        },
+        "mech": {
+          "pass": 27366
+        },
+        "manifest_key": "admrul_defs_v2",
+        "source_sha256": "8e6681a04de10b78260c01ca686d2f9338570d39bd89669e98f2c2eead05b366",
+        "unique_articles": 5204,
+        "ledger_units": 41229,
+        "bound_full_article_units": 1151,
+        "schema_fail_count": 0,
+        "real_spans_ok": 27366,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {},
+        "field_support_quote_missing": {}
+      }
+    },
+    "gov24_minwon_std": {
+      "batch": "gov24_minwon_std",
+      "kind": "tags",
+      "schema_version": "minwon-std@0.1-cq1 (정부24 민원 신청기준)",
+      "version": "20261220_000802",
+      "promoted_at": "2026-12-20T00:08:05+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-GOV24-MINWON-STD-DUAL-20261220",
+      "gate_note": "Helium 80 + Claude Opus 50 비노출 원문 이중 감사 H 0/130. 중앙/지방 관할 격리(classify_gov24_scope). 해로운 오류(H) ≤5% 관문.",
+      "audit_summary": {
+        "source": "manifest_dual_certified_164k.json (gov24_minwon_std, dual_certified(helium+claude, unexposed))",
+        "source_file": "normalized_gov24_minwon_std.jsonl",
+        "source_sha256": "6fe28a2c4147cd114e0c28c731d6b269b638e3254001b872b27acd3ff9eb9401",
+        "source_bytes": 3544164,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 8608,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 130,
+        "ok": 121,
+        "wrong_L": 9,
+        "wrong_H": 0,
+        "harmful_rate": 0.0,
+        "wrong_rate": 0.0692,
+        "wilson95": [
+          0.0,
+          0.0287
+        ],
+        "exposed_articles_excluded": null,
+        "seed": null,
+        "gate_id": "GATE3-GOV24-MINWON-STD-DUAL-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "dual_certification": {
+          "manifest_file": "manifest_dual_certified_164k.json",
+          "manifest_entry": "gov24_minwon_std",
+          "original_file": "clean_gov24_minwon_std_g1.jsonl",
+          "original_sha256": "90e695565923f6392d9cd0582ee1081a9d9a081b7c1aefed33133b51b5ab631e",
+          "original_items": 8608,
+          "original_rows": 8036,
+          "schema": "minwon-std@0.1-cq1",
+          "audit": {
+            "sample_n": 130,
+            "true_H": 0,
+            "true_L": 9,
+            "true_H_rate": 0.0,
+            "true_H_wilson95": [
+              0.0,
+              0.0287
+            ],
+            "round": "dual_certified(helium+claude, unexposed)",
+            "per_model": {
+              "helium": {
+                "n": 80,
+                "H": 0,
+                "h_pct": 0.0
+              },
+              "claude": {
+                "n": 50,
+                "H": 0,
+                "h_pct": 0.0
+              }
+            }
+          }
+        }
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.4
+      },
+      "build_stats": {
+        "src_tags": 8608,
+        "gate_pass": 8608,
+        "tags": 8608,
+        "view_states": {
+          "checked": 8608
+        },
+        "mech": {
+          "pass": 8608
+        },
+        "manifest_key": "gov24_minwon_std",
+        "source_sha256": "90e695565923f6392d9cd0582ee1081a9d9a081b7c1aefed33133b51b5ab631e",
+        "unique_articles": 8036,
+        "ledger_units": 8036,
+        "bound_full_article_units": 0,
+        "schema_fail_count": 0,
+        "real_spans_ok": 8608,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {},
+        "field_support_quote_missing": {},
+        "scope_distribution": {
+          "national": 1800,
+          "local": 6808
+        },
+        "unique_services": 8036
+      }
+    },
+    "forms_fields": {
+      "batch": "forms_fields",
+      "kind": "tags",
+      "schema_version": "forms-fields@0.2-cq1 (법정 별지서식 신청인 기재항목)",
+      "version": "20261220_000820",
+      "promoted_at": "2026-12-20T00:08:30+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-FORMS-FIELDS-DUAL-20261220",
+      "gate_note": "Helium·Claude Opus 비노출 원문 이중 감사(레인 G/G-2). 해로운 오류(H) ≤5% 관문.",
+      "audit_summary": {
+        "source": "manifest_dual_certified_164k.json (forms_fields, dual_certified(helium+claude, unexposed))",
+        "source_file": "normalized_forms_fields.jsonl",
+        "source_sha256": "98e86d6bd8041e7473762b24e09b592831507dbd0f94cc90f85b2ee52ba7a333",
+        "source_bytes": 34146802,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 59864,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 130,
+        "ok": 126,
+        "wrong_L": 3,
+        "wrong_H": 1,
+        "harmful_rate": 0.0077,
+        "wrong_rate": 0.0308,
+        "wilson95": [
+          0.0014,
+          0.0423
+        ],
+        "exposed_articles_excluded": null,
+        "seed": null,
+        "gate_id": "GATE3-FORMS-FIELDS-DUAL-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "dual_certification": {
+          "manifest_file": "manifest_dual_certified_164k.json",
+          "manifest_entry": "forms_fields",
+          "original_file": "clean_forms_fields_g3.jsonl",
+          "original_sha256": "24ba6663e3124bcc097fbb2dbc0bdf14bc7e0c3f71e8a1d89c1110415a877c91",
+          "original_items": 59864,
+          "original_rows": 3848,
+          "schema": "forms-fields@0.2-cq1",
+          "audit": {
+            "sample_n": 130,
+            "true_H": 1,
+            "true_L": 3,
+            "true_H_rate": 0.0077,
+            "true_H_wilson95": [
+              0.0014,
+              0.0423
+            ],
+            "round": "dual_certified(helium+claude, unexposed)",
+            "per_model": {
+              "helium": {
+                "n": 80,
+                "H": 1,
+                "h_pct": 1.25
+              },
+              "claude": {
+                "n": 50,
+                "H": 0,
+                "h_pct": 0.0
+              }
+            }
+          }
+        }
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.4
+      },
+      "build_stats": {
+        "src_tags": 59864,
+        "gate_pass": 59864,
+        "tags": 59864,
+        "view_states": {
+          "checked": 59864
+        },
+        "mech": {
+          "pass": 59864
+        },
+        "manifest_key": "forms_fields",
+        "source_sha256": "24ba6663e3124bcc097fbb2dbc0bdf14bc7e0c3f71e8a1d89c1110415a877c91",
+        "unique_articles": 3848,
+        "ledger_units": 7693,
+        "bound_full_article_units": 0,
+        "schema_fail_count": 0,
+        "real_spans_ok": 59864,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {},
+        "field_support_quote_missing": {},
+        "sharing_distribution": {
+          "신청인 제출": 9211,
+          "공무원 확인": 1687,
+          "불명": 1
+        }
+      }
+    },
+    "delegation_v2": {
+      "batch": "delegation_v2",
+      "kind": "tags",
+      "schema_version": "delegation@0.3b (법령 위임조문)",
+      "version": "20261220_000903",
+      "promoted_at": "2026-12-20T00:09:51+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-DELEGATION-V2-DUAL-20261220",
+      "gate_note": "Helium 80(H 1) + Claude Opus 50(H 0) 비노출 원문 이중 감사, 합산 H 1/130. 해로운 오류(H) ≤5% 관문.",
+      "audit_summary": {
+        "source": "manifest_dual_certified_164k.json (delegation_v2, dual_certified(helium+claude, unexposed))",
+        "source_file": "normalized_delegation_v2.jsonl",
+        "source_sha256": "1f123142df7efc731655811914d71e0d54432441861115b854dd5e187699007c",
+        "source_bytes": 34332400,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 68235,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 130,
+        "ok": 126,
+        "wrong_L": 3,
+        "wrong_H": 1,
+        "harmful_rate": 0.0077,
+        "wrong_rate": 0.0308,
+        "wilson95": [
+          0.0014,
+          0.0423
+        ],
+        "exposed_articles_excluded": null,
+        "seed": null,
+        "gate_id": "GATE3-DELEGATION-V2-DUAL-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "dual_certification": {
+          "manifest_file": "manifest_dual_certified_164k.json",
+          "manifest_entry": "delegation_v2",
+          "original_file": "clean_delegation_v2_g1.jsonl",
+          "original_sha256": "4a5f1d6897a8ce37e1e1f4de0e864f388de34d6e4f3122014424ccac1192bd5f",
+          "original_items": 68235,
+          "original_rows": 40186,
+          "schema": "delegation@0.3b",
+          "audit": {
+            "sample_n": 130,
+            "true_H": 1,
+            "true_L": 3,
+            "true_H_rate": 0.0077,
+            "true_H_wilson95": [
+              0.0014,
+              0.0423
+            ],
+            "round": "dual_certified(helium+claude, unexposed)",
+            "per_model": {
+              "helium": {
+                "n": 80,
+                "H": 1,
+                "h_pct": 1.25
+              },
+              "claude": {
+                "n": 50,
+                "H": 0,
+                "h_pct": 0.0
+              }
+            }
+          }
+        }
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.4
+      },
+      "build_stats": {
+        "src_tags": 68235,
+        "gate_pass": 68235,
+        "tags": 68235,
+        "view_states": {
+          "checked": 68235
+        },
+        "mech": {
+          "pass": 68235
+        },
+        "manifest_key": "delegation_v2",
+        "source_sha256": "4a5f1d6897a8ce37e1e1f4de0e864f388de34d6e4f3122014424ccac1192bd5f",
+        "unique_articles": 40186,
+        "ledger_units": 340508,
+        "bound_full_article_units": 46,
+        "schema_fail_count": 0,
+        "real_spans_ok": 68235,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {
+          "matter_type": 12359
+        },
+        "field_support_quote_missing": {
+          "matter_type": 12359
+        }
+      }
+    },
+    "law_defs_pure_art2": {
+      "batch": "law_defs_pure_art2",
+      "kind": "tags",
+      "schema_version": "law-defs@0.3-vnext (pure_art2 7,370 + vnext 6,648 → 11,349 고유 용어)",
+      "version": "20261220_093410",
+      "promoted_at": "2026-12-20T09:34:13+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-LAW-DEFS-PURE-ART2-VNEXT-MERGED-20261220",
+      "gate_note": "기존 이중 인증 law_defs_pure_art2(20261220_002724, 7,370건, H=0/100)와 레인 J law_defs_vnext(6,648건, 각 호 1,341·단서 1,158, Claude Opus R1 H=0/100)를 (row_id, qnorm(term)) 기준 중복 제거 병합(겹침 2,669 · 순신규 +3,979 → 11,349 고유 용어). 롤백용 이전 버전(20261220_002724) 보존. 통합 비노출 감사 H=0/200(0.00%, Wilson95 [0.00%, 1.88%]).",
+      "audit_summary": {
+        "source": "merged(20261220_002724 dual_certified + manifest_ready_lane_j.json law_defs_vnext r1)",
+        "source_file": "merged(20261220_002724+clean_law_defs_vnext.jsonl)",
+        "source_sha256": "6843521c90e528e09869fd9e06d21ad8a9bd8fb2428009c646d451554758d35b",
+        "source_bytes": 10606475,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 11349,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 200,
+        "ok": 174,
+        "wrong_L": 26,
+        "wrong_H": 0,
+        "harmful_rate": 0.0,
+        "wrong_rate": 0.13,
+        "wilson95": [
+          0.0,
+          0.0188
+        ],
+        "exposed_articles_excluded": 6600,
+        "seed": null,
+        "gate_id": "GATE3-LAW-DEFS-PURE-ART2-VNEXT-MERGED-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "ok_spot_H": 0,
+        "previous_version": "20261220_002724",
+        "previous_audit": {
+          "sample_items": 100,
+          "wrong_H": 0,
+          "wrong_L": 10,
+          "claude_g3": "0/60",
+          "helium_g4": "0/40"
+        },
+        "vnext_audit": {
+          "sample_items": 100,
+          "ok": 84,
+          "wrong_L": 16,
+          "wrong_H": 0,
+          "harmful_rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.037
+          ],
+          "ok_spot_check": "0/15 H",
+          "judge": "claude-opus (tool-less, cross-auditor)",
+          "extractor": "agy:gemini-helium-low"
+        },
+        "overlap_prior_runs": 0,
+        "overlap_prev_rounds": 0,
+        "jev_calls": 0,
+        "cost_usd": 0.0
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 11349,
+        "gate_pass": 11349,
+        "tags": 11349,
+        "view_states": {
+          "checked": 11349
+        },
+        "mech": {
+          "pass": 11349
+        },
+        "manifest_key": "law_defs_pure_art2",
+        "source_sha256": "6843521c90e528e09869fd9e06d21ad8a9bd8fb2428009c646d451554758d35b",
+        "unique_articles": 1862,
+        "ledger_units": 8544,
+        "bound_full_article_units": 8838,
+        "schema_fail_count": 0,
+        "real_spans_ok": 11349,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {},
+        "field_support_quote_missing": {},
+        "scope_distribution": {
+          "central": 11349
+        },
+        "def_scope_distribution": {
+          "이 법 전체": 10856,
+          "특정 조·장": 467,
+          "불명": 26
+        },
+        "previous_version": "20261220_002724",
+        "previous_items": 7370,
+        "vnext_items": 6648,
+        "vnext_sha256": "6843521c90e528e09869fd9e06d21ad8a9bd8fb2428009c646d451554758d35b",
+        "overlap_row_term": 2669,
+        "overlap_replaced_by_vnext": 2617,
+        "overlap_kept_pure_art2": 52,
+        "net_new_terms_added": 3979,
+        "combined_unique_terms": 11349,
+        "with_sub_items": 1341,
+        "with_proviso": 1158,
+        "paid_api_usd": 0.0,
+        "jev_calls": 0
+      }
+    },
+    "ministry_permits_citizen_g2": {
+      "batch": "ministry_permits_citizen_g2",
+      "kind": "tags",
+      "schema_version": "ministry-permits@solar-hold (국민·기업 인허가·등록·승인 요건, g2)",
+      "version": "20261220_002733",
+      "promoted_at": "2026-12-20T00:27:41+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-MINISTRY-PERMITS-CITIZEN-G2-G4-20261220",
+      "gate_note": "G-3 구판 12,334(1/60) → G-4 citizen 필터(10,368, R1 3/40) → 의-13 능동 서술어 가드 g2(8,918) 비노출 R2 Gemini Helium XHigh H=0/50(0.00%, Wilson95 [0.00%, 7.13%], L=4/50=8.0%). 해로운 오류(H) ≤5% 관문.",
+      "audit_summary": {
+        "source": "manifest_dual_certified_g4.json (ministry_permits_citizen_g2, G-4 citizen_g2 최종판 단독 비노출 R2 (G-3 R1은 구판 12,334 기준 1/60))",
+        "source_file": "normalized_ministry_permits_citizen_g2.jsonl",
+        "source_sha256": "c111424603279296f6089af5895a29e89f50d5b5c1f14815cf6ad2a5efccaf5c",
+        "source_bytes": 6034446,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 8918,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 50,
+        "ok": 46,
+        "wrong_L": 4,
+        "wrong_H": 0,
+        "harmful_rate": 0.0,
+        "wrong_rate": 0.08,
+        "wilson95": [
+          0.0,
+          0.0713
+        ],
+        "exposed_articles_excluded": null,
+        "seed": null,
+        "gate_id": "GATE3-MINISTRY-PERMITS-CITIZEN-G2-G4-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "dual_certification": {
+          "manifest_file": "manifest_dual_certified_g4.json",
+          "manifest_entry": "ministry_permits_citizen_g2",
+          "original_file": "clean_ministry_permits_citizen_g2.jsonl",
+          "original_sha256": "0aba508cd94b392010f4ef69815cf7b9f51daedea149dc2fe4cb8ed36af25b98",
+          "original_items": 8918,
+          "original_rows": 7098,
+          "schema": "ministry-permits@solar-hold",
+          "audit": {
+            "sample_n": 50,
+            "true_H": 0,
+            "true_L": 4,
+            "true_H_rate": 0.0,
+            "true_H_wilson95": [
+              0.0,
+              0.0713
+            ],
+            "round": "G-4 citizen_g2 최종판 단독 비노출 R2 (G-3 R1은 구판 12,334 기준 1/60)",
+            "per_model": {
+              "claude_g3": {
+                "round": "R1 (g1, 12,334)",
+                "n": 60,
+                "H": 1,
+                "L": 15,
+                "h_pct": 1.67
+              },
+              "helium_g4": {
+                "round": "R2 (citizen_g2, 8,918)",
+                "n": 50,
+                "H": 0,
+                "L": 4,
+                "h_pct": 0.0
+              }
+            }
+          }
+        }
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.4
+      },
+      "build_stats": {
+        "src_tags": 8918,
+        "gate_pass": 8918,
+        "tags": 8918,
+        "view_states": {
+          "checked": 8918
+        },
+        "mech": {
+          "pass": 8918
+        },
+        "manifest_key": "ministry_permits_citizen_g2",
+        "source_sha256": "0aba508cd94b392010f4ef69815cf7b9f51daedea149dc2fe4cb8ed36af25b98",
+        "unique_articles": 7098,
+        "ledger_units": 70673,
+        "bound_full_article_units": 174,
+        "schema_fail_count": 0,
+        "real_spans_ok": 8918,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {},
+        "field_support_quote_missing": {}
+      }
+    },
+    "minwon_std": {
+      "batch": "minwon_std",
+      "kind": "tags",
+      "schema_version": "minwon-std@0.1-cq1 (법령 민원 신청기준)",
+      "version": "20261220_002742",
+      "promoted_at": "2026-12-20T00:27:42+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-MINWON-STD-G4-20261220",
+      "gate_note": "Claude Opus(G-3 R2 0/60) × Gemini Helium XHigh(G-4 R1 0/40, minwon_info DB 사무명 38/40 일치) 비노출 원문 이중 감사 합산 H=0/100(0.00%, Wilson95 [0.00%, 3.70%]). 해로운 오류(H) ≤5% 관문.",
+      "audit_summary": {
+        "source": "manifest_dual_certified_g4.json (minwon_std, dual_certified(claude_g3+helium_g4, unexposed))",
+        "source_file": "normalized_minwon_std.jsonl",
+        "source_sha256": "bbdd84b49d235073c7110d9730f9fd4547e8a2ec19fda534b8c06b03f6e60723",
+        "source_bytes": 881767,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 1961,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 100,
+        "ok": 93,
+        "wrong_L": 7,
+        "wrong_H": 0,
+        "harmful_rate": 0.0,
+        "wrong_rate": 0.07,
+        "wilson95": [
+          0.0,
+          0.037
+        ],
+        "exposed_articles_excluded": null,
+        "seed": null,
+        "gate_id": "GATE3-MINWON-STD-G4-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "dual_certification": {
+          "manifest_file": "manifest_dual_certified_g4.json",
+          "manifest_entry": "minwon_std",
+          "original_file": "clean_minwon_std_g2.jsonl",
+          "original_sha256": "e55387061b6bff5d44a818b0035aaecf2a064a60a18b2051ea2a4b01ae5323d5",
+          "original_items": 1961,
+          "original_rows": 477,
+          "schema": "minwon-std@0.1-cq1",
+          "audit": {
+            "sample_n": 100,
+            "true_H": 0,
+            "true_L": 7,
+            "true_H_rate": 0.0,
+            "true_H_wilson95": [
+              0.0,
+              0.037
+            ],
+            "round": "dual_certified(claude_g3+helium_g4, unexposed)",
+            "per_model": {
+              "claude_g3": {
+                "round": "R2 (g2)",
+                "n": 60,
+                "H": 0,
+                "L": 3,
+                "h_pct": 0.0
+              },
+              "helium_g4": {
+                "round": "R1 (g4)",
+                "n": 40,
+                "H": 0,
+                "L": 4,
+                "h_pct": 0.0
+              }
+            }
+          }
+        }
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.4
+      },
+      "build_stats": {
+        "src_tags": 1961,
+        "gate_pass": 1961,
+        "tags": 1961,
+        "view_states": {
+          "checked": 1961
+        },
+        "mech": {
+          "pass": 1961
+        },
+        "manifest_key": "minwon_std",
+        "source_sha256": "e55387061b6bff5d44a818b0035aaecf2a064a60a18b2051ea2a4b01ae5323d5",
+        "unique_articles": 477,
+        "ledger_units": 477,
+        "bound_full_article_units": 0,
+        "schema_fail_count": 0,
+        "real_spans_ok": 1961,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {},
+        "field_support_quote_missing": {}
+      }
+    },
+    "admrul_deleg_g4": {
+      "batch": "admrul_deleg_g4",
+      "kind": "tags",
+      "schema_version": "delegation@0.3b (행정규칙 하위위임, g4)",
+      "version": "20261220_002743",
+      "promoted_at": "2026-12-20T00:27:44+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-ADMRUL-DELEG-G4-20261220",
+      "gate_note": "G-3 Claude Opus(R2 g2 0/60) × G-4 Gemini Helium XHigh(g3 일반법령참조·g4 위계불변식 가드 후 R3 1/40, admrul-all.db 40/40) 비노출 원문 이중 감사 합산 H=1/100(1.00%, Wilson95 [0.18%, 5.45%]). 보수 민감도 시 2/100(2.00%). 해로운 오류(H) ≤5% 관문.",
+      "audit_summary": {
+        "source": "manifest_dual_certified_g4.json (admrul_deleg_g4, G-3 R2 (0/60) + G-4 R3 (1/40); 보수 민감도 시 2/100 (2.00%))",
+        "source_file": "normalized_admrul_deleg_g4.jsonl",
+        "source_sha256": "f98ac1d7e410b96ba2b82c4c13fe29f3107042fc5750e7a869cc3800c03cab15",
+        "source_bytes": 766953,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 1533,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 100,
+        "ok": 95,
+        "wrong_L": 4,
+        "wrong_H": 1,
+        "harmful_rate": 0.01,
+        "wrong_rate": 0.05,
+        "wilson95": [
+          0.0018,
+          0.0545
+        ],
+        "exposed_articles_excluded": null,
+        "seed": null,
+        "gate_id": "GATE3-ADMRUL-DELEG-G4-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "dual_certification": {
+          "manifest_file": "manifest_dual_certified_g4.json",
+          "manifest_entry": "admrul_deleg_g4",
+          "original_file": "clean_admrul_deleg_g4.jsonl",
+          "original_sha256": "c58ec5f72ad5bb6e9e5d60a1797fc57617241b49dcf307c6eb4a1eb1b62816c0",
+          "original_items": 1533,
+          "original_rows": 1470,
+          "schema": "delegation@0.3b",
+          "audit": {
+            "sample_n": 100,
+            "true_H": 1,
+            "true_L": 4,
+            "true_H_rate": 0.01,
+            "true_H_wilson95": [
+              0.0018,
+              0.0545
+            ],
+            "round": "G-3 R2 (0/60) + G-4 R3 (1/40); 보수 민감도 시 2/100 (2.00%)",
+            "per_model": {
+              "claude_g3": {
+                "round": "R2 (g2, 1,568)",
+                "n": 60,
+                "H": 0,
+                "L": 3,
+                "h_pct": 0.0
+              },
+              "helium_g4": {
+                "round": "R3 (g4, 1,533)",
+                "n": 40,
+                "H": 1,
+                "L": 1,
+                "h_pct": 2.5
+              }
+            }
+          }
+        }
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.4
+      },
+      "build_stats": {
+        "src_tags": 1533,
+        "gate_pass": 1533,
+        "tags": 1533,
+        "view_states": {
+          "checked": 1533
+        },
+        "mech": {
+          "pass": 1533
+        },
+        "manifest_key": "admrul_deleg_g4",
+        "source_sha256": "c58ec5f72ad5bb6e9e5d60a1797fc57617241b49dcf307c6eb4a1eb1b62816c0",
+        "unique_articles": 1470,
+        "ledger_units": 8690,
+        "bound_full_article_units": 48,
+        "schema_fail_count": 0,
+        "real_spans_ok": 1533,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {
+          "matter_type": 97
+        },
+        "field_support_quote_missing": {
+          "matter_type": 97
+        }
+      }
+    },
+    "ordin_rules_defs_g2": {
+      "batch": "ordin_rules_defs_g2",
+      "kind": "tags",
+      "schema_version": "law-defs@0.2-cq1 (자치법규 규칙 용어정의, g2)",
+      "version": "20261220_004534",
+      "promoted_at": "2026-12-20T00:45:35+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-ORDIN-RULES-DEFS-G2-G7-20261220",
+      "gate_note": "Helium G-4 R2(0/50) × Claude G-5(0/50) 비노출 원문 이중 감사 합산 H=0/100(0.00%, Wilson95 [0.00%, 3.70%]). 100% 지자체 전용(ORDRULE→ORDIN 정규화, scope=local·region=org 격리, law_defs 의도 게이팅).",
+      "audit_summary": {
+        "source": "manifest_ordin_defs_85k_final.json (ordin_rules_defs_g2, dual_certified(unexposed))",
+        "source_file": "normalized_ordin_rules_defs_g2.jsonl",
+        "source_sha256": "37841be76d6133ea8256bde51ef976a08d263bb8f89e43f8e84d250a2d560d0d",
+        "source_bytes": 1635721,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 2727,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 100,
+        "ok": 91,
+        "wrong_L": 9,
+        "wrong_H": 0,
+        "harmful_rate": 0.0,
+        "wrong_rate": 0.09,
+        "wilson95": [
+          0.0,
+          0.037
+        ],
+        "exposed_articles_excluded": null,
+        "seed": null,
+        "gate_id": "GATE3-ORDIN-RULES-DEFS-G2-G7-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "dual_certification": {
+          "manifest_file": "manifest_ordin_defs_85k_final.json",
+          "manifest_entry": "ordin_rules_defs_g2",
+          "original_file": "clean_ordin_rules_defs_g2.jsonl",
+          "original_sha256": "779303bc71e7078ab4b2791e1377ea6c3c7375388beb89467d9647cb76d06c6e",
+          "original_items": 2727,
+          "original_rows": 887,
+          "schema": "law-defs@0.2-cq1",
+          "audit": {
+            "sample_n": 100,
+            "true_H": 0,
+            "true_L": 9,
+            "true_H_rate": 0.0,
+            "true_H_wilson95": [
+              0.0,
+              0.037
+            ],
+            "round": "dual_certified(unexposed)",
+            "per_model": {
+              "helium_g4_R2": {
+                "n": 50,
+                "H": 0,
+                "L": 6,
+                "h_pct": 0.0
+              },
+              "claude_g5": {
+                "n": 50,
+                "H": 0,
+                "L": 3,
+                "h_pct": 0.0
+              }
+            }
+          }
+        }
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.4
+      },
+      "build_stats": {
+        "src_tags": 2727,
+        "gate_pass": 2727,
+        "tags": 2727,
+        "view_states": {
+          "checked": 2727
+        },
+        "mech": {
+          "pass": 2727
+        },
+        "manifest_key": "ordin_rules_defs_g2",
+        "source_sha256": "779303bc71e7078ab4b2791e1377ea6c3c7375388beb89467d9647cb76d06c6e",
+        "unique_articles": 887,
+        "ledger_units": 5066,
+        "bound_full_article_units": 149,
+        "schema_fail_count": 0,
+        "real_spans_ok": 2727,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {},
+        "field_support_quote_missing": {},
+        "scope_distribution": {
+          "local": 2727
+        }
+      }
+    },
+    "ordin_defs_g4_final": {
+      "batch": "ordin_defs_g4_final",
+      "kind": "tags",
+      "schema_version": "law-defs@0.2-cq1 (전국 264개 지자체 조례 본문 용어정의, v3.1 최종)",
+      "version": "20261220_004606",
+      "promoted_at": "2026-12-20T00:46:38+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-ORDIN-DEFS-G4-FINAL-V31-G7-20261220",
+      "gate_note": "Claude G-5(1/60) × Gemini Helium G-6(0/60) 승계 이중인증 보수 합산 H=1/120(0.83%, Wilson95 [0.15%, 4.57%]; H#44 제거 후 0/119) + G-7 ref 복원 8,610건(커버리지 33.11%, 비노출 50건 H=0/50) + 단서 누락 30건 정화. 100% 지자체 전용(264개 지자체, scope=local·region=org 격리, law_defs 의도 게이팅).",
+      "audit_summary": {
+        "source": "manifest_ordin_defs_85k_final.json (ordin_defs_g4_final, Claude G-5 (g2 원본 1/60) + Gemini Helium G-6 (g3 비노출 0/60) 보수 합산)",
+        "source_file": "normalized_ordin_defs_g4_final.jsonl",
+        "source_sha256": "4cd4f00cab70361f4af3eaf277cbf76227a2027668f43050f7ae5df201d5f3e2",
+        "source_bytes": 55772442,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 82535,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 120,
+        "ok": 101,
+        "wrong_L": 18,
+        "wrong_H": 1,
+        "harmful_rate": 0.0083,
+        "wrong_rate": 0.1583,
+        "wilson95": [
+          0.0015,
+          0.0457
+        ],
+        "exposed_articles_excluded": null,
+        "seed": null,
+        "gate_id": "GATE3-ORDIN-DEFS-G4-FINAL-V31-G7-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "dual_certification": {
+          "manifest_file": "manifest_ordin_defs_85k_final.json",
+          "manifest_entry": "ordin_defs_g4_final",
+          "original_file": "clean_ordin_defs_g4_final.jsonl",
+          "original_sha256": "cd2a212e692e3d0e0cf1511d524157d3808826ff61f54d78e446d3b4631a9191",
+          "original_items": 82535,
+          "original_rows": 21340,
+          "schema": "law-defs@0.2-cq1",
+          "audit": {
+            "sample_n": 120,
+            "true_H": 1,
+            "true_L": 18,
+            "true_H_rate": 0.0083,
+            "true_H_wilson95": [
+              0.0015,
+              0.0457
+            ],
+            "round": "Claude G-5 (g2 원본 1/60) + Gemini Helium G-6 (g3 비노출 0/60) 보수 합산",
+            "per_model": {
+              "inherited_claude_g5_on_g2": {
+                "n": 60,
+                "H": 1,
+                "L": 6,
+                "h_pct": 1.67,
+                "wilson95_pct": [
+                  0.29,
+                  8.86
+                ]
+              },
+              "inherited_helium_g6_on_g3": {
+                "n": 60,
+                "H": 0,
+                "L": 12,
+                "h_pct": 0.0,
+                "wilson95_pct": [
+                  0.0,
+                  6.02
+                ]
+              },
+              "inherited_combined_conservative": {
+                "n": 120,
+                "H": 1,
+                "L": null,
+                "h_pct": 0.83,
+                "wilson95_pct": [
+                  0.15,
+                  4.57
+                ]
+              },
+              "inherited_combined_post_removal": {
+                "n": 119,
+                "H": 0,
+                "L": null,
+                "h_pct": 0.0,
+                "wilson95_pct": [
+                  0.0,
+                  3.13
+                ]
+              },
+              "helium_g7_restored_ref_unexposed_50": {
+                "n": 50,
+                "H": 0,
+                "L": 2,
+                "h_pct": 0.0,
+                "wilson95_pct": [
+                  0.0,
+                  7.14
+                ]
+              }
+            }
+          }
+        }
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.4
+      },
+      "build_stats": {
+        "src_tags": 82535,
+        "gate_pass": 82535,
+        "tags": 82535,
+        "view_states": {
+          "checked": 82535
+        },
+        "mech": {
+          "pass": 82535
+        },
+        "manifest_key": "ordin_defs_g4_final",
+        "source_sha256": "cd2a212e692e3d0e0cf1511d524157d3808826ff61f54d78e446d3b4631a9191",
+        "unique_articles": 21340,
+        "ledger_units": 140440,
+        "bound_full_article_units": 4214,
+        "schema_fail_count": 0,
+        "real_spans_ok": 82535,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {},
+        "field_support_quote_missing": {},
+        "scope_distribution": {
+          "local": 82535
+        }
+      }
+    },
+    "ordin_deadline_v11": {
+      "batch": "ordin_deadline_v11",
+      "kind": "tags",
+      "schema_version": "deadline_fee_appeal@1.1 (전체 37,878행 100% 완전체: 기존 34,651행 + $0 구독 잔여 3,227행, 35사이클+보편 가드 통과본)",
+      "version": "20261220_071354",
+      "promoted_at": "2026-12-20T07:14:20+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-ORDIN-DEADLINE-V11-100PCT-20261220",
+      "gate_note": "전국 264개 지자체 조례 기한·수수료·불복 전체 37,878/37,878행(100.00%) 완주: 기존 36사이클 정본 31,570건(34,651행) 무변경 보존 + 신규 $0 구독 완주 3,227행(agy gemini-helium-medium 2,127 + claude sonnet 1,100 + haiku 복구 3) 35사이클 정밀 가드 및 보편 도메인 가드(v35+~v39, g163 오차단 0건)·spans_ok=100% 통과 1,511건 병합 = 총 33,081건 전량 checked. 비노출 4차 블라인드 감사(DFA11 동일 루브릭): 원시 H 11/100(동일 opus 기존 정본 30건 보정 7/30=23.3%), 원문 1:1 중재 진성 H 5/100(5.00%), v39 잔여 2/97(2.06%), 통합 잔존 H 2/249(0.80%). 외부 유료 API 추가 $0.00, Jev=0. 100% 지자체 전용(local-only + 동명 구·군 격리).",
+      "audit_summary": {
+        "source": "기존 36사이클 정본 31,570건(34,651행) + $0 구독 완주 잔여 3,227행(agy gemini-helium-medium 2,127 + claude sonnet 1,100 + haiku 복구 3) 4차 블라인드 감사(DFA11 동일 루브릭) 및 v35+~v39 보편 가드 통과 1,511건 병합",
+        "source_file": "clean_passed_items_100pct.jsonl",
+        "source_sha256": "74e4daae770a966f664dc61b39e9da71114f815b4aaa7219db7c047b9117b65a",
+        "source_bytes": 22416876,
+        "judge": "c36:upstage:solar-mini4+gemini-full-163+c35 | tail:claude-opus-5-5×gemini-helium-high+direct-arb+v39",
+        "seed": 2026122044,
+        "exposed_articles_excluded": 2858,
+        "sample_items": 249,
+        "original_sample_items": 263,
+        "ok": 199,
+        "wrong_L": 48,
+        "wrong_H": 2,
+        "harmful_rate": 0.008,
+        "harmful_rate_weighted": 0.0009,
+        "wrong_rate": 0.2008,
+        "c36_audit": {
+          "sample_items": 152,
+          "original_sample_items": 163,
+          "ok": 128,
+          "wrong_L": 24,
+          "wrong_H": 0,
+          "harmful_rate": 0.0
+        },
+        "tail_r4_audit": {
+          "sample_items": 100,
+          "raw_cross_H": 11,
+          "raw_cross_H_rate": 0.11,
+          "raw_ok": 71,
+          "raw_L": 18,
+          "c36_calibration_same_opus_rubric": {
+            "n": 30,
+            "OK": 15,
+            "L": 8,
+            "H": 7,
+            "H_rate": 0.2333
+          },
+          "arbitrated_ok": 71,
+          "arbitrated_L": 24,
+          "arbitrated_H": 5,
+          "arbitrated_H_rate": 0.05,
+          "after_v39_remaining_items": 97,
+          "after_v39_H": 2,
+          "after_v39_H_rate": 0.0206,
+          "r1_r2_r3_summary": {
+            "r1_raw_H": 13,
+            "r2_raw_H": 28,
+            "r3_raw_H": 20
+          }
+        },
+        "jev_calls": 0,
+        "cost_usd_lane_d_prior": 6.593596,
+        "tail_paid_api_usd": 0.0,
+        "real_spans_ok": 33081,
+        "real_spans_fail": 0,
+        "gate_id": "GATE3-ORDIN-DEADLINE-V11-100PCT-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%"
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 33081,
+        "gate_pass": 33081,
+        "tags": 33081,
+        "view_states": {
+          "checked": 33081
+        },
+        "mech": {
+          "pass": 33081
+        },
+        "source_sha256": "74e4daae770a966f664dc61b39e9da71114f815b4aaa7219db7c047b9117b65a",
+        "lane_d_pool_total_rows": 37878,
+        "lane_d_rows_evaluated": 37878,
+        "coverage_pct": 100.0,
+        "c36_base_tags": 31570,
+        "tail_zero_cost_tags": 1511,
+        "tail_paid_api_usd": 0.0,
+        "mech_or_cite_filtered_out": 0,
+        "unique_articles": 22240,
+        "unique_source_rows": 22240,
+        "unique_orgs": 264,
+        "unique_laws": 16789,
+        "ledger_units": 144203,
+        "bound_full_article_units": 2316,
+        "spans_fail_count": 0,
+        "schema_fail_count": 0,
+        "real_spans_ok": 33081,
+        "real_spans_fail": 0,
+        "scope_distribution": {
+          "local": 33081
+        },
+        "category_distribution": {
+          "기한": 25544,
+          "수수료": 7310,
+          "불복": 227
+        },
+        "class_distribution": {
+          "기한/제출·보완·납부기한": 9630,
+          "기한/처리기간": 12131,
+          "수수료/수수료(위임·기준)": 3070,
+          "수수료/수수료(면제·감면)": 3148,
+          "수수료/수수료(금액)": 1092,
+          "기한/유효·갱신기간": 2021,
+          "불복/이의신청": 53,
+          "기한/신청·신고기한": 1762,
+          "불복/행정심판": 13,
+          "불복/심사청구·재심사": 161
+        }
+      }
+    },
+    "cgm_holding_v20": {
+      "batch": "cgm_holding_v20",
+      "kind": "interp",
+      "schema_version": "expc_holding@2.0 (CGM 37개 부처 27,684문서·28,127결론 · 레인 E+K 병합)",
+      "version": "20261220_115511",
+      "promoted_at": "2026-12-20T11:55:20+09:00",
+      "filter": null,
+      "gate_id": "GATE3-CGM-V20-FULL-PLUS-LANE-K-20261220",
+      "gate_note": "중앙부처 1차 법령해석(CGM 42,293행 코퍼스, 37개 부처) — 기존 레인 E 검증 정본(26,796문서/27,228결론, H=0/80=0.00%, 롤백본 20261220_081911 보존) + 레인 K 격리분 4,790행 중 3중 게이트(Gemini Helium→Sonnet→Opus) 구출분(888문서/899결론, spans_ok=100%, verbatim=93.77%, 비노출 V80 직접 원문 대조 H=1/80=1.25%, Wilson 95% [0.22%, 6.75%], 추가 유료 API $0.00, Jev=0) 중복 0건 병합 → 27,684문서/28,127결론(코퍼스 대비 65.46%). 통합 비노출 검증 H=1/160(0.63%, Wilson 95% [0.11%, 3.45%]). Tier 3 비규범 행정청 해석층(interp)만 승격, 규범층 오염 0건.",
+      "audit_summary": {
+        "source": "CGM v2.0 전수 42,293행(37개 부처) — 레인 E(26,796문서/27,228결론, H=0/80=0.00%) + 레인 K 격리분 구출(888문서/899결론, 3중 게이트 + V80 H=1/80=1.25%)",
+        "source_file": "cgm_v20_merged_e_plus_k_passed_only.jsonl",
+        "source_sha256": "990a1dfbff919ad4d92eb961a6a0f5ad00be3d2c6352a3bddf4199eee87bdc6b",
+        "source_bytes": 30819377,
+        "lane_e_parent_sha256": "c23a0cdabc42ff5b9341d40e86a939b64a3c6cedbc0788f7b0fc0577bb4806b1",
+        "lane_e_docs": 26796,
+        "lane_e_holdings": 27228,
+        "lane_k_additive_file": "cgm_rescue_k_triple_verified_passed_only.jsonl",
+        "lane_k_additive_sha256": "345f6c35877b8f2635a87783f1c2dd4042343e260bd07ec76d2d42cd1c7c937e",
+        "lane_k_additive_bytes": 1035012,
+        "lane_k_docs": 888,
+        "lane_k_holdings": 899,
+        "dedup_overlap_docs": 0,
+        "rollback_version_preserved": "20261220_081911",
+        "sample_items": 160,
+        "ok": 152,
+        "wrong_L": 7,
+        "wrong_H": 1,
+        "harmful_rate": 0.0063,
+        "wrong_rate": 0.05,
+        "wilson95": [
+          0.0011,
+          0.0345
+        ],
+        "lane_e_audit": {
+          "sample_items": 80,
+          "ok": 77,
+          "wrong_L": 3,
+          "wrong_H": 0,
+          "harmful_rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0458
+          ],
+          "tail_paid_api_usd": 0.0,
+          "parent_pre_v21_cost_usd": 6.016509
+        },
+        "lane_k_audit": {
+          "sonnet_only_opus_r1_fail": {
+            "n": 100,
+            "ok": 68,
+            "L": 14,
+            "H": 9,
+            "H_rate_pct": 9.0,
+            "wilson_95_ci_pct": [
+              4.81,
+              16.23
+            ],
+            "gate_passed": false,
+            "action_taken": "Escalated all 1,463 Sonnet-OK rows through full Claude Opus 5.5 triple-gate"
+          },
+          "triple_gate": "agy:gemini-helium-low -> claude:sonnet:medium -> claude:opus:medium",
+          "post_gate_direct_verify_80": {
+            "auditor": "Gemini Helium XHigh (direct 1:1 source text verification)",
+            "n": 80,
+            "excluded_count": 1469,
+            "overlap_with_excluded": 0,
+            "counts": {
+              "OK": 75,
+              "L": 4,
+              "H": 1
+            },
+            "H_rate_pct": 1.25,
+            "wilson_95_ci_pct": [
+              0.22,
+              6.75
+            ],
+            "gate_passed": true
+          },
+          "r1_agreement_check": {
+            "r1_opus_ok_kept_in_gate": 57,
+            "r1_H_caught_by_gate": 8,
+            "r1_H_escaped_gate": 1
+          },
+          "all_4790_status_counts": {
+            "guard_blocked": 716,
+            "still_quarantined": 2610,
+            "rescued_triple_verified_ok": 888,
+            "quarantined_by_opus_gate": 575,
+            "gate_unjudged": 1
+          },
+          "verbatim_rate": 0.9377,
+          "spans_ok_rate": 1.0,
+          "paid_api_usd": 0.0,
+          "jev_calls": 0
+        },
+        "spans_ok_rate": 1.0,
+        "additive_paid_api_usd": 0.0,
+        "jev_calls": 0,
+        "gate_id": "GATE3-CGM-V20-FULL-PLUS-LANE-K-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "target_agencies": 37
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.2
+      },
+      "build_stats": {
+        "src_rows": 27684,
+        "skipped_rows": 0,
+        "interp_docs": 27684,
+        "interp_holdings": 28127,
+        "holding_distribution": {
+          "부정": 6411,
+          "안내·기타": 8957,
+          "조건부": 7372,
+          "긍정": 5387
+        },
+        "match_status": {
+          "matched_law": 4011,
+          "matched_article": 18478,
+          "unmatched": 5195
+        },
+        "total_citations": 47215,
+        "unique_doc_keys": 27684,
+        "all_official_interp_non_normative": true,
+        "normative_view_untouched": true
+      }
+    },
+    "law_deadline_v11": {
+      "batch": "law_deadline_v11",
+      "kind": "tags",
+      "schema_version": "deadline_fee_appeal@1.1 (중앙 법령·대통령령·총리령·부령·기타규칙·행정규칙 25,829행 전수 완주, $0 구독 CLI)",
+      "version": "20261220_085723",
+      "promoted_at": "2026-12-20T08:57:35+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-LAW-DEADLINE-V11-HELIUM-20261220",
+      "gate_note": "중앙 법령·대통령령·총리령·부령·기타규칙·행정규칙 기한·수수료·불복(deadline_fee_appeal_v11) 전체 25,829/25,829행(100.00%, LAW 16,558 + ADMRUL 9,271)을 외부 유료 API $0.00 구독 CLI(agy:gemini-helium-low 18,191행 70.4% + agy:gemini-4-hydrogen-low 7,638행 29.6%)로 오류 0건 완주. 결정론 가드(g_law_v11_helium 7종 포함)·근-1~4(mech=pass 14,612/14,612, spans_ok=100%, schema_fail=0) 통과 14,612건(LAW 10,948 + ADMRUL 3,664, 고유 법령·행정규칙 4,225종) 전량 checked 승격. 사전 파일럿 R2 비노출 H=0/68(0.00%), 사후 완전 비노출 층화 120행 Claude Opus 이종 교차감사 H=4/120(3.33%, Wilson 95% [1.30%, 8.26%], 미판정 0), 통합 OOS H=4/188(2.13%, Wilson 95% [0.83%, 5.34%]) 통과. 외부 유료 API $0.00, Jev=0, 중앙(central) 전용.",
+      "audit_summary": {
+        "source": "레인 I 중앙 법령·행정규칙 deadline_fee_appeal_v11 전수 25,829행 완주($0 구독 CLI agy:gemini-helium-low 70.4% + agy:gemini-4-hydrogen-low 29.6%) 사후 완전 비노출 층화 120행 Claude Opus 이종 교차감사",
+        "source_file": "clean_law_deadline_v11_helium.jsonl",
+        "source_sha256": "ce2af61f286576fd15bed96bfa4cde3e3071535696b6241f917c5bc185394fdd",
+        "source_bytes": 15558374,
+        "judge": "claude-opus (tool-free cross-audit) + direct source arbitration",
+        "seed": 20261220120,
+        "exposed_articles_excluded": 3760,
+        "sample_items": 120,
+        "ok": 99,
+        "wrong_L": 17,
+        "wrong_H": 4,
+        "harmful_rate": 0.0333,
+        "wrong_rate": 0.175,
+        "wilson95": [
+          1.3,
+          8.26
+        ],
+        "unjudgeable": 0,
+        "pilot_r1_baseline": {
+          "n": 79,
+          "OK": 61,
+          "L": 7,
+          "H": 11,
+          "H_pct": 13.92,
+          "wilson_95": [
+            7.96,
+            23.24
+          ],
+          "passed": false
+        },
+        "pilot_r2_oos": {
+          "n": 68,
+          "OK": 60,
+          "L": 8,
+          "H": 0,
+          "H_pct": 0.0,
+          "wilson_95": [
+            0.0,
+            5.35
+          ],
+          "passed": true
+        },
+        "combined_oos_p2_plus_f120": {
+          "n": 188,
+          "OK": 159,
+          "L": 25,
+          "H": 4,
+          "H_pct": 2.13,
+          "wilson_95": [
+            0.83,
+            5.34
+          ],
+          "passed": true
+        },
+        "leakage_checks": "ALL_ZERO_OVERLAP (b7 ∩ p1 ∩ p2 ∩ final_120 = 0)",
+        "jev_calls": 0,
+        "cost_usd": 0.0,
+        "real_spans_ok": 14612,
+        "real_spans_fail": 0,
+        "verbatim_count": 13631,
+        "verbatim_rate": 0.9329,
+        "post_audit_backlog_diagnostics_not_removed": {
+          "penalty_fine_payment_deadline": 212,
+          "committee_install_deadline": 2,
+          "inter_agency_data_fee_exempt": 3
+        },
+        "gate_id": "GATE3-LAW-DEADLINE-V11-HELIUM-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%"
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 14612,
+        "gate_pass": 14612,
+        "tags": 14612,
+        "view_states": {
+          "checked": 14612
+        },
+        "mech": {
+          "pass": 14612
+        },
+        "source_sha256": "ce2af61f286576fd15bed96bfa4cde3e3071535696b6241f917c5bc185394fdd",
+        "pool_rows_total": 25829,
+        "pool_rows_completed": 25829,
+        "coverage_pct": 100.0,
+        "paid_api_usd": 0.0,
+        "jev_calls": 0,
+        "unique_articles": 10635,
+        "unique_source_rows": 10635,
+        "unique_statutes_admruls": 4225,
+        "ledger_units": 94499,
+        "bound_full_article_units": 852,
+        "spans_fail_count": 0,
+        "schema_fail_count": 0,
+        "real_spans_ok": 14612,
+        "real_spans_fail": 0,
+        "verbatim_count": 13631,
+        "verbatim_rate": 0.9329,
+        "scope_distribution": {
+          "central": 14612
+        },
+        "prefix_distribution": {
+          "LAW": 10948,
+          "ADMRUL": 3664
+        },
+        "kind_bucket_distribution": {
+          "LAW:법률": 3530,
+          "LAW:대통령령": 3807,
+          "LAW:기타규칙": 300,
+          "LAW:총리령·부령": 3311,
+          "ADMRUL:훈령": 1522,
+          "ADMRUL:고시": 1287,
+          "ADMRUL:기타행정규칙": 161,
+          "ADMRUL:예규": 694
+        },
+        "category_distribution": {
+          "기한": 11257,
+          "수수료": 1951,
+          "불복": 1404
+        },
+        "class_distribution": {
+          "기한/신청·신고기한": 1964,
+          "기한/처리기간": 5674,
+          "수수료/수수료(면제·감면)": 392,
+          "수수료/수수료(위임·기준)": 1021,
+          "불복/이의신청": 1045,
+          "기한/유효·갱신기간": 845,
+          "기한/제출·보완·납부기한": 2774,
+          "불복/심사청구·재심사": 302,
+          "불복/행정심판": 57,
+          "수수료/수수료(금액)": 538
+        },
+        "extractor_model_items": {
+          "agy:gemini-helium-low": 10351,
+          "agy:gemini-4-hydrogen-low": 4261
+        },
+        "extractor_model_rows": {
+          "agy:gemini-helium-low": 18191,
+          "agy:gemini-4-hydrogen-low": 7638
+        }
+      }
+    },
+    "shared_docs_law_decree": {
+      "batch": "shared_docs_law_decree",
+      "kind": "tags",
+      "schema_version": "shared-docs@0.5-vnext (중앙 법령·시행령 공동이용/제출서류)",
+      "version": "20261220_093357",
+      "promoted_at": "2026-12-20T09:34:01+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-SDLD-HELIUM-VNEXT-J-20261220",
+      "gate_note": "레인 J Gemini Helium $0 재추출 구제(8,753건 · 2,828조문 · 공동이용 명시 864건 · 추상·위임 좌표 6,447건 별도 보존 · citizen 뷰 6,986건). 비노출 Claude Opus R3 교차감사 원시 H=4/100(4.00%), 원문 1:1 중재 진성 H=3/100(3.00%, Wilson95 [1.03%, 8.45%]), OK 스팟체크 0/15 H. 독립 근-1~4·스-1 검증 8,753/8,753(100.0%) 전원 checked 승격.",
+      "audit_summary": {
+        "source": "manifest_ready_lane_j.json (shared_docs_law_decree, r3 Claude Opus)",
+        "source_file": "clean_shared_docs_law_decree_g3.jsonl",
+        "source_sha256": "d58e1ebee4e1f11f4ca529a952ab77b81281541c29f21393f16fb2816507f4bd",
+        "source_bytes": 9835294,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 8753,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 100,
+        "ok": 79,
+        "wrong_L": 18,
+        "wrong_H": 3,
+        "harmful_rate": 0.03,
+        "wrong_rate": 0.21,
+        "wilson95": [
+          0.0103,
+          0.0845
+        ],
+        "exposed_articles_excluded": 7000,
+        "seed": null,
+        "gate_id": "GATE3-SDLD-HELIUM-VNEXT-J-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "ok_spot_H": 0,
+        "judge": "claude-opus (tool-less, cross-auditor)",
+        "extractor": "agy:gemini-helium-low",
+        "raw_H": 4,
+        "raw_H_rate": 0.04,
+        "raw_wilson95": [
+          0.0157,
+          0.0984
+        ],
+        "ok_spot_check": "0/15 H",
+        "overlap_prior_runs": 0,
+        "overlap_prev_rounds": 0,
+        "jev_calls": 0,
+        "cost_usd": 0.0
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 8753,
+        "gate_pass": 8753,
+        "tags": 8753,
+        "view_states": {
+          "checked": 8753
+        },
+        "mech": {
+          "pass": 8753
+        },
+        "manifest_key": "shared_docs_law_decree",
+        "source_sha256": "d58e1ebee4e1f11f4ca529a952ab77b81281541c29f21393f16fb2816507f4bd",
+        "unique_articles": 2828,
+        "ledger_units": 34608,
+        "bound_full_article_units": 4958,
+        "schema_fail_count": 0,
+        "real_spans_ok": 8753,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {
+          "procedure": 6
+        },
+        "field_support_quote_missing": {
+          "procedure": 3327
+        },
+        "sharing_distribution": {
+          "본인만 낼 수 있음": 7240,
+          "불명": 344,
+          "공동이용 확인 명시": 864,
+          "대체 가능 후보": 305
+        },
+        "scope_distribution": {
+          "central": 8753
+        },
+        "target_distribution": {
+          "국민·기업": 6986,
+          "기관 간": 1506,
+          "혼합·불명": 215,
+          "기관→국민": 46
+        },
+        "unique_statutes": 1144,
+        "citizen_view_items": 6986,
+        "citizen_view_rows": 2262,
+        "abstract_delegated_coords": 6447,
+        "paid_api_usd": 0.0,
+        "jev_calls": 0
+      }
+    },
+    "ordin_rules_shared_docs": {
+      "batch": "ordin_rules_shared_docs",
+      "kind": "tags",
+      "schema_version": "shared-docs@0.5-vnext (조례 시행규칙 제출서류·공동이용, local-only)",
+      "version": "20261220_093404",
+      "promoted_at": "2026-12-20T09:34:06+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-ORSDOC-HELIUM-VNEXT-J-20261220",
+      "gate_note": "레인 J Gemini Helium $0 재추출 구제(5,609건 · 1,643조문 · 공동이용 명시 238건 · 후보 494건 · 추상·위임 좌표 216건 별도 보존). 비노출 Claude Opus R2 교차감사 원시 H=3/100(3.00%), 원문 1:1 중재 진성 H=2/100(2.00%, Wilson95 [0.55%, 7.00%]), OK 스팟체크 0/15 H. LOCAL_ONLY_BATCHES 등록 및 광역+기초 무관용 지역 격리 100% 필수. 독립 근-1~4·스-1 검증 5,609/5,609 전원 checked 승격.",
+      "audit_summary": {
+        "source": "manifest_ready_lane_j.json (ordin_rules_shared_docs, r2 Claude Opus)",
+        "source_file": "clean_ordin_rules_shared_docs_g2.jsonl",
+        "source_sha256": "6ea934f3816434d2164fcd6c9a97932b4881b323cf4607da5a34ebc38290bfa7",
+        "source_bytes": 6176261,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 5609,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 100,
+        "ok": 88,
+        "wrong_L": 10,
+        "wrong_H": 2,
+        "harmful_rate": 0.02,
+        "wrong_rate": 0.12,
+        "wilson95": [
+          0.0055,
+          0.07
+        ],
+        "exposed_articles_excluded": 6800,
+        "seed": null,
+        "gate_id": "GATE3-ORSDOC-HELIUM-VNEXT-J-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "ok_spot_H": 0,
+        "judge": "claude-opus (tool-less, cross-auditor)",
+        "extractor": "agy:gemini-helium-low",
+        "raw_H": 3,
+        "raw_H_rate": 0.03,
+        "raw_wilson95": [
+          0.0103,
+          0.0845
+        ],
+        "ok_spot_check": "0/15 H",
+        "overlap_prior_runs": 0,
+        "overlap_prev_rounds": 0,
+        "jev_calls": 0,
+        "cost_usd": 0.0
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.3
+      },
+      "build_stats": {
+        "src_tags": 5609,
+        "gate_pass": 5609,
+        "tags": 5609,
+        "view_states": {
+          "checked": 5609
+        },
+        "mech": {
+          "pass": 5609
+        },
+        "manifest_key": "ordin_rules_shared_docs",
+        "source_sha256": "6ea934f3816434d2164fcd6c9a97932b4881b323cf4607da5a34ebc38290bfa7",
+        "unique_articles": 1643,
+        "ledger_units": 14811,
+        "bound_full_article_units": 4004,
+        "schema_fail_count": 0,
+        "real_spans_ok": 5609,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {},
+        "field_support_quote_missing": {
+          "procedure": 2286
+        },
+        "scope_distribution": {
+          "local": 5609
+        },
+        "sharing_distribution": {
+          "본인만 낼 수 있음": 4701,
+          "대체 가능 후보": 494,
+          "공동이용 확인 명시": 238,
+          "불명": 176
+        },
+        "local_only": true,
+        "unique_orgs": 241,
+        "abstract_delegated_coords": 216,
+        "paid_api_usd": 0.0,
+        "jev_calls": 0
+      }
+    },
+    "penalty_link": {
+      "batch": "penalty_link",
+      "kind": "tags",
+      "schema_version": "penalty-link@v2.0-lane-k (의무↔벌칙 연결 · 중앙 법령)",
+      "version": "20261220_115445",
+      "promoted_at": "2026-12-20T11:54:47+09:00",
+      "filter": "mech_pass_cite_ok",
+      "gate_id": "GATE3-PENALTY-LINK-HELIUM-K-20261220",
+      "gate_note": "레인 K Gemini Helium $0 전수 재추출 구출(1,300/1,300행 완주 → 7,448건 · 973행 · 561법령, 옛 Solar G-4 1,867건 H=16.0% HOLD 대비 4.0배 증량). 극성 보존 강제·징역/벌금 양쪽 상한 완전성·자기참조 차단·엄격 원문 스팬 적용. 비노출 100건(excl=150, overlap=0) Claude Opus 5.5 교차감사 OK=84/L=15/H=1(1.00%, Wilson 95% [0.18%, 5.45%], 극성 반전 0·징역 상한 누락 0·추론 삽입 0). 독립 근-1~4·스-1 검증 7,448/7,448(100.0%) 전원 checked 승격. GATED_TIER2_BATCHES(벌칙·과태료·벌금·징역·금고·처벌·형벌) 의도 게이팅.",
+      "audit_summary": {
+        "source": "manifest_ready_lane_k_penalty_link.json (penalty_link, opus_r1_unexposed(excl=150, overlap=0))",
+        "source_file": "normalized_penalty_link.jsonl",
+        "source_sha256": "3155bc2bc88419e0030450418dc3811d59ee19814a5f9309a3af58c6954aebf0",
+        "source_bytes": 4844356,
+        "manifest_spans_ok_rate": 1.0,
+        "real_spans_ok": 7448,
+        "real_spans_fail": 0,
+        "real_spans_fail_ids": [],
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "sample_items": 100,
+        "ok": 84,
+        "wrong_L": 15,
+        "wrong_H": 1,
+        "harmful_rate": 0.01,
+        "wrong_rate": 0.16,
+        "wilson95": [
+          0.0018,
+          0.0545
+        ],
+        "exposed_articles_excluded": null,
+        "seed": null,
+        "gate_id": "GATE3-PENALTY-LINK-HELIUM-K-20261220",
+        "gate": "Gate3 해로운 오류 ≤5%",
+        "dual_certification": {
+          "manifest_file": "manifest_ready_lane_k_penalty_link.json",
+          "manifest_entry": "penalty_link",
+          "original_file": "penalty_link_k_clean.jsonl",
+          "original_sha256": "86f5f00a42859255481b9c8ad1bac04e764b9aa1c3726d581a1f3204e858451c",
+          "original_items": 7448,
+          "original_rows": 973,
+          "schema": "penalty-link@v2.0-lane-k",
+          "audit": {
+            "sample_n": 100,
+            "true_H": 1,
+            "true_L": 15,
+            "true_H_rate": 0.01,
+            "true_H_wilson95": [
+              0.0018,
+              0.0545
+            ],
+            "round": "opus_r1_unexposed(excl=150, overlap=0)",
+            "per_model": {
+              "claude_opus_r1": {
+                "n": 100,
+                "H": 1,
+                "L": 15,
+                "h_pct": 1.0
+              }
+            }
+          }
+        },
+        "judge": "claude-opus-5-5 (effort=medium, lightweight no-tool)",
+        "extractor": "agy:gemini-helium-low",
+        "excluded_count": 150,
+        "overlap_with_excluded": 0,
+        "polarity_inversions": 0,
+        "omitted_prison_bounds": 0,
+        "hallucinations": 0,
+        "prior_g4_solar_baseline": {
+          "clean_items": 1867,
+          "clean_rows": 454,
+          "H_rate_pct": 16.0,
+          "H_rate_incl_prison_omission_pct": 36.0,
+          "status": "HOLD_NEEDS_VNEXT_RETAG"
+        },
+        "jev_calls": 0,
+        "cost_usd": 0.0
+      },
+      "gates": {
+        "max_fail": 0.05,
+        "max_harmful": 0.05,
+        "max_wrong": 0.25
+      },
+      "build_stats": {
+        "src_tags": 7448,
+        "gate_pass": 7448,
+        "tags": 7448,
+        "view_states": {
+          "checked": 7448
+        },
+        "mech": {
+          "pass": 7448
+        },
+        "manifest_key": "penalty_link",
+        "source_sha256": "86f5f00a42859255481b9c8ad1bac04e764b9aa1c3726d581a1f3204e858451c",
+        "unique_articles": 973,
+        "ledger_units": 13329,
+        "bound_full_article_units": 7106,
+        "schema_fail_count": 0,
+        "real_spans_ok": 7448,
+        "real_spans_fail": 0,
+        "quote_normalized_count": 0,
+        "quote_normalized_ids": [],
+        "field_support_full_art_missing": {},
+        "field_support_quote_missing": {},
+        "unique_laws": 561,
+        "by_sanction": {
+          "과태료": 4079,
+          "징역": 21,
+          "징역 또는 벌금": 2839,
+          "벌금": 509
+        },
+        "by_duty_kind": {
+          "기타": 5091,
+          "신고": 1110,
+          "허가·인가": 722,
+          "등록": 440,
+          "신청": 85
+        },
+        "by_polarity": {
+          "금지행위": 599,
+          "위반·미이행": 4607,
+          "거부·방해": 642,
+          "거짓·부정": 1393,
+          "취소·정지 후 행위": 207
+        },
+        "with_exemption_proviso": 836,
+        "source_rows_clean": 973
+      }
+    }
+  },
+  "updated": "2026-12-20T11:55:21+09:00"
+}

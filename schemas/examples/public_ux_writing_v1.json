@@ -1,0 +1,231 @@
+{
+  "name": "public_ux_writing_v1",
+  "schema_id": "public-ux-writing",
+  "version": "1.0",
+  "owner": "개인 실험 (공공 UX 라이팅 시범 스키마)",
+  "title": "행정정음 3대 원칙·6대 전환 기준 기반 민원서식·안내문 권위적 표현 진단",
+  "scope": {
+    "sources": [
+      "form",
+      "web_notice",
+      "admrul"
+    ],
+    "asof": "2026-12-19"
+  },
+  "instructions": "민원 서식·누리집 안내문·통지문에서 「행정정음」 3대 원칙(존중·공감 / 명확한 설명 / 완결된 행동 안내)과 6대 전환 기준(명령·지시·음슴체, 경고·처벌 최우선 배치, 결과만 던지는 반려·기각, 힘든 순간의 기계적 통보, 공급자 한자어·약호·오타, 원인 없는 오류·막연한 제한)에 어긋나는 권위적·불친절·난해 표현을 추출한다. 모든 항목은 원문에서 문제가 되는 핵심 표현을 한 글자도 바꾸지 않고 q_problem에, 문맥 문장을 q에 그대로 복사해야 한다. 이미 정중한 요청('~해 주세요')이거나 보완·불복 안내 또는 따뜻한 위로가 갖춰진 문장은 추출하지 않는다. [서식번호]/[결재란]/[기관코드]/[제목] 구간만 단독 인용하지 않는다.",
+  "fields": {
+    "principle": {
+      "type": "enum",
+      "enum": [
+        "존중·공감",
+        "명확한 설명",
+        "완결된 행동 안내"
+      ],
+      "required": true,
+      "desc": "행정정음 3대 원칙 중 위반·개선 대상 원칙"
+    },
+    "criterion": {
+      "type": "enum",
+      "enum": [
+        "명령·지시·음슴체",
+        "경고·처벌 최우선 배치",
+        "결과만 던지는 반려·기각",
+        "힘든 순간의 기계적 통보",
+        "공급자 한자어·약호·오타",
+        "원인 없는 오류·막연한 제한"
+      ],
+      "required": true,
+      "desc": "행정정음 6대 전환 기준 중 해당 유형(존중·공감: 명령·경고·힘든순간 / 명확한 설명: 한자어·약호·오타 / 완결된 행동 안내: 반려기각·오류제한)"
+    },
+    "problem_phrase": {
+      "type": "string",
+      "required": true,
+      "desc": "개선이 필요한 권위적·불친절·난해 원문 표현 핵심 구절(40자 이내)"
+    },
+    "q_problem": {
+      "type": "string",
+      "required": true,
+      "desc": "problem_phrase를 포함하는 원문 직결 서브쿼트(q 안에 한 글자도 바꾸지 않고 포함)"
+    },
+    "severity": {
+      "type": "enum",
+      "enum": [
+        "높음",
+        "중간",
+        "낮음"
+      ],
+      "required": true,
+      "desc": "국민 체감 불편도·우선 개선 심각도"
+    },
+    "suggested_rewrite": {
+      "type": "string",
+      "required": true,
+      "from_source": false,
+      "desc": "행정정음 6대 전환 기준을 적용한 국민어 개선 제안 문구"
+    },
+    "basis_law": {
+      "type": "string",
+      "required": false,
+      "desc": "서식·안내문의 근거 법령명(원문에 명시된 경우, 예: 주민등록법)"
+    },
+    "basis_article": {
+      "type": "string",
+      "required": false,
+      "desc": "근거 조문번호(원문에 명시된 경우, 예: 제29조)"
+    }
+  },
+  "evidence": {
+    "field": "q",
+    "required": true,
+    "rule": "문제 표현과 문맥이 드러나는 원문 문장·구절을 한 글자도 바꾸지 않고 10~180자로 복사(줄임표 금지)",
+    "min_len": 10
+  },
+  "slot_key": {
+    "mode": "sentence_code",
+    "field": "criterion"
+  },
+  "guards": {
+    "spec_version": "2.0",
+    "min_quote_chars": 10,
+    "max_quote_chars": 180,
+    "field_max_chars": {
+      "problem_phrase": 45
+    },
+    "required_subquotes": {
+      "problem_phrase": {
+        "field": "q_problem",
+        "required": true,
+        "must_be_in_q": true,
+        "min_chars": 2,
+        "max_chars": 80,
+        "support_need": 0.6,
+        "forbid_orphan": true
+      }
+    },
+    "forbid_section_headers": [
+      "[서식번호]",
+      "[결재란]",
+      "[기관코드]",
+      "[제목]"
+    ],
+    "forbid_quote_regex": [
+      {
+        "pattern": "^\\s*\\d{4}\\.\\s*\\d{1,2}\\.\\s*\\d{1,2}\\.?\\s*$",
+        "code": "decl_bare_date_only",
+        "detail": "단순 시행일·작성일 날짜만 인용함"
+      },
+      {
+        "pattern": "^\\s*(?:문의처|담당\\s*부서)\\s*[:：]",
+        "code": "decl_contact_header_only",
+        "detail": "단순 문의처·담당부서 표기는 UX 라이팅 권위적 표현이 아님"
+      }
+    ],
+    "max_items_per_unit": 5,
+    "label_polarity_rules": [
+      {
+        "label_field": "principle",
+        "label": "존중·공감",
+        "target_field": "criterion",
+        "require_regex": "^(명령·지시·음슴체|경고·처벌 최우선 배치|힘든 순간의 기계적 통보)$",
+        "code": "ux_principle_criterion_mismatch",
+        "detail": "'존중·공감' 원칙은 명령·지시·음슴체, 경고·처벌 최우선 배치, 힘든 순간의 기계적 통보 기준과만 짝지어야 함"
+      },
+      {
+        "label_field": "principle",
+        "label": "명확한 설명",
+        "target_field": "criterion",
+        "require_regex": "^공급자 한자어·약호·오타$",
+        "code": "ux_principle_criterion_mismatch",
+        "detail": "'명확한 설명' 원칙은 공급자 한자어·약호·오타 기준과 짝지어야 함"
+      },
+      {
+        "label_field": "principle",
+        "label": "완결된 행동 안내",
+        "target_field": "criterion",
+        "require_regex": "^(결과만 던지는 반려·기각|원인 없는 오류·막연한 제한)$",
+        "code": "ux_principle_criterion_mismatch",
+        "detail": "'완결된 행동 안내' 원칙은 결과만 던지는 반려·기각 또는 원인 없는 오류·막연한 제한 기준과 짝지어야 함"
+      },
+      {
+        "label_field": "criterion",
+        "label": "명령·지시·음슴체",
+        "target_field": "q_problem",
+        "require_regex": "하시오|할\\s*것|요망|하여야\\s*함|해야\\s*함|불가함|제출함|기재함|표시함|지참함|작성할\\s*것|제출할\\s*것|기입하시오|임[.\\s]*$|함[.\\s]*$|됨[.\\s]*$",
+        "forbid_regex": "(?:해\\s*주세요|해\\s*주십시오|부탁드립니다|바랍니다)[.\\s]*$",
+        "code": "ux_command_polarity_mismatch",
+        "detail": "명령·지시·음슴체 기준인데 명령·음슴체 어미가 없거나 이미 정중한 요청 표현임"
+      },
+      {
+        "label_field": "criterion",
+        "label": "경고·처벌 최우선 배치",
+        "target_field": "q_problem",
+        "require_regex": "과태료|형사\\s*처벌|처벌|고발|벌금|징역|압류|강제\\s*징수|불이익|제재|허위\\s*기재",
+        "code": "ux_warning_cue_missing",
+        "detail": "경고·처벌 최우선 배치 기준인데 처벌·과태료·고발·압류 등 경고 단서가 없음"
+      },
+      {
+        "label_field": "criterion",
+        "label": "결과만 던지는 반려·기각",
+        "target_field": "q_problem",
+        "require_regex": "반려|기각|불허가|거부|각하|불가|미비",
+        "forbid_regex": "(?:(?:이의\\s*신청|행정\\s*심판).{0,30}(?:일\\s*이내|일\\s*안에)|(?:일\\s*이내|일\\s*안에).{0,20}(?:이의\\s*신청|행정\\s*심판))",
+        "code": "ux_bare_rejection_mismatch",
+        "detail": "결과만 던지는 반려·기각 기준인데 반려·기각 단서가 없거나 이미 불복·보완 절차가 안내됨"
+      },
+      {
+        "label_field": "criterion",
+        "label": "힘든 순간의 기계적 통보",
+        "target_field": "q_problem",
+        "require_regex": "망자|사망|유산|산재|실직|폐업|재난|피해|유족|사별",
+        "forbid_regex": "위로|경황|유감|삼가|마음이\\s*무겁",
+        "code": "ux_empathy_polarity_mismatch",
+        "detail": "힘든 순간의 기계적 통보 기준인데 해당 상황 단서가 없거나 이미 위로 표현이 포함됨"
+      },
+      {
+        "label_field": "criterion",
+        "label": "공급자 한자어·약호·오타",
+        "target_field": "q_problem",
+        "require_regex": "당해|익일|상기|불요|지참|갈음|개서|미비|구비|경유|민원24|교도서|오국인|자당법|[A-Z]\\d{3}[A-Z]?|\\d[\\d,]*\\s*byte",
+        "code": "ux_jargon_cue_missing",
+        "detail": "공급자 한자어·약호·오타 기준인데 해당 난해어·약호·폐지명칭·오타 단서가 없음"
+      },
+      {
+        "label_field": "criterion",
+        "label": "원인 없는 오류·막연한 제한",
+        "target_field": "q_problem",
+        "require_regex": "잘못\\s*입력|오류|이용\\s*불가|이용\\s*시간이\\s*아닙|접근\\s*불가|처리할\\s*수\\s*없|실패|제한됩니다",
+        "code": "ux_vague_error_cue_missing",
+        "detail": "원인 없는 오류·막연한 제한 기준인데 오류·이용불가·제한 단서가 없음"
+      }
+    ],
+    "graph_mapping": {
+      "enabled": true,
+      "law_name_fields": [
+        "basis_law"
+      ],
+      "article_fields": [
+        "basis_article"
+      ],
+      "extract_from_text_fields": [
+        "q"
+      ],
+      "relation": "UX_ISSUE_ON_STATUTE",
+      "node_kind": "ux_writing_issue",
+      "label_field": "criterion"
+    }
+  },
+  "models": {
+    "first": "upstage:solar-mini-4-5",
+    "escalate": "og:deepseek/deepseek-v4.1-flash-eco"
+  },
+  "routing": {
+    "first": "upstage:solar-mini-4-5",
+    "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+    "retry_low_jev": false,
+    "budget_usd": 5.0
+  },
+  "judge": {
+    "question": "원문과 추출 JSON을 비교하라. 행정정음 3대 원칙·6대 기준에 해당하는 권위적·불친절·난해 표현이 원문에 실제로 있고 q_problem이 원문 그대로이며 이미 친절한 표현을 오탐하지 않았으면 1, 아니면 0.",
+    "threshold": 0.7
+  }
+}

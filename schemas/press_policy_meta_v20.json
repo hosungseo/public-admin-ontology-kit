@@ -1,0 +1,199 @@
+{
+  "name": "press_policy_meta_v20",
+  "schema_id": "press_policy_meta",
+  "version": "2.0",
+  "supersedes": "press_policy_meta@1.3",
+  "owner": "개인 실험 (보도자료 정책 메타 v2.0 · context_only 전용)",
+  "title": "보도자료(PRESS) 비구속 정책 메타데이터 칸별 서브쿼트 추출 (v2.0, context_only 전용)",
+  "scope": {
+    "sources": [
+      "press_release"
+    ],
+    "source_role": "context_only",
+    "non_binding": true,
+    "asof": "2026-12-19"
+  },
+  "instructions": "보도자료(PRESS) 비구속 보충 컨텍스트(context_only) 전용 추출이다. 보도자료의 주된 목적(제목 및 첫 문단)이 국민·기업·지자체가 실제로 신청·참여·이용하거나 새로 확정 시행·입법예고·리콜 적용을 받는 정책·지원사업·공모·모집·법령 시행인 경우에만 핵심 정책 1건(명확히 별개면 최대 2건)을 추출한다. [강력 제외 → {\"items\": []}] 보도설명·해명, 인사·부고·현장방문, 행사·기념·주간·캠페인·시상식·포럼·간담회·설명회·MOU·교육 개최, 단속·안전점검·조사계획·R&D·임상·실적 회고·통계·동향·돌파/넘어 실적 헤드라인, 미확정 종합계획·추진방안·국무회의/국회 의결, 마감·소진 안내, 지자체 선정결과 통보, 본문 끝 '한편~' 부수 안내. [칸별 원문 서브쿼트(q_*) 절대 규칙] 채워진 모든 값(policy_name, effective_date, target, apply_channel, related_law)은 반드시 [본문]에서 한 글자도 바꾸지 않고 복사한 각자의 서브쿼트(q_*) 안에 원문 그대로 포함되어야 한다. 불확실하면 값과 q_*를 모두 빈 문자열(\"\")로 비운다. effective_date는 월·일(또는 상시/연중)과 확정 시행·신청·접수·모집·예고 동사가 필수이며 단순 연도·의결일·행사일·단속기간·시행될 예정은 금지한다. target은 35자 이내 명사구이며 수혜·신청 역할 단서(대상/모집/신청/참여/지원)가 q_target에 있어야 한다. apply_channel은 실제 신청·접수·제출 동사가 포함된 공식 창구·URL만 허용하며 '자세한 사항은 ~누리집 확인' 단순 문의 URL이나 korea.kr·유튜브는 금지한다.",
+  "fields": {
+    "policy_type": {
+      "type": "enum",
+      "enum": [
+        "지원·공모·모집",
+        "법령·제도 시행",
+        "입법·행정예고",
+        "리콜·결함시정"
+      ],
+      "required": true,
+      "desc": "보도자료 정책 유형 4종"
+    },
+    "policy_name": {
+      "type": "string",
+      "required": true,
+      "desc": "[본문]의 핵심 정책·사업·법령명 원문 그대로(55자 이내, 제목·도입 500자 정렬)"
+    },
+    "q_policy_name": {
+      "type": "string",
+      "required": true,
+      "desc": "policy_name이 원문 그대로 포함된 [본문] 문장·구절"
+    },
+    "effective_date": {
+      "type": "string",
+      "required": false,
+      "desc": "월·일 또는 상시/연중 포함 확정 시행일·신청·모집·예고 기간 원문 그대로(단순 연도·의결일·행사일·예정 제외, 없으면 \"\")"
+    },
+    "q_effective_date": {
+      "type": "string",
+      "required": false,
+      "desc": "effective_date와 시행·신청·접수·모집·예고 동사가 함께 포함된 [본문] 원문 구절(없으면 \"\")"
+    },
+    "target": {
+      "type": "string",
+      "required": false,
+      "desc": "수혜·신청·적용 대상자/대상기관의 짧은 명사구(35자 이내, 서술절·무생물·단독 '국민' 제외, 없으면 \"\")"
+    },
+    "q_target": {
+      "type": "string",
+      "required": false,
+      "desc": "target과 수혜·신청 역할 단서(대상/모집/신청/참여/지원)가 함께 포함된 [본문] 원문 구절(없으면 \"\")"
+    },
+    "apply_channel": {
+      "type": "string",
+      "required": false,
+      "desc": "실제 신청·접수·제출처/공식 누리집·URL(80자 이내, 단순 확인·문의 URL·korea.kr·유튜브 제외, 없으면 \"\")"
+    },
+    "q_apply_channel": {
+      "type": "string",
+      "required": false,
+      "desc": "apply_channel과 신청·접수·제출·등록·예약·응모 동사가 함께 포함된 [본문] 원문 구절(없으면 \"\")"
+    },
+    "related_law": {
+      "type": "string",
+      "required": false,
+      "desc": "직접 관련 법령·시행령·시행규칙·조례·고시·지침명 원문 그대로(없으면 \"\")"
+    },
+    "q_related_law": {
+      "type": "string",
+      "required": false,
+      "desc": "related_law가 원문 그대로 포함된 [본문] 원문 구절(없으면 \"\")"
+    }
+  },
+  "evidence": {
+    "multi_span": true,
+    "field": "q",
+    "required": true,
+    "rule": "[본문]에서 q_policy_name 및 채워진 핵심 서브쿼트 근거를 한 글자도 바꾸지 않고 복사(복수 구간은 ' / '로 연결, 줄임표 금지, 6~600자)",
+    "min_len": 6
+  },
+  "slot_key": {
+    "mode": "sentence_code",
+    "field": "policy_name"
+  },
+  "guards": {
+    "spec_version": "2.0",
+    "min_quote_chars": 6,
+    "max_quote_chars": 600,
+    "field_max_chars": {
+      "policy_name": 55,
+      "target": 35,
+      "apply_channel": 80
+    },
+    "required_subquotes": {
+      "policy_name": {
+        "field": "q_policy_name",
+        "required": true,
+        "must_be_in_q": true,
+        "min_chars": 4,
+        "max_chars": 240,
+        "support_need": 0.6,
+        "forbid_orphan": true
+      },
+      "effective_date": {
+        "field": "q_effective_date",
+        "required": false,
+        "required_when_filled": true,
+        "must_be_in_q": false,
+        "min_chars": 4,
+        "max_chars": 240,
+        "support_need": 0.6,
+        "forbid_orphan": true
+      },
+      "target": {
+        "field": "q_target",
+        "required": false,
+        "required_when_filled": true,
+        "must_be_in_q": false,
+        "min_chars": 4,
+        "max_chars": 240,
+        "support_need": 0.6,
+        "forbid_orphan": true
+      },
+      "apply_channel": {
+        "field": "q_apply_channel",
+        "required": false,
+        "required_when_filled": true,
+        "must_be_in_q": false,
+        "min_chars": 4,
+        "max_chars": 240,
+        "support_need": 0.5,
+        "forbid_orphan": true
+      },
+      "related_law": {
+        "field": "q_related_law",
+        "required": false,
+        "required_when_filled": true,
+        "must_be_in_q": false,
+        "min_chars": 4,
+        "max_chars": 240,
+        "support_need": 0.6,
+        "forbid_orphan": true
+      }
+    },
+    "forbid_section_headers": [
+      "[제목]"
+    ],
+    "max_items_per_unit": 2,
+    "pre_gate": {
+      "builtin": "press_policy_meta_v20"
+    },
+    "graph_mapping": {
+      "enabled": true,
+      "law_name_fields": [
+        "related_law"
+      ],
+      "extract_from_text_fields": [
+        "q_related_law",
+        "q"
+      ],
+      "relation": "PRESS_MENTIONS_STATUTE",
+      "node_kind": "press_policy_meta",
+      "label_field": "policy_type"
+    }
+  },
+  "models": {
+    "first": "upstage:solar-mini-4-5",
+    "escalate": "og:deepseek/deepseek-v4.1-flash-eco"
+  },
+  "routing": {
+    "first": "upstage:solar-mini-4-5",
+    "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+    "retry_low_jev": false,
+    "budget_usd": 15.0
+  },
+  "judge": {
+    "question": "원문 보도자료와 추출 JSON을 비교하라. 실제 신청·참여·시행·예고·리콜 정책 안내이고 채워진 모든 칸과 각 q_* 서브쿼트가 원문에 정확히 부합하면 1, 행사·단속·실적·선정·보도설명 오추출이거나 칸 값이 틀리면 0.",
+    "threshold": 0.7
+  },
+  "benchmark": {
+    "recommended_model": "upstage:solar-mini-4-5",
+    "unseen_sample": "기출 2,293행 제외 비노출 150행 (노이즈층 35 + 후보층 115)",
+    "true_harmful_rate": 0.0476,
+    "deepseek_harmful_rate": 0.0,
+    "true_harmful_fraction": "0/21 (DeepSeek) · 1/21 (Gemini 초엄격)",
+    "noise_block_rate": 1.0,
+    "pre_gate_filter_rate": 0.407,
+    "cost_per_1000_krw_list": 151.1,
+    "cost_per_1000_krw_promo": 17.2,
+    "avg_latency_sec": 0.72,
+    "gate_status": "PASS (H <= 5%)"
+  }
+}

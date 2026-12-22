@@ -1,0 +1,82 @@
+{
+ "schema_id": "ordin-follow",
+ "version": "0.2",
+ "owner": "개인 실험",
+ "title": "조례가 상위법을 따라가는지(개정 누락 후보)",
+ "scope": {
+  "sources": [
+   "ordin",
+   "law"
+  ],
+  "asof": "2026-12-10"
+ },
+ "instructions": "[조례 조문]과 그것이 인용한 [상위법의 현행 조문]을 비교한다. 조례가 인용한 조문이 현행 상위법에서 없어졌거나, 법령 이름이 바뀌었거나, 조례 내용(기준·금액·기한·대상·용어)이 현행 상위법과 어긋나면 항목으로 적는다. 맞게 따라가고 있으면 items=[]. 판단 근거 인용 q는 조례 쪽 문장에서 그대로 복사한다. 띄어쓰기·사소한 낱말 차이(안전요원/안전관리요원)는 어긋남으로 올리지 않는다.",
+ "fields": {
+  "issue": {
+   "type": "enum",
+   "enum": [
+    "인용 조문 없음·이동",
+    "법령명 변경",
+    "기준·금액·기한 불일치",
+    "용어·기관명 불일치",
+    "위임 범위 초과 의심",
+    "기타"
+   ],
+   "required": true,
+   "desc": "어긋남 종류"
+  },
+  "detail": {
+   "type": "string",
+   "required": true,
+   "desc": "무엇이 어긋나는지 40자 이내"
+  },
+  "parent_q": {
+   "type": "string",
+   "required": false,
+   "desc": "상위법 쪽 대응 문장 그대로 복사(없으면 빈 문자열)"
+  },
+  "target": {
+   "type": "enum",
+   "enum": [
+    "국민·기업",
+    "기관→국민",
+    "기관 간",
+    "혼합·불명"
+   ],
+   "required": true,
+   "desc": "의무를 지거나 영향을 받는 쪽: 국민·기업이 하는 일이면 국민·기업, 기관이 국민(신청인·신고인 등)에게 하는 통지·처분이면 기관→국민, 행정기관·지자체·공공기관끼리만 오가는 일이면 기관 간"
+  }
+ },
+ "evidence": {
+  "field": "q",
+  "required": true,
+  "rule": "원문에서 그대로 복사한 30~120자",
+  "min_len": 15
+ },
+ "models": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "note": "오너 결정 2026-12-10: 추출은 eco만. GLM·Qwen4·솔라는 감사 모델 구축 뒤 재검토"
+ },
+ "routing": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "retry_low_jev": false,
+  "budget_usd": 15.0
+ },
+ "judge": {
+  "question": "[조례 조문]과 [상위법 현행 조문], '추출' JSON을 비교하라. 추출이 지적한 어긋남이 두 원문을 보면 실제로 성립하면 1에 가깝게, 실제로는 맞게 따라가고 있는데 어긋난다고 했거나 근거가 없으면 0에 가깝게.",
+  "threshold": 0.7
+ },
+ "graph": {
+  "org_fields": []
+ },
+ "model_choice": {
+  "rule": "솔라 미니 4.5 표본 100행 → 감사 해로운 오류 ≤5%면 솔라 전수, 아니면 eco (오너 결정 2026-12-10)",
+  "model": "eco",
+  "solar_test": "미시험",
+  "audit": [
+   "감사 관문 통과(v0.2 표본)"
+  ]
+ }
+}

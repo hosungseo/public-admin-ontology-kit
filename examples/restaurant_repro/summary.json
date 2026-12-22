@@ -1,0 +1,75 @@
+{
+ "schema": "biz-restaurant@0.2",
+ "rows": 218,
+ "tagged_now": 218,
+ "seconds": 403,
+ "grades": {
+  "candidate": 72,
+  "no_extraction_unverified": 135,
+  "adopted": 11
+ },
+ "status": {
+  "valid": 218
+ },
+ "item_grades": {
+  "candidate": 121,
+  "adopted": 41
+ },
+ "tags": 162,
+ "models": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "run_tag": "repro"
+ },
+ "gates": {
+  "og:deepseek/deepseek-v4.1-flash-eco": [
+   [
+    1796903155,
+    "up",
+    27
+   ],
+   [
+    1796903173,
+    "up",
+    28
+   ],
+   [
+    1796903200,
+    "up",
+    29
+   ],
+   [
+    1796903220,
+    "up",
+    30
+   ],
+   [
+    1796903320,
+    "up",
+    31
+   ]
+  ]
+ },
+ "lane_usage": {
+  "og_usd": 0.026576155200000003,
+  "upstage_usd_est": 0.0,
+  "calls": 30,
+  "throttled": 0,
+  "errors": 0
+ },
+ "spend_usd_this_run": {
+  "haiku": 0.0256,
+  "sonnet": 0.001,
+  "jev_usd": 0.162,
+  "reserved": -0.0,
+  "reserved_og": -0.0,
+  "jev_calls": 162,
+  "jev_errors": 0,
+  "stopped_by_budget": 0,
+  "batches": 28,
+  "n_batches_done": 28,
+  "avg_batch_usd": 0.0014,
+  "avg_up_usd": 0.0005,
+  "n_up": 2
+ }
+}

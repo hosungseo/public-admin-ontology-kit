@@ -1,0 +1,211 @@
+{
+ "schema_id": "apply-duty",
+ "version": "1.5-v03",
+ "owner": "개인 실험",
+ "title": "국민·기관이 해야 하는 신청·신고 의무와 그 기한 (판정기준 v1.5)",
+ "scope": {
+  "sources": [
+   "law"
+  ],
+  "asof": "2026-12-14"
+ },
+ "instructions": "[가장 중요] 원문이 '~신고하여야 한다'이면 앞에 '○○하려는 자'나 '○○하고자 하는 자'가 붙어도 반드시 kind=신고(의무)이다(의-4). 반면 '○○하려는 자·받으려는 자는 신청/제출하여야 한다'나 '~신청할 수 있다'는 원할 때만 하는 신청이므로 kind=신청(임의)이다(의-2/3). 사유가 생기면 반드시 신청해야 하는 경우만 신청(의무)를 쓴다. 행정기관이 처분·지정·계획 등을 알리는 공고·고시·통보는 kind=통지(단, 기준·규범 제정 위임 고시는 제외), 납부·반납은 kind=납부·반납이다. 기한·받는 기관·전제 요건(cond)이 원문에 없으면 빈 문자열로 둔다.",
+ "fields": {
+  "kind": {
+   "type": "enum",
+   "enum": [
+    "신고(의무)",
+    "신청(의무)",
+    "신청(임의)",
+    "제출·보고",
+    "통지",
+    "납부·반납",
+    "기타"
+   ],
+   "required": true,
+   "desc": "행위 종류"
+  },
+  "duty_holder": {
+   "type": "string",
+   "required": true,
+   "desc": "하는 사람·기관, 원문 낱말로"
+  },
+  "receiver": {
+   "type": "string",
+   "required": false,
+   "desc": "받는 기관·상대방, 원문 낱말로. 없으면 빈 문자열"
+  },
+  "trigger": {
+   "type": "string",
+   "required": false,
+   "desc": "언제·무슨 일이 생기면 (20자 이내)"
+  },
+  "deadline": {
+   "type": "string",
+   "required": false,
+   "desc": "기한 원문 그대로(예: 사유가 발생한 날부터 30일 이내). 없으면 빈 문자열"
+  },
+  "target": {
+   "type": "enum",
+   "enum": [
+    "국민·기업",
+    "기관→국민",
+    "기관 간",
+    "혼합·불명"
+   ],
+   "required": true,
+   "desc": "주체·상대방 쌍(의-6): 민간 주체=국민·기업, 기관→국민·일반 공고=기관→국민, 행정기관 상호=기관 간, 판별 불가 시만=혼합·불명"
+  },
+  "cond": {
+   "type": "string",
+   "required": false,
+   "desc": "전제 요건·명령(의-7: 허가요건, 제출명령, 없으면 빈 문자열)"
+  }
+ },
+ "evidence": {
+  "field": "q",
+  "required": true,
+  "rule": "원문에서 그대로 복사한 30~120자",
+  "min_len": 15
+ },
+ "slot_key": {
+  "mode": "sentence_code",
+  "field": "kind"
+ },
+ "models": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "note": "오너 결정 2026-12-10: 추출은 eco만. GLM·Qwen4·솔라는 감사 모델 구축 뒤 재검토"
+ },
+ "routing": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "retry_low_jev": false,
+  "budget_usd": 15.0
+ },
+ "judge": {
+  "question": "원문과 '추출' JSON을 판정기준 v1.5로 비교하라. 원문이 '신고하여야 한다'이면('하려는 자'가 붙어도) 신고(의무)이고, '신청/제출하여야 한다'에 '하려는 자'가 붙으면 신청(임의), 처분·계획 공고·고시·통보는 통지, 납부·반납은 납부·반납이다. 각 항목의 kind·duty_holder·receiver·deadline·target·cond가 원문과 맞으면 1에 가깝게, 지어냈거나 틀렸으면 0에 가깝게.",
+  "threshold": 0.7
+ },
+ "graph": {
+  "org_fields": [
+   "receiver"
+  ]
+ },
+ "postrules": [
+  {
+   "type": "set_if",
+   "when": [
+    {
+     "field": "receiver",
+     "regex": "신청인|신고인|국민|민원인|주민|당사자"
+    },
+    {
+     "field": "target",
+     "equals": "기관 간"
+    }
+   ],
+   "set": {
+    "target": "기관→국민"
+   }
+  },
+  {
+   "type": "set_if",
+   "when": [
+    {
+     "field": "kind",
+     "equals": "통지"
+    },
+    {
+     "field": "target",
+     "equals": "기관 간"
+    },
+    {
+     "field": "q",
+     "regex": "신청인|신고인|민원인|당사자|주민|관보|공보|누리집|공고"
+    }
+   ],
+   "set": {
+    "target": "기관→국민"
+   }
+  },
+  {
+   "type": "drop_unless",
+   "field": "q",
+   "regex": "신청|신고|제출|보고|통지|통보|공고|고시|열람|납부|반납|알려|알리|등록|첨부|하여야|해야|한다"
+  },
+  {
+   "type": "set_if",
+   "when": [
+    {
+     "field": "kind",
+     "equals": "신청(의무)"
+    },
+    {
+     "field": "q",
+     "regex": "(하|받)(으)?려는|하고자|받고자"
+    }
+   ],
+   "set": {
+    "kind": "신청(임의)"
+   }
+  },
+  {
+   "type": "set_if",
+   "when": [
+    {
+     "field": "target",
+     "equals": "기관 간"
+    },
+    {
+     "field": "duty_holder",
+     "regex": "(장관|청장|처장|시장|군수|구청장|도지사|지사|기관|위원회|공단|공사|행정|지방자치단체|국가|교육감|본부장|센터장|의 장|공무원|서기|검사|판사|법원|경찰|세무서|담당자|관서|부장관)",
+     "negate": true
+    }
+   ],
+   "set": {
+    "target": "국민·기업"
+   }
+  },
+  {
+   "type": "set_if",
+   "when": [
+    {
+     "field": "target",
+     "equals": "국민·기업"
+    },
+    {
+     "field": "duty_holder",
+     "regex": "(장관|청장|처장|시장|군수|구청장|도지사|지사|기관|위원회|공단|공사|행정|지방자치단체|국가|교육감|본부장|센터장|의 장|공무원|서기|검사|판사|법원|경찰|세무서|담당자|관서|부장관)"
+    },
+    {
+     "field": "receiver",
+     "regex": "(장관|청장|처장|시장|군수|구청장|도지사|지사|기관|위원회|공단|공사|행정|지방자치단체|국가|교육감|본부장|센터장|의 장|공무원|서기|검사|판사|법원|경찰|세무서|담당자|관서|부장관)"
+    }
+   ],
+   "set": {
+    "target": "기관 간"
+   }
+  },
+  {
+   "type": "set_if",
+   "when": [
+    {
+     "field": "target",
+     "equals": "국민·기업"
+    },
+    {
+     "field": "duty_holder",
+     "regex": "(장관|청장|처장|시장|군수|구청장|도지사|지사|기관|위원회|공단|공사|행정|지방자치단체|국가|교육감|본부장|센터장|의 장|공무원|서기|검사|판사|법원|경찰|세무서|담당자|관서|부장관)"
+    }
+   ],
+   "set": {
+    "target": "기관→국민"
+   }
+  }
+ ],
+ "model_choice": {
+  "model": "eco",
+  "note": "DeepSeek V4.1 Flash Eco + postrules 비노출 교차감사 H=4.1% 통과 (Solar 10% 불통과 → Eco 권장, docs/SCHEMA_BENCHMARKS.md)"
+ }
+}

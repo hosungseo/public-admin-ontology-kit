@@ -1,0 +1,92 @@
+{
+ "schema_id": "mois-permits",
+ "version": "0.2",
+ "owner": "개인 실험",
+ "title": "행정안전부 소관 법령의 신고·허가·과태료 사무 목록",
+ "scope": {
+  "sources": [
+   "law"
+  ],
+  "filter": {
+   "ministry": "행정안전부",
+   "keywords": [
+    "신고",
+    "허가",
+    "과태료",
+    "등록",
+    "인가",
+    "지정"
+   ]
+  },
+  "asof": "2026-12-10"
+ },
+ "instructions": "조문이 국민·법인·기관에게 지우는 신고·허가·등록 등 행정 사무나 과태료를 찾는다. 조문이 그런 사무를 직접 정하지 않으면(정의·위임·준용만) items를 빈 배열로 둔다.",
+ "fields": {
+  "kind": {
+   "type": "enum",
+   "enum": [
+    "신고",
+    "허가",
+    "등록",
+    "인가·승인",
+    "지정",
+    "과태료",
+    "기타"
+   ],
+   "required": true,
+   "desc": "사무 종류"
+  },
+  "duty_holder": {
+   "type": "string",
+   "required": true,
+   "desc": "하는 사람(누가 신고·신청하는가 / 과태료는 부과 대상). 원문 낱말로"
+  },
+  "authority": {
+   "type": "string",
+   "required": false,
+   "desc": "받는 기관(신고처·허가권자·부과권자). 원문에 없으면 빈 문자열"
+  },
+  "what": {
+   "type": "string",
+   "required": true,
+   "desc": "무엇을(사무 대상) 20자 이내 요약"
+  },
+  "max_fine": {
+   "type": "string",
+   "required": false,
+   "desc": "과태료일 때 상한 금액 원문 그대로(예: 300만원). 아니면 빈 문자열"
+  }
+ },
+ "evidence": {
+  "field": "q",
+  "required": true,
+  "rule": "원문에서 그대로 복사한 30~120자",
+  "min_len": 15
+ },
+ "routing": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "retry_low_jev": false,
+  "budget_usd": 15.0
+ },
+ "judge": {
+  "question": "원문과 '추출' JSON을 비교하라. 추출된 각 항목이 원문에 실제로 정해진 내용이고 종류(kind)와 하는 사람·기관이 원문과 맞으면 1에 가깝게, 원문에 없는 내용을 지어냈거나 종류가 틀렸으면 0에 가깝게.",
+  "threshold": 0.7
+ },
+ "graph": {
+  "org_fields": [
+   "authority"
+  ]
+ },
+ "models": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "note": "오너 결정 2026-12-10: 추출은 eco만. GLM·Qwen4·솔라는 감사 모델 구축 뒤 재검토"
+ },
+ "model_choice": {
+  "rule": "솔라 미니 4.5 표본 100행 → 감사 해로운 오류 ≤5%면 솔라 전수, 아니면 eco (오너 결정 2026-12-10)",
+  "model": "eco",
+  "solar_test": "미시험(오너 결정 전 전수 완료)",
+  "audit": []
+ }
+}

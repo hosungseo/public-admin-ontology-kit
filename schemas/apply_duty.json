@@ -1,0 +1,156 @@
+{
+ "schema_id": "apply-duty",
+ "version": "1.5",
+ "owner": "개인 실험",
+ "title": "국민·기관이 해야 하는 신청·신고 의무와 그 기한 (판정기준 v1.5)",
+ "scope": {
+  "sources": [
+   "law"
+  ],
+  "asof": "2026-12-14"
+ },
+ "instructions": "조문에서 누군가가 신청·신고·제출·보고·통지·납부·반납을 해야 하는 의무와 그 기한을 찾는다. 과태료·벌칙 대상 나열 조문(범-1), 단순 위임 조문(범-2, '장관이 정하여 고시한다' 등 규범 제정 위임 포함), 법원이 하는 재판·송달·통지(범-3, 단 당사자가 법원에 하는 신청은 포함)는 items=[]. (의-1~4) '~을 신청할 수 있다'와 '~하려는 자는 신청/제출하여야 한다'는 kind=신청(임의)이고, 사유 발생 시 반드시 신청해야 하는 경우만 신청(의무)이다. 단, 원문이 '~신고하여야 한다'이면 앞에 '~하려는 자'나 '~하고자 하는 자'가 붙어도 반드시 kind=신고(의무)로 둔다(의-4). (의-5/9) 행정기관이 처분·지정·계획 등을 알리는 공고·고시·통보는 kind=통지이며, 같은 문장에 붙은 의견수렴·열람은 공고(통지) 항목 하나에 합친다. (의-6) target은 민간 주체 포함 시 국민·기업, 행정기관이 국민·신청인 또는 불특정 일반(공고·고시)에게 알리면 기관→국민, 행정기관끼리만이면 기관 간, 주체 생략·판별 불가 시만 혼합·불명. (의-7/8) cond는 원문에 전제 요건('~을 갖추고' 등)이 있으면 허가요건, 명령 문구가 있으면 제출명령, 없으면 빈 문자열. receiver와 deadline은 원문에 적힌 것만 쓰고 없으면 빈 문자열.",
+ "fields": {
+  "kind": {
+   "type": "enum",
+   "enum": [
+    "신고(의무)",
+    "신청(의무)",
+    "신청(임의)",
+    "제출·보고",
+    "통지",
+    "납부·반납",
+    "기타"
+   ],
+   "required": true,
+   "desc": "행위 종류 (의-1~5: 신고하여야 한다는 '하려는 자'가 붙어도 신고(의무), 처분·계획 공고·고시·통보는 통지, 납부·반납은 납부·반납)"
+  },
+  "duty_holder": {
+   "type": "string",
+   "required": true,
+   "desc": "하는 사람·기관, 원문 낱말로"
+  },
+  "receiver": {
+   "type": "string",
+   "required": false,
+   "desc": "받는 기관·상대방, 원문 낱말로. 없으면 빈 문자열 (의-8/9)"
+  },
+  "trigger": {
+   "type": "string",
+   "required": false,
+   "desc": "언제·무슨 일이 생기면 (20자 이내)"
+  },
+  "deadline": {
+   "type": "string",
+   "required": false,
+   "desc": "기한 원문 그대로(예: 사유가 발생한 날부터 30일 이내). 없으면 빈 문자열"
+  },
+  "target": {
+   "type": "enum",
+   "enum": [
+    "국민·기업",
+    "기관→국민",
+    "기관 간",
+    "혼합·불명"
+   ],
+   "required": true,
+   "desc": "주체·상대방 쌍(의-6): 민간 주체=국민·기업, 기관→국민·일반 공고=기관→국민, 행정기관 상호=기관 간, 판별 불가 시만=혼합·불명"
+  },
+  "cond": {
+   "type": "string",
+   "required": false,
+   "desc": "전제 요건·명령(의-7: 허가요건, 제출명령, 없으면 빈 문자열)"
+  }
+ },
+ "evidence": {
+  "field": "q",
+  "required": true,
+  "rule": "원문에서 그대로 복사한 30~120자",
+  "min_len": 15
+ },
+ "slot_key": {
+  "mode": "sentence_code",
+  "field": "kind"
+ },
+ "models": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "note": "오너 결정 2026-12-10: 추출은 eco만. GLM·Qwen4·솔라는 감사 모델 구축 뒤 재검토"
+ },
+ "routing": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "retry_low_jev": false,
+  "budget_usd": 15.0
+ },
+ "judge": {
+  "question": "원문과 '추출' JSON을 판정기준 v1.5로 비교하라. 원문이 '신고하여야 한다'이면('하려는 자'가 붙어도) 신고(의무)이고, '신청/제출하여야 한다'에 '하려는 자'가 붙으면 신청(임의), 처분·계획 공고·고시·통보는 통지, 납부·반납은 납부·반납이다. 각 항목의 kind·duty_holder·receiver·deadline·target·cond가 원문과 맞으면 1에 가깝게, 지어냈거나 틀렸으면 0에 가깝게.",
+  "threshold": 0.7
+ },
+ "graph": {
+  "org_fields": [
+   "receiver"
+  ]
+ },
+ "postrules": [
+  {
+   "type": "set_if",
+   "when": [
+    {
+     "field": "receiver",
+     "regex": "신청인|신고인|국민|민원인|주민|당사자"
+    },
+    {
+     "field": "target",
+     "equals": "기관 간"
+    }
+   ],
+   "set": {
+    "target": "기관→국민"
+   }
+  },
+  {
+   "type": "set_if",
+   "when": [
+    {
+     "field": "kind",
+     "equals": "통지"
+    },
+    {
+     "field": "target",
+     "equals": "기관 간"
+    },
+    {
+     "field": "q",
+     "regex": "신청인|신고인|민원인|당사자|주민|관보|공보|누리집|공고"
+    }
+   ],
+   "set": {
+    "target": "기관→국민"
+   }
+  },
+  {
+   "type": "jev_recheck",
+   "when": [
+    {
+     "field": "kind",
+     "equals": "신청(의무)"
+    },
+    {
+     "field": "q",
+     "regex": "하려는|받으려는|하고자|받고자"
+    }
+   ],
+   "question": "원문과 '추출 항목'을 보라. 이 신청이 사유가 생기면 원하지 않아도 반드시 해야 하는 신청(의무)이면 1, '○○하려는 자는 신청/제출하여야 한다'처럼 원할 때만 하는 신청(임의)이면 0.",
+   "below": 0.5,
+   "set": {
+    "kind": "신청(임의)"
+   }
+  }
+ ],
+ "model_choice": {
+  "rule": "솔라 미니 4.5 표본 100행 → 감사 해로운 오류 ≤5%면 솔라 전수, 아니면 eco (오너 결정 2026-12-10)",
+  "model": "eco",
+  "solar_test": "솔라 2차 15.4%(117항목), 5차 틀림 20/200(10.0%) > 5% → eco, eco 5/123(4.1%)"
+ }
+}

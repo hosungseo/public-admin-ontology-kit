@@ -1,0 +1,6383 @@
+{
+  "generated_at": "2026-12-15T15:16:17+09:00",
+  "disclaimer": "서호성 개인 실험 도구 · 행정안전부 공식 서비스 아님",
+  "scoring_formula": "confusion_score = (expc_primary*2.2 + expc_secondary*0.8 + cgm_primary*1.0 + cgm_secondary*0.35) * (1 + 0.12*min(cross_org_diversity, 8) + 0.25*recent_ratio_2024plus + 0.35*expc_escalation_ratio)",
+  "overview": {
+    "total_documents": 51291,
+    "unique_article_nodes_analyzed": 33318,
+    "unique_law_nodes_analyzed": 6615,
+    "articles_with_10plus_interps": 2076,
+    "articles_with_50plus_interps": 206,
+    "articles_with_100plus_interps": 65,
+    "analog_target_candidates": 112,
+    "papn_target_candidates": 158
+  },
+  "top_article_god_nodes": [
+    {
+      "node_key": "LAW:001823/제2조",
+      "law_key": "LAW:001823",
+      "law_name": "건축법",
+      "article": "제2조",
+      "label": "건축법 제2조",
+      "catalog_matched": true,
+      "total_interps": 539,
+      "primary_interps": 119,
+      "expc_count": 350,
+      "expc_primary": 18,
+      "cgm_count": 189,
+      "cgm_primary": 101,
+      "expc_escalation_ratio": 0.6494,
+      "interp_org_count": 13,
+      "inquiry_org_count": 87,
+      "top_interp_orgs": [
+        "법제처",
+        "행정안전부",
+        "국토교통부",
+        "산림청"
+      ],
+      "recent_count": 94,
+      "recent_ratio": 0.1787,
+      "confusion_score": 975.36,
+      "analog_reg_count": 10,
+      "analog_reg_ratio": 0.0186,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 263,
+      "papn_signal_ratio": 0.4879,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342227",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0674",
+          "interp_org": "법제처",
+          "interp_date": "2025-11-13",
+          "title": "민원인 - 「건축법」 제2조제1항제11호 각 목 외의 부분의 괄호 부분에서 규정하고 있는 “지형적으로 자동차 통행이 불가능한 경우와 막다른 도로의 경우”에도 같은 호 각 목의 어느 하나의 요건을…"
+        },
+        {
+          "doc_key": "EXPC:342343",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0518",
+          "interp_org": "법제처",
+          "interp_date": "2025-12-03",
+          "title": "서울특별시 - 「도시 및 주거환경정비법」에 따른 하나의 주택단지이나 「주택법」에 따른 둘 이상의 주택단지인 경우, 각 주택단지의 필지 전체를 하나의 대지로 보아 용적률을 산정할 수 있는지 여부(「…"
+        },
+        {
+          "doc_key": "EXPC:342457",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0663",
+          "interp_org": "법제처",
+          "interp_date": "2025-12-17",
+          "title": "민원인 - 도로 등으로 분리된 둘 이상의 필지로 구성된 「주택법」 상 하나의 주택단지인 경우, 해당 주택단지의 필지 전체를 하나의 대지로 보아 용적률을 구할 수 있는지 여부(「건축법」 제2조제1호…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001809/제2조",
+      "law_key": "LAW:001809",
+      "law_name": "주택법",
+      "article": "제2조",
+      "label": "주택법 제2조",
+      "catalog_matched": true,
+      "total_interps": 346,
+      "primary_interps": 81,
+      "expc_count": 258,
+      "expc_primary": 15,
+      "cgm_count": 88,
+      "cgm_primary": 66,
+      "expc_escalation_ratio": 0.7457,
+      "interp_org_count": 7,
+      "inquiry_org_count": 36,
+      "top_interp_orgs": [
+        "법제처",
+        "행정안전부",
+        "국토교통부",
+        "기후에너지환경부"
+      ],
+      "recent_count": 71,
+      "recent_ratio": 0.2064,
+      "confusion_score": 684.27,
+      "analog_reg_count": 10,
+      "analog_reg_ratio": 0.0289,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 188,
+      "papn_signal_ratio": 0.5434,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:339925",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0571",
+          "interp_org": "법제처",
+          "interp_date": "2024-09-13",
+          "title": "민원인 - 법률 제18631호 주택법 일부개정법률 부칙 제2조의 사업계획승인을 받은 경우의 의미(법률 제18631호 주택법 일부개정법률 부칙 제2조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:336523",
+          "authority_tier": "moleg_expc",
+          "case_no": "23-0382",
+          "interp_org": "법제처",
+          "interp_date": "2023-07-10",
+          "title": "국토교통부 - 「주택법」에 따른 ‘수직증축형 리모델링’에 세대수를 증가하지 않는 수직증축 리모델링이 포함되는지 여부(「주택법」 제2조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:336529",
+          "authority_tier": "moleg_expc",
+          "case_no": "23-0402",
+          "interp_org": "법제처",
+          "interp_date": "2023-07-10",
+          "title": "국토교통부 - 「주택법」에 따른 ‘수직증축형 리모델링’에 세대수를 증가하지 않는 수직증축 리모델링이 포함되는지 여부(「주택법」 제2조 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001823/제11조",
+      "law_key": "LAW:001823",
+      "law_name": "건축법",
+      "article": "제11조",
+      "label": "건축법 제11조",
+      "catalog_matched": true,
+      "total_interps": 282,
+      "primary_interps": 56,
+      "expc_count": 225,
+      "expc_primary": 35,
+      "cgm_count": 57,
+      "cgm_primary": 21,
+      "expc_escalation_ratio": 0.7979,
+      "interp_org_count": 6,
+      "inquiry_org_count": 52,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "과학기술정보통신부",
+        "산림청"
+      ],
+      "recent_count": 41,
+      "recent_ratio": 0.1513,
+      "confusion_score": 597.96,
+      "analog_reg_count": 6,
+      "analog_reg_ratio": 0.0213,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 221,
+      "papn_signal_ratio": 0.7837,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:340619",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0716",
+          "interp_org": "법제처",
+          "interp_date": "2025-01-15",
+          "title": "민원인 - 시장 등이 「부동산개발업의 관리 및 육성에 관한 법률」 제4조제1항에 따른 부동산개발에 해당하는 건축허가의 신청을 받은 경우, 그 건축허가 시 부동산개발업 등록 여부를 심사하여 서류 등…"
+        },
+        {
+          "doc_key": "EXPC:339923",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0527",
+          "interp_org": "법제처",
+          "interp_date": "2024-09-13",
+          "title": "민원인 - 「국가를 당사자로 하는 계약에 관한 법률 시행령」 제87조제5항에 따라 공정별 우선순위에 따른 공사를 시행하려는 경우 「건축법」 제11조에 따른 건축허가 및 같은 법 제21조에 따른 착…"
+        },
+        {
+          "doc_key": "EXPC:339937",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0667",
+          "interp_org": "법제처",
+          "interp_date": "2024-09-13",
+          "title": "민원인 - 「국가를 당사자로 하는 계약에 관한 법률 시행령」 제87조제5항에 따라 공정별 우선순위에 따른 공사를 시행하려는 경우 「건축법」 제11조에 따른 건축허가 및 같은 법 제21조에 따른 착…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:009412/제14조",
+      "law_key": "LAW:009412",
+      "law_name": "산지관리법",
+      "article": "제14조",
+      "label": "산지관리법 제14조",
+      "catalog_matched": true,
+      "total_interps": 251,
+      "primary_interps": 83,
+      "expc_count": 118,
+      "expc_primary": 20,
+      "cgm_count": 133,
+      "cgm_primary": 63,
+      "expc_escalation_ratio": 0.4701,
+      "interp_org_count": 7,
+      "inquiry_org_count": 37,
+      "top_interp_orgs": [
+        "법제처",
+        "산림청",
+        "행정안전부",
+        "국토교통부"
+      ],
+      "recent_count": 13,
+      "recent_ratio": 0.0619,
+      "confusion_score": 449.19,
+      "analog_reg_count": 7,
+      "analog_reg_ratio": 0.0279,
+      "analog_reg_types": [
+        "수기대장·물리보관",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 231,
+      "papn_signal_ratio": 0.9203,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "위임·조례·하위규범",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:344529",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0846",
+          "interp_org": "법제처",
+          "interp_date": "2026-12-11",
+          "title": "민원인 - 건축물 신축을 목적으로 산지전용허가를 받아 건축물을 건축하고 지목을 대(垈)로 변경한 토지와 연접한 산지에 대하여 기존 건축물의 부지 증설만을 목적으로 산지전용허가를 받으려는 경우, 산…"
+        },
+        {
+          "doc_key": "EXPC:344535",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0587",
+          "interp_org": "법제처",
+          "interp_date": "2026-12-11",
+          "title": "민원인 - 건축물 신축을 목적으로 산지전용허가를 받아 건축물을 건축하고 지목을 대(垈)로 변경한 토지와 연접한 산지에 대하여 기존 건축물의 부지 증설만을 목적으로 산지전용허가를 받으려는 경우, 산…"
+        },
+        {
+          "doc_key": "EXPC:341307",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0238",
+          "interp_org": "법제처",
+          "interp_date": "2025-05-12",
+          "title": "행정안전부 - 「산업집적활성화 및 공장설립에 관한 법률」 제13조의2에 따라 「산지관리법」 제14조에 따른 산지전용허가가 의제되는 사업에 대한 재해영향평가의 협의 대상 판단기준 (「자연재해대책법…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:009294/제2조",
+      "law_key": "LAW:009294",
+      "law_name": "국토의 계획 및 이용에 관한 법률",
+      "article": "제2조",
+      "label": "국토의 계획 및 이용에 관한 법률 제2조",
+      "catalog_matched": true,
+      "total_interps": 228,
+      "primary_interps": 28,
+      "expc_count": 178,
+      "expc_primary": 1,
+      "cgm_count": 50,
+      "cgm_primary": 27,
+      "expc_escalation_ratio": 0.7807,
+      "interp_org_count": 7,
+      "inquiry_org_count": 46,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "산림청"
+      ],
+      "recent_count": 41,
+      "recent_ratio": 0.183,
+      "confusion_score": 407.6,
+      "analog_reg_count": 2,
+      "analog_reg_ratio": 0.0088,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 144,
+      "papn_signal_ratio": 0.6316,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:331325",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0161",
+          "interp_org": "법제처",
+          "interp_date": "2016-10-24",
+          "title": "민원인 - 기초조사에 관한 개정규정의 적용례를 규정한 “수립하는 도시·군기본계획”의 기준일(구 「국토의 계획 및 이용에 관한 법률」 부칙 제2조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:342963",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0924",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-25",
+          "title": "민원인 - 개발제한구역의 건축물로서 재해로 멸실되어 현존하지 않는 주택을 개발제한구역의 취락지구로 이축하려는 경우, 자기 소유의 토지에 이축하여야 하는지 아니면 자기 소유의 토지가 아닌 토지에도…"
+        },
+        {
+          "doc_key": "EXPC:343339",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0272",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-16",
+          "title": "민원인 - 「개발제한구역의 지정 및 관리에 관한 특별조치법 시행령」 별표 1 제5호다목다)①에 따라 기존 주택의 소유자가 주택을 신축하려는 경우로서 주택 신축에 대하여 토지를 공유하는 다른 공유자…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:010005/제36조",
+      "law_key": "LAW:010005",
+      "law_name": "산림자원의 조성 및 관리에 관한 법률",
+      "article": "제36조",
+      "label": "산림자원의 조성 및 관리에 관한 법률 제36조",
+      "catalog_matched": true,
+      "total_interps": 257,
+      "primary_interps": 213,
+      "expc_count": 28,
+      "expc_primary": 11,
+      "cgm_count": 229,
+      "cgm_primary": 202,
+      "expc_escalation_ratio": 0.1089,
+      "interp_org_count": 2,
+      "inquiry_org_count": 8,
+      "top_interp_orgs": [
+        "산림청",
+        "법제처"
+      ],
+      "recent_count": 1,
+      "recent_ratio": 0.0068,
+      "confusion_score": 390.78,
+      "analog_reg_count": 2,
+      "analog_reg_ratio": 0.0078,
+      "analog_reg_types": [
+        "대면·출석·방문·집합교육",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 184,
+      "papn_signal_ratio": 0.716,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:337815",
+          "authority_tier": "moleg_expc",
+          "case_no": "23-0723",
+          "interp_org": "법제처",
+          "interp_date": "2023-12-20",
+          "title": "산림청 - 법률 제19117호 산림자원의 조성 및 관리에 관한 법률 제36조제4항의 적용 범위(「산림자원의 조성 및 관리에 관한 법률」 제36조제4항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:327243",
+          "authority_tier": "moleg_expc",
+          "case_no": "19-0700",
+          "interp_org": "법제처",
+          "interp_date": "2019-12-24",
+          "title": "산림청 - 「산림자원의 조성 및 관리에 관한 법률」 제36조제7항에 따라 허가 또는 신고 없이 벌채할 수 있는 경우에 해당하면 산림 소유자의 동의가 없어도 되는지(「산림자원의 조성 및 관리에 관한…"
+        },
+        {
+          "doc_key": "EXPC:327893",
+          "authority_tier": "moleg_expc",
+          "case_no": "19-0696",
+          "interp_org": "법제처",
+          "interp_date": "2019-12-24",
+          "title": "산림청 - 「산림자원의 조성 및 관리에 관한 법률」 제36조제7항에 따라 허가 또는 신고 없이 벌채할 수 있는 경우에 해당하면 산림 소유자의 동의가 없어도 되는지(「산림자원의 조성 및 관리에 관한…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001809/제15조",
+      "law_key": "LAW:001809",
+      "law_name": "주택법",
+      "article": "제15조",
+      "label": "주택법 제15조",
+      "catalog_matched": true,
+      "total_interps": 178,
+      "primary_interps": 26,
+      "expc_count": 152,
+      "expc_primary": 18,
+      "cgm_count": 26,
+      "cgm_primary": 8,
+      "expc_escalation_ratio": 0.8539,
+      "interp_org_count": 4,
+      "inquiry_org_count": 23,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "소방청"
+      ],
+      "recent_count": 47,
+      "recent_ratio": 0.2749,
+      "confusion_score": 355.64,
+      "analog_reg_count": 3,
+      "analog_reg_ratio": 0.0169,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 142,
+      "papn_signal_ratio": 0.7978,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342797",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0061",
+          "interp_org": "법제처",
+          "interp_date": "2026-02-19",
+          "title": "민원인 - 「주택법」 제15조에 따라 사업계획의 승인신청 시 산지전용허가의 의제 협의를 위하여 산지 사용ㆍ수익권 증명서류를 제출해야 하는지 여부(「주택법」 제15조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343267",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0237",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-04",
+          "title": "민원인 - 「주택법」 제15조제1항에 따른 주택건설 사업계획승인 이후 같은 법 시행령 제16조제1항제2호에 따른 저당권등의 권리자의 변경이 있는 경우, 사업계획승인권자는 같은 법 제15조제4항에…"
+        },
+        {
+          "doc_key": "EXPC:343503",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0430",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-21",
+          "title": "민원인 - 「도시 및 주거환경정비법」 제57조제1항제1호에 따라 「주택법」 제15조에 따른 사업계획의 승인이 의제되는 사업은 「수도권정비계획법」 제9조에 따른 행위 제한의 대상이 되는지 여부(「수…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:010356/제4조",
+      "law_key": "LAW:010356",
+      "law_name": "기간제 및 단시간근로자 보호 등에 관한 법률",
+      "article": "제4조",
+      "label": "기간제 및 단시간근로자 보호 등에 관한 법률 제4조",
+      "catalog_matched": true,
+      "total_interps": 394,
+      "primary_interps": 114,
+      "expc_count": 6,
+      "expc_primary": 4,
+      "cgm_count": 388,
+      "cgm_primary": 110,
+      "expc_escalation_ratio": 0.0152,
+      "interp_org_count": 3,
+      "inquiry_org_count": 3,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처",
+        "국방부"
+      ],
+      "recent_count": 2,
+      "recent_ratio": 0.0051,
+      "confusion_score": 321.02,
+      "analog_reg_count": 26,
+      "analog_reg_ratio": 0.066,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "사람판단·자격독점"
+      ],
+      "papn_signal_count": 387,
+      "papn_signal_ratio": 0.9822,
+      "top_issues": [
+        "기한·기간·유효·소급",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:315162",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0333",
+          "interp_org": "법제처",
+          "interp_date": "2015-06-02",
+          "title": "민원인 - 기간제교원이 4년을 초과하여 근로하고 있다면, 기간의 정함이 없는 근로계약을 체결한 근로자로 보아야 하는지(「기간제 및 단시간근로자 보호 등에 관한 법률」 제4조제2항 관련)"
+        },
+        {
+          "doc_key": "EXPC:315203",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0129",
+          "interp_org": "법제처",
+          "interp_date": "2015-06-02",
+          "title": "민원인 - 기간제교원이 4년을 초과하여 근로하고 있다면, 기간의 정함이 없는 근로계약을 체결한 근로자로 보아야 하는지(「기간제 및 단시간근로자 보호 등에 관한 법률」 제4조제2항 관련)"
+        },
+        {
+          "doc_key": "EXPC:314619",
+          "authority_tier": "moleg_expc",
+          "case_no": "14-0269",
+          "interp_org": "법제처",
+          "interp_date": "2014-05-12",
+          "title": "고용노동부 - 학교운동부지도자가 기간제근로자 사용기간 제한의 예외에 해당되는지 여부(「기간제 및 단시간근로자 보호 등에 관한 법률」 제4조 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001805/제7조",
+      "law_key": "LAW:001805",
+      "law_name": "식품위생법",
+      "article": "제7조",
+      "label": "식품위생법 제7조",
+      "catalog_matched": true,
+      "total_interps": 174,
+      "primary_interps": 120,
+      "expc_count": 12,
+      "expc_primary": 2,
+      "cgm_count": 162,
+      "cgm_primary": 118,
+      "expc_escalation_ratio": 0.069,
+      "interp_org_count": 5,
+      "inquiry_org_count": 10,
+      "top_interp_orgs": [
+        "식품의약품안전처",
+        "법제처",
+        "해양수산부",
+        "농림축산식품부"
+      ],
+      "recent_count": 114,
+      "recent_ratio": 0.8382,
+      "confusion_score": 319.84,
+      "analog_reg_count": 0,
+      "analog_reg_ratio": 0.0,
+      "analog_reg_types": [],
+      "papn_signal_count": 48,
+      "papn_signal_ratio": 0.2759,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:330099",
+          "authority_tier": "moleg_expc",
+          "case_no": "19-0329",
+          "interp_org": "법제처",
+          "interp_date": "2019-12-24",
+          "title": "민원인 - 외국으로 운항하는 외국 국적 항공기에 공급할 기내식이 「식품위생법」 제7조제3항의 “수출할 식품”에 해당하는지 여부(「식품위생법」 제7조제3항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:313191",
+          "authority_tier": "moleg_expc",
+          "case_no": "06-0361",
+          "interp_org": "법제처",
+          "interp_date": "2007-01-22",
+          "title": "식품의약품안전청-「식품위생법」 제7조(전기분해 알칼리수의 식품의 제조용수 가능 여부)"
+        },
+        {
+          "doc_key": "EXPC:340257",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0652",
+          "interp_org": "법제처",
+          "interp_date": "2024-11-08",
+          "title": "식품의약품안전처 - 다른 날 제조한 다른 품목에 대하여 같은 위반사항이 둘 이상 적발된 경우 등에 대한 행정처분의 일반기준 적용(「식품위생법 시행규칙」 별표 23 Ⅰ 제3호 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:009294/제56조",
+      "law_key": "LAW:009294",
+      "law_name": "국토의 계획 및 이용에 관한 법률",
+      "article": "제56조",
+      "label": "국토의 계획 및 이용에 관한 법률 제56조",
+      "catalog_matched": true,
+      "total_interps": 134,
+      "primary_interps": 33,
+      "expc_count": 108,
+      "expc_primary": 25,
+      "cgm_count": 26,
+      "cgm_primary": 8,
+      "expc_escalation_ratio": 0.806,
+      "interp_org_count": 7,
+      "inquiry_org_count": 42,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "산림청"
+      ],
+      "recent_count": 24,
+      "recent_ratio": 0.189,
+      "confusion_score": 310.66,
+      "analog_reg_count": 0,
+      "analog_reg_ratio": 0.0,
+      "analog_reg_types": [],
+      "papn_signal_count": 115,
+      "papn_signal_ratio": 0.8582,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343511",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0347",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-21",
+          "title": "경상북도 울진군 - 산지에서 쇄골재용 석재를 채취하려는 자가 골재생산에 필요한 쇄석시설을 설치하려는 경우, 「산지관리법」 제25조에 따른 토석채취허가와 별도로 「국토의 계획 및 이용에 관한 법률」…"
+        },
+        {
+          "doc_key": "EXPC:340929",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0125",
+          "interp_org": "법제처",
+          "interp_date": "2025-03-07",
+          "title": "경기도 평택시 - 「국토의 계획 및 이용에 관한 법률」 제56조제4항제2호에 따라 개발행위허가를 받지 않고 할 수 있는 행위의 범위(「국토의 계획 및 이용에 관한 법률」 제56조제4항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:340931",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0126",
+          "interp_org": "법제처",
+          "interp_date": "2025-03-07",
+          "title": "민원인 - 「국토의 계획 및 이용에 관한 법률」 제56조제1항제3호에 따른 개발행위허가 대상의 범위(「국토의 계획 및 이용에 관한 법률」 제56조제1항제3호 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001809/제16조",
+      "law_key": "LAW:001809",
+      "law_name": "주택법",
+      "article": "제16조",
+      "label": "주택법 제16조",
+      "catalog_matched": true,
+      "total_interps": 137,
+      "primary_interps": 43,
+      "expc_count": 106,
+      "expc_primary": 20,
+      "cgm_count": 31,
+      "cgm_primary": 23,
+      "expc_escalation_ratio": 0.7737,
+      "interp_org_count": 5,
+      "inquiry_org_count": 30,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "산림청"
+      ],
+      "recent_count": 5,
+      "recent_ratio": 0.0368,
+      "confusion_score": 310.46,
+      "analog_reg_count": 4,
+      "analog_reg_ratio": 0.0292,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 98,
+      "papn_signal_ratio": 0.7153,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:322235",
+          "authority_tier": "moleg_expc",
+          "case_no": "21-0053",
+          "interp_org": "법제처",
+          "interp_date": "2021-03-25",
+          "title": "민원인 - 사업주체를 변경하는 변경승인을 받은 경우 「주택법」 제16조제1항제1호의 “승인받은 날부터 5년 이내”를 판단하는 기산점(「주택법」 제16조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:317625",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0039",
+          "interp_org": "법제처",
+          "interp_date": "2016-07-28",
+          "title": "평택시 - 주택건설사업계획의 승인에 따라 의제된 도시ㆍ군관리계획의 결정이 주택건설사업계획의 승인이 취소됨에 따라 당연히 취소되는지?(주택법 제17조제1항제5호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:329063",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0160",
+          "interp_org": "법제처",
+          "interp_date": "2016-07-20",
+          "title": "민원인 - 주택건설사업을 시행하려는 대지에 처분금지가처분등기가 경료되어 있는 경우 그 “대지를 사용할 수 있는 권원”의 의미(「주택법」 제16조제4항제2호 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:002118/제119조",
+      "law_key": "LAW:002118",
+      "law_name": "건축법 시행령",
+      "article": "제119조",
+      "label": "건축법 시행령 제119조",
+      "catalog_matched": true,
+      "total_interps": 125,
+      "primary_interps": 45,
+      "expc_count": 91,
+      "expc_primary": 28,
+      "cgm_count": 34,
+      "cgm_primary": 17,
+      "expc_escalation_ratio": 0.728,
+      "interp_org_count": 7,
+      "inquiry_org_count": 24,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "소방청"
+      ],
+      "recent_count": 30,
+      "recent_ratio": 0.2542,
+      "confusion_score": 307.46,
+      "analog_reg_count": 3,
+      "analog_reg_ratio": 0.024,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 37,
+      "papn_signal_ratio": 0.296,
+      "top_issues": [
+        "위임·조례·하위규범",
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343225",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0233",
+          "interp_org": "법제처",
+          "interp_date": "2026-05-26",
+          "title": "경기도 광주시 - 「산업집적활성화 및 공장설립에 관한 법률 시행령」 별표 3 제3호사목에 따른 “건축면적”은 같은 영 제18조의2에 따른 공장건축면적인지, 아니면 「건축법 시행령」 제119조제1항…"
+        },
+        {
+          "doc_key": "EXPC:341321",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0252",
+          "interp_org": "법제처",
+          "interp_date": "2025-05-12",
+          "title": "민원인 - 지하층의 지표면을 산정할 때 적용해야 하는 규정(「건축법 시행령」 제119조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:341541",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0224",
+          "interp_org": "법제처",
+          "interp_date": "2025-06-12",
+          "title": "민원인 - 건축물 바닥면적 산정 시 발코니에 두는 냉방설비 배기장치 전용 설치공간 면적의 산입 방법(「건축법 시행령」 제119조제1항제3호 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:004097/제21조",
+      "law_key": "LAW:004097",
+      "law_name": "식품위생법 시행령",
+      "article": "제21조",
+      "label": "식품위생법 시행령 제21조",
+      "catalog_matched": true,
+      "total_interps": 174,
+      "primary_interps": 91,
+      "expc_count": 32,
+      "expc_primary": 2,
+      "cgm_count": 142,
+      "cgm_primary": 89,
+      "expc_escalation_ratio": 0.1839,
+      "interp_org_count": 6,
+      "inquiry_org_count": 22,
+      "top_interp_orgs": [
+        "식품의약품안전처",
+        "보건복지부",
+        "법제처",
+        "행정안전부"
+      ],
+      "recent_count": 26,
+      "recent_ratio": 0.3377,
+      "confusion_score": 286.69,
+      "analog_reg_count": 3,
+      "analog_reg_ratio": 0.0172,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 104,
+      "papn_signal_ratio": 0.5977,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:315488",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0044",
+          "interp_org": "법제처",
+          "interp_date": "2016-04-19",
+          "title": "민원인 - 집단급식소 식품판매업자의 영업범위(「식품위생법 시행령」 제21조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:315530",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0834",
+          "interp_org": "법제처",
+          "interp_date": "2016-02-15",
+          "title": "익산시 - 「식품위생법 시행령」 제21조제2호에 따른 “최종소비자”의 의미 등(「식품위생법 시행령」 제21조제2호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:344171",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0471",
+          "interp_org": "법제처",
+          "interp_date": "2026-10-29",
+          "title": "해양수산부 - 공유수면관리청이 관로의 형태ㆍ규모 등을 정하여 고시하는 시설을 이용하여 공유수면으로부터 물을 끌어 들이거나 공유수면에 물을 내보내는 행위의 공유수면 점용ㆍ사용허가 면제 범위(「공유수…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:012345/제2조",
+      "law_key": "LAW:012345",
+      "law_name": "공동주택관리법",
+      "article": "제2조",
+      "label": "공동주택관리법 제2조",
+      "catalog_matched": true,
+      "total_interps": 148,
+      "primary_interps": 5,
+      "expc_count": 133,
+      "expc_primary": 4,
+      "cgm_count": 15,
+      "cgm_primary": 1,
+      "expc_escalation_ratio": 0.8986,
+      "interp_org_count": 5,
+      "inquiry_org_count": 16,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "고용노동부",
+        "법무부"
+      ],
+      "recent_count": 45,
+      "recent_ratio": 0.3082,
+      "confusion_score": 277.25,
+      "analog_reg_count": 15,
+      "analog_reg_ratio": 0.1014,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 57,
+      "papn_signal_ratio": 0.3851,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342209",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0676",
+          "interp_org": "법제처",
+          "interp_date": "2025-11-13",
+          "title": "민원인 - 「공동주택관리법」상 “사용자”의 범위에 공동주택의 소유자와 함께 거주 중인 형제ㆍ자매가 포함되는지(「공동주택관리법」 제2조제1항제6호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:332595",
+          "authority_tier": "moleg_expc",
+          "case_no": "21-0529",
+          "interp_org": "법제처",
+          "interp_date": "2021-11-18",
+          "title": "민원인 - 공공임대주택이 「공동주택관리법」 제2조제1항제2호에 따른 “의무관리대상 공동주택”에 해당하는지 여부(「공동주택관리법」 제2조제1항제2호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:327873",
+          "authority_tier": "moleg_expc",
+          "case_no": "17-0279",
+          "interp_org": "법제처",
+          "interp_date": "2017-12-07",
+          "title": "민원인 - 단지를 구분하는 숫자 표시를 제외한 나머지 부분의 단지 명칭이 동일한 경우, 두 개의 공동주택단지를 하나로 볼 수 있는지 여부(「공동주택관리법」 제2조제1항제3호 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:002015/제10조",
+      "law_key": "LAW:002015",
+      "law_name": "화장품법",
+      "article": "제10조",
+      "label": "화장품법 제10조",
+      "catalog_matched": true,
+      "total_interps": 187,
+      "primary_interps": 181,
+      "expc_count": 0,
+      "expc_primary": 0,
+      "cgm_count": 187,
+      "cgm_primary": 181,
+      "expc_escalation_ratio": 0.0,
+      "interp_org_count": 2,
+      "inquiry_org_count": 0,
+      "top_interp_orgs": [
+        "식품의약품안전처",
+        "보건복지부"
+      ],
+      "recent_count": 186,
+      "recent_ratio": 1.0,
+      "confusion_score": 272.82,
+      "analog_reg_count": 1,
+      "analog_reg_ratio": 0.0053,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 41,
+      "papn_signal_ratio": 0.2193,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "기한·기간·유효·소급",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "CGM:mfdsCgmExpc:2372933",
+          "authority_tier": "ministry_cgm",
+          "case_no": "",
+          "interp_org": "식품의약품안전처",
+          "interp_date": "2026-02-24",
+          "title": "영업자 소재지 추가 기재"
+        },
+        {
+          "doc_key": "CGM:mfdsCgmExpc:2372935",
+          "authority_tier": "ministry_cgm",
+          "case_no": "",
+          "interp_org": "식품의약품안전처",
+          "interp_date": "2026-02-24",
+          "title": "화장품의 사용기한 표시 방법"
+        },
+        {
+          "doc_key": "CGM:mfdsCgmExpc:2372969",
+          "authority_tier": "ministry_cgm",
+          "case_no": "",
+          "interp_org": "식품의약품안전처",
+          "interp_date": "2026-02-24",
+          "title": "화장품 벌크 제조업자 표시 기준"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:000900/제2조",
+      "law_key": "LAW:000900",
+      "law_name": "초ㆍ중등교육법",
+      "article": "제2조",
+      "label": "초ㆍ중등교육법 제2조",
+      "catalog_matched": true,
+      "total_interps": 129,
+      "primary_interps": 16,
+      "expc_count": 117,
+      "expc_primary": 10,
+      "cgm_count": 12,
+      "cgm_primary": 6,
+      "expc_escalation_ratio": 0.907,
+      "interp_org_count": 10,
+      "inquiry_org_count": 32,
+      "top_interp_orgs": [
+        "법제처",
+        "교육부",
+        "식품의약품안전처",
+        "산림청"
+      ],
+      "recent_count": 31,
+      "recent_ratio": 0.246,
+      "confusion_score": 270.62,
+      "analog_reg_count": 11,
+      "analog_reg_ratio": 0.0853,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 55,
+      "papn_signal_ratio": 0.4264,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343193",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0214",
+          "interp_org": "법제처",
+          "interp_date": "2026-05-19",
+          "title": "민원인 - 「초ㆍ중등교육법」 제2조에 따른 학교를 설치ㆍ경영하는 학교법인에 두는 교원징계위원회에 학교운영위원회의 학부모위원을 반드시 1명 이상 포함해야 하는지(「사립학교법」 제62조 등)"
+        },
+        {
+          "doc_key": "EXPC:335835",
+          "authority_tier": "moleg_expc",
+          "case_no": "23-0195",
+          "interp_org": "법제처",
+          "interp_date": "2023-04-04",
+          "title": "부산광역시교육청ㆍ민원인 - 「초ㆍ중등교육법」 제2조에 따른 학교의 장 등이 「결핵예방법」 제11조제1항 본문에 따라 결핵검진과 잠복결핵검진을 실시해야 하는 대상의 범위(「결핵예방법」 제11조제1항…"
+        },
+        {
+          "doc_key": "EXPC:335837",
+          "authority_tier": "moleg_expc",
+          "case_no": "23-0191",
+          "interp_org": "법제처",
+          "interp_date": "2023-04-04",
+          "title": "부산광역시교육청ㆍ민원인 - 「초ㆍ중등교육법」 제2조에 따른 학교의 장 등이 「결핵예방법」 제11조제1항 본문에 따라 결핵검진과 잠복결핵검진을 실시해야 하는 대상의 범위(「결핵예방법」 제11조제1항…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001025/제2조",
+      "law_key": "LAW:001025",
+      "law_name": "행정사법",
+      "article": "제2조",
+      "label": "행정사법 제2조",
+      "catalog_matched": true,
+      "total_interps": 86,
+      "primary_interps": 57,
+      "expc_count": 75,
+      "expc_primary": 55,
+      "cgm_count": 11,
+      "cgm_primary": 2,
+      "expc_escalation_ratio": 0.8721,
+      "interp_org_count": 2,
+      "inquiry_org_count": 7,
+      "top_interp_orgs": [
+        "법제처",
+        "행정안전부"
+      ],
+      "recent_count": 30,
+      "recent_ratio": 0.3896,
+      "confusion_score": 269.32,
+      "analog_reg_count": 4,
+      "analog_reg_ratio": 0.0465,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 73,
+      "papn_signal_ratio": 0.8488,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342621",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0911",
+          "interp_org": "법제처",
+          "interp_date": "2026-01-12",
+          "title": "민원인 - 「부패방지 및 국민권익위원회 설치와 운영에 관한 법률」에 따른 감사청구서의 작성 및 제출을 대행하는 업무가 「행정사법」 제2조제1항제1호ㆍ제4호에 따른 행정사의 업무에 해당하는지 여부(…"
+        },
+        {
+          "doc_key": "EXPC:342623",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-1033",
+          "interp_org": "법제처",
+          "interp_date": "2026-01-12",
+          "title": "민원인 - 「부패방지 및 국민권익위원회 설치와 운영에 관한 법률」에 따른 감사청구서의 작성 및 제출을 대행하는 업무가 「행정사법」 제2조제1항제1호ㆍ제4호에 따른 행정사의 업무에 해당하는지 여부(…"
+        },
+        {
+          "doc_key": "EXPC:343485",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0263",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-15",
+          "title": "민원인 - 「국민기초생활 보장법」 제21조제1항에 따른 급여의 신청을 대리하는 것이 「행정사법」 제2조제1항제5호에 따른 행정사의 업무에 해당하는지(「행정사법」 제2조제1항제5호 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:002015/제13조",
+      "law_key": "LAW:002015",
+      "law_name": "화장품법",
+      "article": "제13조",
+      "label": "화장품법 제13조",
+      "catalog_matched": true,
+      "total_interps": 168,
+      "primary_interps": 167,
+      "expc_count": 1,
+      "expc_primary": 0,
+      "cgm_count": 167,
+      "cgm_primary": 167,
+      "expc_escalation_ratio": 0.006,
+      "interp_org_count": 2,
+      "inquiry_org_count": 1,
+      "top_interp_orgs": [
+        "식품의약품안전처",
+        "법제처"
+      ],
+      "recent_count": 167,
+      "recent_ratio": 0.994,
+      "confusion_score": 256.16,
+      "analog_reg_count": 2,
+      "analog_reg_ratio": 0.0119,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 24,
+      "papn_signal_ratio": 0.1429,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:324149",
+          "authority_tier": "moleg_expc",
+          "case_no": "11-0400",
+          "interp_org": "법제처",
+          "interp_date": "2011-09-22",
+          "title": "식품의약품안전청 - 행정처분 이후 동일한 위반사항이 적발되었을 경우의 처분기준(「화장품법」 제20조 등 관련)"
+        },
+        {
+          "doc_key": "CGM:mfdsCgmExpc:2372969",
+          "authority_tier": "ministry_cgm",
+          "case_no": "",
+          "interp_org": "식품의약품안전처",
+          "interp_date": "2026-02-24",
+          "title": "화장품 벌크 제조업자 표시 기준"
+        },
+        {
+          "doc_key": "CGM:mfdsCgmExpc:2406679",
+          "authority_tier": "ministry_cgm",
+          "case_no": "",
+          "interp_org": "식품의약품안전처",
+          "interp_date": "2026-03-09",
+          "title": "광고-실증자료 결과"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001872/제2조",
+      "law_key": "LAW:001872",
+      "law_name": "근로기준법",
+      "article": "제2조",
+      "label": "근로기준법 제2조",
+      "catalog_matched": true,
+      "total_interps": 277,
+      "primary_interps": 31,
+      "expc_count": 44,
+      "expc_primary": 0,
+      "cgm_count": 233,
+      "cgm_primary": 31,
+      "expc_escalation_ratio": 0.1588,
+      "interp_org_count": 4,
+      "inquiry_org_count": 9,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처",
+        "국방부",
+        "경찰청"
+      ],
+      "recent_count": 11,
+      "recent_ratio": 0.0399,
+      "confusion_score": 255.94,
+      "analog_reg_count": 15,
+      "analog_reg_ratio": 0.0542,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 96,
+      "papn_signal_ratio": 0.3466,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "비용·수수료·부담금·세제",
+        "기한·기간·유효·소급"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343227",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0209",
+          "interp_org": "법제처",
+          "interp_date": "2026-05-26",
+          "title": "민원인 - 평균임금이 통상임금보다 적은 경우 퇴직금 산정 방법(「근로자퇴직급여 보장법」 제8조제1항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:344461",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0860",
+          "interp_org": "법제처",
+          "interp_date": "2026-12-04",
+          "title": "민원인 - 지방자치단체가 기간제근로자 등과 근로 계약을 체결하는 것도 「지방자치단체를 당사자로 하는 계약에 관한 법률」 제6조제1항 및 제3항의 적용대상인지 여부(「지방자치단체를 당사자로 하는 계…"
+        },
+        {
+          "doc_key": "EXPC:344467",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0590",
+          "interp_org": "법제처",
+          "interp_date": "2026-12-04",
+          "title": "민원인 - 지방자치단체가 기간제근로자 등과 근로 계약을 체결하는 것도 「지방자치단체를 당사자로 하는 계약에 관한 법률」 제6조제1항 및 제3항의 적용대상인지 여부(「지방자치단체를 당사자로 하는 계…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001359/제27조",
+      "law_key": "LAW:001359",
+      "law_name": "민원 처리에 관한 법률",
+      "article": "제27조",
+      "label": "민원 처리에 관한 법률 제27조",
+      "catalog_matched": true,
+      "total_interps": 128,
+      "primary_interps": 127,
+      "expc_count": 2,
+      "expc_primary": 1,
+      "cgm_count": 126,
+      "cgm_primary": 126,
+      "expc_escalation_ratio": 0.0156,
+      "interp_org_count": 6,
+      "inquiry_org_count": 0,
+      "top_interp_orgs": [
+        "농촌진흥청",
+        "통일부",
+        "경찰청",
+        "방위사업청"
+      ],
+      "recent_count": 125,
+      "recent_ratio": 0.9843,
+      "confusion_score": 254.33,
+      "analog_reg_count": 2,
+      "analog_reg_ratio": 0.0156,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 15,
+      "papn_signal_ratio": 0.1172,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재",
+        "기한·기간·유효·소급"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:329565",
+          "authority_tier": "moleg_expc",
+          "case_no": "20-0565",
+          "interp_org": "법제처",
+          "interp_date": "2020-12-29",
+          "title": "민원인 - 지방자치단체 인터넷 홈페이지의 “시민의 소리”에 제기한 민원이 「민원 처리에 관한 법률」 제27조제1항 본문에 따라 문서로 통지하여야 할 민원인지 여부(「민원 처리에 관한 법률」 제27…"
+        },
+        {
+          "doc_key": "EXPC:329093",
+          "authority_tier": "moleg_expc",
+          "case_no": "17-0556",
+          "interp_org": "법제처",
+          "interp_date": "2017-11-27",
+          "title": "민원인 - 온라인 국민참여포털에 입력된 민원 처리결과가 공문서에 해당하는지 여부(「행정 효율과 협업 촉진에 관한 규정」 제3조 등 관련)"
+        },
+        {
+          "doc_key": "CGM:dapaCgmExpc:3038779",
+          "authority_tier": "ministry_cgm",
+          "case_no": "",
+          "interp_org": "방위사업청",
+          "interp_date": "2026-11-11",
+          "title": "물품 납품 관련 질의의 건"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:013094/제4조",
+      "law_key": "LAW:013094",
+      "law_name": "식품 등의 표시ㆍ광고에 관한 법률",
+      "article": "제4조",
+      "label": "식품 등의 표시ㆍ광고에 관한 법률 제4조",
+      "catalog_matched": true,
+      "total_interps": 151,
+      "primary_interps": 148,
+      "expc_count": 1,
+      "expc_primary": 1,
+      "cgm_count": 150,
+      "cgm_primary": 147,
+      "expc_escalation_ratio": 0.0066,
+      "interp_org_count": 3,
+      "inquiry_org_count": 2,
+      "top_interp_orgs": [
+        "식품의약품안전처",
+        "법제처",
+        "농림축산식품부"
+      ],
+      "recent_count": 140,
+      "recent_ratio": 0.9859,
+      "confusion_score": 252.54,
+      "analog_reg_count": 0,
+      "analog_reg_ratio": 0.0,
+      "analog_reg_types": [],
+      "papn_signal_count": 18,
+      "papn_signal_ratio": 0.1192,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:338933",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0015",
+          "interp_org": "법제처",
+          "interp_date": "2024-06-26",
+          "title": "식품의약품안전처 - 하나의 행위가 「식품 등의 표시ㆍ광고에 관한 법률」 및 「식품위생법」의 위반행위에 모두 해당되는 경우 행정처분의 적용 법령(「식품 등의 표시ㆍ광고에 관한 법률」 제4조 및 「식…"
+        },
+        {
+          "doc_key": "CGM:mfdsCgmExpc:2289101",
+          "authority_tier": "ministry_cgm",
+          "case_no": "",
+          "interp_org": "식품의약품안전처",
+          "interp_date": "2024-12-31",
+          "title": "해외 GMP표시 사용 여부"
+        },
+        {
+          "doc_key": "CGM:mfdsCgmExpc:2289103",
+          "authority_tier": "ministry_cgm",
+          "case_no": "",
+          "interp_org": "식품의약품안전처",
+          "interp_date": "2024-12-31",
+          "title": "건강기능식품 특정 원재료명 굵게표시"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:004949/제50조",
+      "law_key": "LAW:004949",
+      "law_name": "주택법 시행령",
+      "article": "제50조",
+      "label": "주택법 시행령 제50조",
+      "catalog_matched": true,
+      "total_interps": 72,
+      "primary_interps": 57,
+      "expc_count": 72,
+      "expc_primary": 57,
+      "cgm_count": 0,
+      "cgm_primary": 0,
+      "expc_escalation_ratio": 1.0,
+      "interp_org_count": 1,
+      "inquiry_org_count": 9,
+      "top_interp_orgs": [
+        "법제처"
+      ],
+      "recent_count": 2,
+      "recent_ratio": 0.0278,
+      "confusion_score": 247.45,
+      "analog_reg_count": 4,
+      "analog_reg_ratio": 0.0556,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 35,
+      "papn_signal_ratio": 0.4861,
+      "top_issues": [
+        "위임·조례·하위규범",
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:315509",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0855",
+          "interp_org": "법제처",
+          "interp_date": "2016-01-28",
+          "title": "경기도 의정부시 - 개별적으로 납부하는 가스사용료를 3개월 이상 연속해서 체납한 경우 동별 대표자의 결격사유에 해당하는지 ( 「주택법 시행령」 제50조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:315567",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0052",
+          "interp_org": "법제처",
+          "interp_date": "2016-05-16",
+          "title": "민원인 - 동별 대표자 중임제한 완화규정 시행일 전에 선출공고한 경우에도 동별 대표자 중임제한이 완화되는지 여부(「주택법 시행령」 제50조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:315589",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0753",
+          "interp_org": "법제처",
+          "interp_date": "2016-02-15",
+          "title": "민원인 - 동별 대표자의 결격사유(「주택법 시행령」 제50조제4항 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001649/제105조",
+      "law_key": "LAW:001649",
+      "law_name": "지방세법",
+      "article": "제105조",
+      "label": "지방세법 제105조",
+      "catalog_matched": true,
+      "total_interps": 154,
+      "primary_interps": 142,
+      "expc_count": 14,
+      "expc_primary": 3,
+      "cgm_count": 140,
+      "cgm_primary": 139,
+      "expc_escalation_ratio": 0.0909,
+      "interp_org_count": 3,
+      "inquiry_org_count": 5,
+      "top_interp_orgs": [
+        "행정안전부",
+        "법제처",
+        "지식재산처"
+      ],
+      "recent_count": 1,
+      "recent_ratio": 0.0065,
+      "confusion_score": 243.49,
+      "analog_reg_count": 1,
+      "analog_reg_ratio": 0.0065,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 43,
+      "papn_signal_ratio": 0.2792,
+      "top_issues": [
+        "비용·수수료·부담금·세제",
+        "의무·재량·처분·제재",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:323957",
+          "authority_tier": "moleg_expc",
+          "case_no": "11-0244",
+          "interp_org": "법제처",
+          "interp_date": "2011-06-23",
+          "title": "행정안전부 - 토지에 대하여는 신탁등기, 건축물에 대하여는 소유권보존등기를 한 신탁재산에 대한 신탁법인 과점주주의 간주취득세 비과세 여부(「구 지방세법 제105조제6항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:322365",
+          "authority_tier": "moleg_expc",
+          "case_no": "08-0419",
+          "interp_org": "법제처",
+          "interp_date": "2009-02-18",
+          "title": "행정안전부 - 「지방세법」 제105조제1항 및 제5항(수탁자에게 지목변경에 따른 취득세를 부과해야 하는지 여부) 관련"
+        },
+        {
+          "doc_key": "EXPC:323753",
+          "authority_tier": "moleg_expc",
+          "case_no": "09-0014",
+          "interp_org": "법제처",
+          "interp_date": "2009-03-18",
+          "title": "행정안전부 - 「지방세법」 제105조(골프회원권 매매 시 취득의 성립시기) 관련"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:009412/제2조",
+      "law_key": "LAW:009412",
+      "law_name": "산지관리법",
+      "article": "제2조",
+      "label": "산지관리법 제2조",
+      "catalog_matched": true,
+      "total_interps": 151,
+      "primary_interps": 44,
+      "expc_count": 69,
+      "expc_primary": 9,
+      "cgm_count": 82,
+      "cgm_primary": 35,
+      "expc_escalation_ratio": 0.457,
+      "interp_org_count": 4,
+      "inquiry_org_count": 28,
+      "top_interp_orgs": [
+        "산림청",
+        "법제처",
+        "국토교통부",
+        "행정안전부"
+      ],
+      "recent_count": 9,
+      "recent_ratio": 0.0657,
+      "confusion_score": 240.45,
+      "analog_reg_count": 3,
+      "analog_reg_ratio": 0.0199,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 117,
+      "papn_signal_ratio": 0.7748,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:338635",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0012",
+          "interp_org": "법제처",
+          "interp_date": "2024-04-30",
+          "title": "민원인 - 「농어촌정비법」 제83조제2항에 따른 관광농원의 사업계획에 포함되는 영농체험시설 부지 중 임업용산지에 해당하는 부지에서 개발사업계획에 따라 「산지관리법」 제2조제2호다목의 임산물을 재배…"
+        },
+        {
+          "doc_key": "EXPC:314834",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0060",
+          "interp_org": "법제처",
+          "interp_date": "2015-03-17",
+          "title": "민원인 - 사실상의 도로가 산지에서 제외되는 도로에 해당하는지 여부(산지관리법 제2조제1항 관련)"
+        },
+        {
+          "doc_key": "EXPC:314290",
+          "authority_tier": "moleg_expc",
+          "case_no": "12-0714",
+          "interp_org": "법제처",
+          "interp_date": "2013-03-25",
+          "title": "산림청 - 「산지관리법」 제2조제1호에 따라 산지에서 제외되는 주택지의 범위(「산지관리법」 제2조제1호 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:000899/제2조",
+      "law_key": "LAW:000899",
+      "law_name": "고등교육법",
+      "article": "제2조",
+      "label": "고등교육법 제2조",
+      "catalog_matched": true,
+      "total_interps": 137,
+      "primary_interps": 16,
+      "expc_count": 103,
+      "expc_primary": 0,
+      "cgm_count": 34,
+      "cgm_primary": 16,
+      "expc_escalation_ratio": 0.7518,
+      "interp_org_count": 9,
+      "inquiry_org_count": 33,
+      "top_interp_orgs": [
+        "법제처",
+        "고용노동부",
+        "교육부",
+        "행정안전부"
+      ],
+      "recent_count": 25,
+      "recent_ratio": 0.188,
+      "confusion_score": 237.68,
+      "analog_reg_count": 5,
+      "analog_reg_ratio": 0.0365,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 69,
+      "papn_signal_ratio": 0.5036,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342709",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0852",
+          "interp_org": "법제처",
+          "interp_date": "2026-01-28",
+          "title": "민원인 - 보건교사의 직무 중 「학교보건법 시행령」 제23조제4항제3호타목에 따른 의료행위의 대상에 교직원이 포함되는지 여부(「학교보건법 시행령」 제23조제4항제3호타목 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:342899",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0832",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-09",
+          "title": "민원인 - 학원설립ㆍ운영자 등이 광고에 표시하여야 하는 “교습비등”의 의미(「학원의 설립ㆍ운영 및 과외교습에 관한 법률」 제15조제3항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343505",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0412",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-21",
+          "title": "서울특별시교육청 - 전자담배 무인판매점에서 무인결제기계를 사용하여 전자담배를 판매하는 것을 ‘담배자동판매기’로 보아 상대보호구역에 설치 시 지역위원회의 심의를 거쳐야 하는지(「교육환경 보호에 관한…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:013094/제8조",
+      "law_key": "LAW:013094",
+      "law_name": "식품 등의 표시ㆍ광고에 관한 법률",
+      "article": "제8조",
+      "label": "식품 등의 표시ㆍ광고에 관한 법률 제8조",
+      "catalog_matched": true,
+      "total_interps": 168,
+      "primary_interps": 167,
+      "expc_count": 0,
+      "expc_primary": 0,
+      "cgm_count": 168,
+      "cgm_primary": 167,
+      "expc_escalation_ratio": 0.0,
+      "interp_org_count": 1,
+      "inquiry_org_count": 1,
+      "top_interp_orgs": [
+        "식품의약품안전처"
+      ],
+      "recent_count": 112,
+      "recent_ratio": 0.9912,
+      "confusion_score": 234.92,
+      "analog_reg_count": 1,
+      "analog_reg_ratio": 0.006,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 11,
+      "papn_signal_ratio": 0.0655,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "CGM:mfdsCgmExpc:2283901",
+          "authority_tier": "ministry_cgm",
+          "case_no": "",
+          "interp_org": "식품의약품안전처",
+          "interp_date": "2025-11-30",
+          "title": "\"수입판매업소의 명칭\"을 \"판매원\"으로 표시 가능여부"
+        },
+        {
+          "doc_key": "CGM:mfdsCgmExpc:2283903",
+          "authority_tier": "ministry_cgm",
+          "case_no": "",
+          "interp_org": "식품의약품안전처",
+          "interp_date": "2025-11-30",
+          "title": "제조업소의 소재지 변경(이전) 시 기존 소재지가 표시된 포장지 사용 가능여부"
+        },
+        {
+          "doc_key": "CGM:mfdsCgmExpc:2283905",
+          "authority_tier": "ministry_cgm",
+          "case_no": "",
+          "interp_org": "식품의약품안전처",
+          "interp_date": "2025-11-30",
+          "title": "중간 유통업체의 연락처 표시 가능여부"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:002118/제2조",
+      "law_key": "LAW:002118",
+      "law_name": "건축법 시행령",
+      "article": "제2조",
+      "label": "건축법 시행령 제2조",
+      "catalog_matched": true,
+      "total_interps": 129,
+      "primary_interps": 16,
+      "expc_count": 90,
+      "expc_primary": 7,
+      "cgm_count": 39,
+      "cgm_primary": 9,
+      "expc_escalation_ratio": 0.6977,
+      "interp_org_count": 10,
+      "inquiry_org_count": 27,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "식품의약품안전처",
+        "행정안전부"
+      ],
+      "recent_count": 36,
+      "recent_ratio": 0.2903,
+      "confusion_score": 230.64,
+      "analog_reg_count": 3,
+      "analog_reg_ratio": 0.0233,
+      "analog_reg_types": [
+        "수기대장·물리보관",
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 59,
+      "papn_signal_ratio": 0.4574,
+      "top_issues": [
+        "위임·조례·하위규범",
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342097",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0504",
+          "interp_org": "법제처",
+          "interp_date": "2025-10-01",
+          "title": "민원인 - 기존 준다중이용 건축물을 「건축법 시행령」 제2조제17호의2 각 목의 어느 하나에 해당하는 용도로 쓰는 바닥면적의 합계가 1천제곱미터 미만의 규모로 증가하도록 증축하는 경우가 건축사보…"
+        },
+        {
+          "doc_key": "EXPC:332967",
+          "authority_tier": "moleg_expc",
+          "case_no": "21-0681",
+          "interp_org": "법제처",
+          "interp_date": "2022-01-19",
+          "title": "민원인 - 기존 건축물의 일부를 해체하고 건축물을 다시 축조하면서 동(棟)수를 늘리는 행위가 개축에 해당하는지(「건축법 시행령」 제2조제3호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:332169",
+          "authority_tier": "moleg_expc",
+          "case_no": "21-0527",
+          "interp_org": "법제처",
+          "interp_date": "2021-09-29",
+          "title": "민원인 - 기존 건축물의 전부를 해체하고 건축물을 다시 축조하면서 높이를 늘리는 행위가 「건축법 시행령」 제2조제3호에 따른 개축에 해당하는지 여부(「건축법 시행령」 제2조제3호 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:002024/제11조",
+      "law_key": "LAW:002024",
+      "law_name": "도시개발법",
+      "article": "제11조",
+      "label": "도시개발법 제11조",
+      "catalog_matched": true,
+      "total_interps": 108,
+      "primary_interps": 56,
+      "expc_count": 56,
+      "expc_primary": 26,
+      "cgm_count": 52,
+      "cgm_primary": 30,
+      "expc_escalation_ratio": 0.5185,
+      "interp_org_count": 3,
+      "inquiry_org_count": 15,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부"
+      ],
+      "recent_count": 14,
+      "recent_ratio": 0.1321,
+      "confusion_score": 230.01,
+      "analog_reg_count": 1,
+      "analog_reg_ratio": 0.0093,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 83,
+      "papn_signal_ratio": 0.7685,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343567",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0515",
+          "interp_org": "법제처",
+          "interp_date": "2026-08-20",
+          "title": "충청북도 청주시 - 「도시개발법」 제11조제1항제8호에 해당하는 자가 같은 조 제5항에 따라 도시개발구역의 지정을 제안하려는 경우, ‘경영건전성’ 판단 시점(「도시개발법」 제11조제1항제8호 등…"
+        },
+        {
+          "doc_key": "EXPC:343569",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0487",
+          "interp_org": "법제처",
+          "interp_date": "2026-08-20",
+          "title": "충청북도 청주시 - 「도시개발법」 제11조제1항제8호에 해당하는 자가 같은 조 제5항에 따라 도시개발구역의 지정을 제안하려는 경우, ‘경영건전성’ 판단 시점(「도시개발법」 제11조제1항제8호 등…"
+        },
+        {
+          "doc_key": "EXPC:343587",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0516",
+          "interp_org": "법제처",
+          "interp_date": "2026-08-20",
+          "title": "충청북도 청주시 - 「도시개발법」 제11조제1항제8호에 해당하는 자가 같은 조 제5항에 따라 도시개발구역의 지정을 제안하려는 경우, ‘경영건전성’ 판단 시점(「도시개발법」 제11조제1항제8호 등…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:009294/제30조",
+      "law_key": "LAW:009294",
+      "law_name": "국토의 계획 및 이용에 관한 법률",
+      "article": "제30조",
+      "label": "국토의 계획 및 이용에 관한 법률 제30조",
+      "catalog_matched": true,
+      "total_interps": 111,
+      "primary_interps": 25,
+      "expc_count": 84,
+      "expc_primary": 9,
+      "cgm_count": 27,
+      "cgm_primary": 16,
+      "expc_escalation_ratio": 0.7568,
+      "interp_org_count": 6,
+      "inquiry_org_count": 30,
+      "top_interp_orgs": [
+        "법제처",
+        "행정안전부",
+        "국토교통부",
+        "산림청"
+      ],
+      "recent_count": 20,
+      "recent_ratio": 0.1869,
+      "confusion_score": 226.36,
+      "analog_reg_count": 0,
+      "analog_reg_ratio": 0.0,
+      "analog_reg_types": [],
+      "papn_signal_count": 73,
+      "papn_signal_ratio": 0.6577,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "위임·조례·하위규범",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343043",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0038",
+          "interp_org": "법제처",
+          "interp_date": "2026-04-08",
+          "title": "민원인 - 물류단지지정권자가 「물류시설의 개발 및 운영에 관한 법률」 제30조제1항에 따라 물류단지개발실시계획을 승인하면서 의제되는 「국토의 계획 및 이용에 관한 법률」 제30조에 따른 도시ㆍ군관…"
+        },
+        {
+          "doc_key": "EXPC:344203",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0743",
+          "interp_org": "법제처",
+          "interp_date": "2026-11-02",
+          "title": "민원인 - 「빈집 및 소규모주택 정비에 관한 특례법」 제55조제1항제10호에 따라 의제되는 「국토의 계획 및 이용에 관한 법률」 제30조에 따른 도시ㆍ군관리계획 결정의 범위(「빈집 및 소규모주택…"
+        },
+        {
+          "doc_key": "EXPC:344205",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0643",
+          "interp_org": "법제처",
+          "interp_date": "2026-11-02",
+          "title": "민원인 - 「빈집 및 소규모주택 정비에 관한 특례법」 제55조제1항제10호에 따라 의제되는 「국토의 계획 및 이용에 관한 법률」 제30조에 따른 도시ㆍ군관리계획 결정의 범위(「빈집 및 소규모주택…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001823/제14조",
+      "law_key": "LAW:001823",
+      "law_name": "건축법",
+      "article": "제14조",
+      "label": "건축법 제14조",
+      "catalog_matched": true,
+      "total_interps": 115,
+      "primary_interps": 17,
+      "expc_count": 89,
+      "expc_primary": 10,
+      "cgm_count": 26,
+      "cgm_primary": 7,
+      "expc_escalation_ratio": 0.7739,
+      "interp_org_count": 8,
+      "inquiry_org_count": 27,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "식품의약품안전처",
+        "국방부"
+      ],
+      "recent_count": 26,
+      "recent_ratio": 0.2342,
+      "confusion_score": 226.31,
+      "analog_reg_count": 2,
+      "analog_reg_ratio": 0.0174,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 90,
+      "papn_signal_ratio": 0.7826,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342869",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0013",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-03",
+          "title": "민원인 - 「건축법」에 따라 개발행위허가가 의제되는 건축신고를 하려는 경우, 「국토의 계획 및 이용에 관한 법률」에 따른 개발행위허가 관련 서류를 제출해야 하는지(「건축법」 제14조 등)"
+        },
+        {
+          "doc_key": "EXPC:342871",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0905",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-03",
+          "title": "민원인 - 「건축법」에 따라 개발행위허가가 의제되는 건축신고를 하려는 경우, 「국토의 계획 및 이용에 관한 법률」에 따른 개발행위허가 관련 서류를 제출해야 하는지(「건축법」 제14조 등)"
+        },
+        {
+          "doc_key": "EXPC:340289",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0569",
+          "interp_org": "법제처",
+          "interp_date": "2024-11-19",
+          "title": "민원인 - 「건축법 시행령」 제6조제1항제6호에 따른 건축물의 리모델링이 「건축법」 제14조제1항에 따른 신고 대상 대수선에 해당하는 경우에도 같은 영 제19조제1항제1호나목에 따라 건축사를 공사…"
+        }
+      ]
+    }
+  ],
+  "top_law_god_nodes": [
+    {
+      "node_key": "LAW:001649",
+      "law_key": "LAW:001649",
+      "law_name": "지방세법",
+      "article": "",
+      "label": "지방세법",
+      "catalog_matched": true,
+      "total_interps": 2418,
+      "primary_interps": 2230,
+      "expc_count": 170,
+      "expc_primary": 70,
+      "cgm_count": 2248,
+      "cgm_primary": 2160,
+      "expc_escalation_ratio": 0.0703,
+      "interp_org_count": 10,
+      "inquiry_org_count": 40,
+      "top_interp_orgs": [
+        "행정안전부",
+        "법제처",
+        "국토교통부",
+        "법무부"
+      ],
+      "recent_count": 142,
+      "recent_ratio": 0.059,
+      "confusion_score": 4848.05,
+      "analog_reg_count": 32,
+      "analog_reg_ratio": 0.0132,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육",
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 1030,
+      "papn_signal_ratio": 0.426,
+      "top_issues": [
+        "비용·수수료·부담금·세제",
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343679",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0394",
+          "interp_org": "법제처",
+          "interp_date": "2026-09-08",
+          "title": "경기도 - 차량 제조자가 제작한 차량을 등록하지 않고 임시운행허가를 받아 시험ㆍ연구용으로 직접 사용하는 경우 취득세 과세대상 여부(「지방세법」 제7조 등)"
+        },
+        {
+          "doc_key": "EXPC:336443",
+          "authority_tier": "moleg_expc",
+          "case_no": "23-0176",
+          "interp_org": "법제처",
+          "interp_date": "2023-07-02",
+          "title": "민원인 - 토지의 형질 변경 사업기간을 연장하기 위하여 개발행위 변경허가를 받는 경우 「지방세법」에 따라 등록면허세를 다시 납부해야 하는지(「지방세법」 제35조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:334281",
+          "authority_tier": "moleg_expc",
+          "case_no": "22-0530",
+          "interp_org": "법제처",
+          "interp_date": "2022-09-08",
+          "title": "인천광역시 - 구 「토지구획정리사업법」 제68조제3항에 따라 청산금을 징수함에 있어 구 「지방세법」 제27조제2항 단서가 준용되어 청산금이 이자를 가산하는 기간이 60개월로 제한되는지 여부(구 「…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001823",
+      "law_key": "LAW:001823",
+      "law_name": "건축법",
+      "article": "",
+      "label": "건축법",
+      "catalog_matched": true,
+      "total_interps": 1735,
+      "primary_interps": 477,
+      "expc_count": 1064,
+      "expc_primary": 192,
+      "cgm_count": 671,
+      "cgm_primary": 285,
+      "expc_escalation_ratio": 0.6133,
+      "interp_org_count": 21,
+      "inquiry_org_count": 173,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "산림청"
+      ],
+      "recent_count": 270,
+      "recent_ratio": 0.1652,
+      "confusion_score": 3412.78,
+      "analog_reg_count": 32,
+      "analog_reg_ratio": 0.0184,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "육안·현장검사·실지조사"
+      ],
+      "papn_signal_count": 1056,
+      "papn_signal_ratio": 0.6086,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342619",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0975",
+          "interp_org": "법제처",
+          "interp_date": "2026-01-12",
+          "title": "민원인 - 법률 제16380호 「건축법」 일부개정법률 부칙 제2조에 따른 “건축허가”에 대수선허가가 포함되는지 여부 등(「건축법」 제49조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:342631",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0826",
+          "interp_org": "법제처",
+          "interp_date": "2026-01-12",
+          "title": "민원인 - 법률 제16380호 「건축법」 일부개정법률 부칙 제2조에 따른 “건축허가”에 대수선허가가 포함되는지 여부 등(「건축법」 제49조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:342869",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0013",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-03",
+          "title": "민원인 - 「건축법」에 따라 개발행위허가가 의제되는 건축신고를 하려는 경우, 「국토의 계획 및 이용에 관한 법률」에 따른 개발행위허가 관련 서류를 제출해야 하는지(「건축법」 제14조 등)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001872",
+      "law_key": "LAW:001872",
+      "law_name": "근로기준법",
+      "article": "",
+      "label": "근로기준법",
+      "catalog_matched": true,
+      "total_interps": 2379,
+      "primary_interps": 956,
+      "expc_count": 122,
+      "expc_primary": 46,
+      "cgm_count": 2257,
+      "cgm_primary": 910,
+      "expc_escalation_ratio": 0.0513,
+      "interp_org_count": 14,
+      "inquiry_org_count": 30,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처",
+        "조달청",
+        "식품의약품안전처"
+      ],
+      "recent_count": 41,
+      "recent_ratio": 0.0175,
+      "confusion_score": 3059.63,
+      "analog_reg_count": 226,
+      "analog_reg_ratio": 0.095,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 991,
+      "papn_signal_ratio": 0.4166,
+      "top_issues": [
+        "비용·수수료·부담금·세제",
+        "대상·자격·요건·예외",
+        "기한·기간·유효·소급"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343273",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0162",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-04",
+          "title": "민원인 - 「근로기준법」 제60조제4항에 따른 가산휴가는 같은 조 제1항에 따른 출근율(1년간 80퍼센트 이상 출근)을 충족한 경우에만 발생하는지(「근로기준법」 제60조제4항 등)"
+        },
+        {
+          "doc_key": "EXPC:343337",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0343",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-16",
+          "title": "민원인 - 공휴일 및 대체공휴일을 대체하여 유급으로 보장하는 특정한 근로일의 구체적 날짜가 사용자와 근로자대표 간의 서면합의에 반드시 포함되어야 하는지(「근로기준법」 제55조제2항 단서 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343479",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0228",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-15",
+          "title": "민원인 - 구 근로기준법 시행 전에 육아휴직을 사용한 이력이 있는 근로자가 개정 남녀고용평등법 시행 이후에 같은 법 제19조제2항 단서에 따라 추가로 육아휴직을 신청하려는 경우, 추가 육아휴직으로…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:009294",
+      "law_key": "LAW:009294",
+      "law_name": "국토의 계획 및 이용에 관한 법률",
+      "article": "",
+      "label": "국토의 계획 및 이용에 관한 법률",
+      "catalog_matched": true,
+      "total_interps": 1467,
+      "primary_interps": 329,
+      "expc_count": 967,
+      "expc_primary": 169,
+      "cgm_count": 500,
+      "cgm_primary": 160,
+      "expc_escalation_ratio": 0.6592,
+      "interp_org_count": 14,
+      "inquiry_org_count": 166,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "산림청"
+      ],
+      "recent_count": 214,
+      "recent_ratio": 0.1532,
+      "confusion_score": 2873.63,
+      "analog_reg_count": 14,
+      "analog_reg_ratio": 0.0095,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 973,
+      "papn_signal_ratio": 0.6633,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "위임·조례·하위규범",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342647",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0720",
+          "interp_org": "법제처",
+          "interp_date": "2026-01-20",
+          "title": "민원인 - 농림지역 중 농업진흥지역이면서 준보전산지인 임야의 공장 건축 제한에 대한 적용 법령(「국토의 계획 및 이용에 관한 법률」 제76조제5항제3호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:342733",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0977",
+          "interp_org": "법제처",
+          "interp_date": "2026-02-03",
+          "title": "국토교통부 - 분양 건축물의 대지에 「국토의 계획 및 이용에 관한 법률」에 따른 지구단위계획 등이 수립되어 있지 않은 경우 분양광고에 해당 항목 자체를 기재하지 않은 것이 「건축물의 분양에 관한…"
+        },
+        {
+          "doc_key": "EXPC:343043",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0038",
+          "interp_org": "법제처",
+          "interp_date": "2026-04-08",
+          "title": "민원인 - 물류단지지정권자가 「물류시설의 개발 및 운영에 관한 법률」 제30조제1항에 따라 물류단지개발실시계획을 승인하면서 의제되는 「국토의 계획 및 이용에 관한 법률」 제30조에 따른 도시ㆍ군관…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001809",
+      "law_key": "LAW:001809",
+      "law_name": "주택법",
+      "article": "",
+      "label": "주택법",
+      "catalog_matched": true,
+      "total_interps": 1110,
+      "primary_interps": 378,
+      "expc_count": 795,
+      "expc_primary": 185,
+      "cgm_count": 315,
+      "cgm_primary": 193,
+      "expc_escalation_ratio": 0.7162,
+      "interp_org_count": 15,
+      "inquiry_org_count": 96,
+      "top_interp_orgs": [
+        "법제처",
+        "행정안전부",
+        "국토교통부",
+        "법무부"
+      ],
+      "recent_count": 183,
+      "recent_ratio": 0.1693,
+      "confusion_score": 2547.46,
+      "analog_reg_count": 33,
+      "analog_reg_ratio": 0.0297,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 682,
+      "papn_signal_ratio": 0.6144,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342797",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0061",
+          "interp_org": "법제처",
+          "interp_date": "2026-02-19",
+          "title": "민원인 - 「주택법」 제15조에 따라 사업계획의 승인신청 시 산지전용허가의 의제 협의를 위하여 산지 사용ㆍ수익권 증명서류를 제출해야 하는지 여부(「주택법」 제15조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:342947",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0988",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-16",
+          "title": "민원인 - 지역주택조합이 「주택법」 제49조제1항에 따라 주택건설사업을 완료하고 주택에 대하여 사용검사를 받은 후 지역주택조합원이 입주자로 선정된 지위를 양도한 경우, 같은 법 시행령 제22조제1…"
+        },
+        {
+          "doc_key": "EXPC:343267",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0237",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-04",
+          "title": "민원인 - 「주택법」 제15조제1항에 따른 주택건설 사업계획승인 이후 같은 법 시행령 제16조제1항제2호에 따른 저당권등의 권리자의 변경이 있는 경우, 사업계획승인권자는 같은 법 제15조제4항에…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001805",
+      "law_key": "LAW:001805",
+      "law_name": "식품위생법",
+      "article": "",
+      "label": "식품위생법",
+      "catalog_matched": true,
+      "total_interps": 1273,
+      "primary_interps": 858,
+      "expc_count": 120,
+      "expc_primary": 25,
+      "cgm_count": 1153,
+      "cgm_primary": 833,
+      "expc_escalation_ratio": 0.0943,
+      "interp_org_count": 15,
+      "inquiry_org_count": 47,
+      "top_interp_orgs": [
+        "식품의약품안전처",
+        "법제처",
+        "보건복지부",
+        "행정안전부"
+      ],
+      "recent_count": 629,
+      "recent_ratio": 0.6545,
+      "confusion_score": 2320.53,
+      "analog_reg_count": 17,
+      "analog_reg_ratio": 0.0134,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 553,
+      "papn_signal_ratio": 0.4344,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:338933",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0015",
+          "interp_org": "법제처",
+          "interp_date": "2024-06-26",
+          "title": "식품의약품안전처 - 하나의 행위가 「식품 등의 표시ㆍ광고에 관한 법률」 및 「식품위생법」의 위반행위에 모두 해당되는 경우 행정처분의 적용 법령(「식품 등의 표시ㆍ광고에 관한 법률」 제4조 및 「식…"
+        },
+        {
+          "doc_key": "EXPC:328471",
+          "authority_tier": "moleg_expc",
+          "case_no": "19-0281",
+          "interp_org": "법제처",
+          "interp_date": "2019-12-02",
+          "title": "식품의약품안전처 - 「식품위생법」 제56조제1항에 따른 교육을 받아야 하는 조리사와 영양사의 범위 등(「식품위생법」 제56조제1항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:328533",
+          "authority_tier": "moleg_expc",
+          "case_no": "18-0686",
+          "interp_org": "법제처",
+          "interp_date": "2019-03-26",
+          "title": "충청남도 홍성군 - 지방자치단체의 장이 직권으로 영업소를 폐쇄한 경우 「식품위생법」 제38조제2항에 따른 영업신고의 제한여부(「식품위생법」 제38조제2항 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:002118",
+      "law_key": "LAW:002118",
+      "law_name": "건축법 시행령",
+      "article": "",
+      "label": "건축법 시행령",
+      "catalog_matched": true,
+      "total_interps": 1083,
+      "primary_interps": 311,
+      "expc_count": 716,
+      "expc_primary": 159,
+      "cgm_count": 367,
+      "cgm_primary": 152,
+      "expc_escalation_ratio": 0.6611,
+      "interp_org_count": 19,
+      "inquiry_org_count": 119,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "소방청"
+      ],
+      "recent_count": 189,
+      "recent_ratio": 0.1871,
+      "confusion_score": 2288.87,
+      "analog_reg_count": 17,
+      "analog_reg_ratio": 0.0157,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 557,
+      "papn_signal_ratio": 0.5143,
+      "top_issues": [
+        "위임·조례·하위규범",
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342649",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0738",
+          "interp_org": "법제처",
+          "interp_date": "2026-01-20",
+          "title": "민원인ㆍ파주시 - 「건축법 시행령」 제86조제2항제1호가목의 “지구단위계획구역 안의 대지 상호간”이 “동일한 지구단위계획구역 안에 있는 대지 상호간”의 경우만을 의미하는지 여부(「건축법 시행령」…"
+        },
+        {
+          "doc_key": "EXPC:342653",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0964",
+          "interp_org": "법제처",
+          "interp_date": "2026-01-20",
+          "title": "민원인ㆍ파주시 - 「건축법 시행령」 제86조제2항제1호가목의 “지구단위계획구역 안의 대지 상호간”이 “동일한 지구단위계획구역 안에 있는 대지 상호간”의 경우만을 의미하는지 여부(「건축법 시행령」…"
+        },
+        {
+          "doc_key": "EXPC:343225",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0233",
+          "interp_org": "법제처",
+          "interp_date": "2026-05-26",
+          "title": "경기도 광주시 - 「산업집적활성화 및 공장설립에 관한 법률 시행령」 별표 3 제3호사목에 따른 “건축면적”은 같은 영 제18조의2에 따른 공장건축면적인지, 아니면 「건축법 시행령」 제119조제1항…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:009412",
+      "law_key": "LAW:009412",
+      "law_name": "산지관리법",
+      "article": "",
+      "label": "산지관리법",
+      "catalog_matched": true,
+      "total_interps": 1001,
+      "primary_interps": 586,
+      "expc_count": 311,
+      "expc_primary": 123,
+      "cgm_count": 690,
+      "cgm_primary": 463,
+      "expc_escalation_ratio": 0.3107,
+      "interp_org_count": 9,
+      "inquiry_org_count": 72,
+      "top_interp_orgs": [
+        "산림청",
+        "법제처",
+        "국토교통부",
+        "행정안전부"
+      ],
+      "recent_count": 46,
+      "recent_ratio": 0.0574,
+      "confusion_score": 2006.96,
+      "analog_reg_count": 25,
+      "analog_reg_ratio": 0.025,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "수기대장·물리보관",
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 854,
+      "papn_signal_ratio": 0.8531,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343041",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0941",
+          "interp_org": "법제처",
+          "interp_date": "2026-04-08",
+          "title": "민원인 - 「산지관리법 시행령」 별표 8 제4호에 따라 설정된 토석채취허가구역 내 완충구역에 대하여 같은 법 제15조의2제4항에 따른 산지일시사용신고를 하고 진입로를 설치할 수 있는지 여부(「산지…"
+        },
+        {
+          "doc_key": "EXPC:343271",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0116",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-04",
+          "title": "민원인 - 보전산지에서 산지전용허가를 받아 건축물을 설치하고 지목을 대(垈)로 변경한 후 보전산지 지정이 해제된 경우, 건축물 사용승인을 받은 날부터 5년 이내에 해당 건축물의 용도를 변경하려면…"
+        },
+        {
+          "doc_key": "EXPC:343437",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0319",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-08",
+          "title": "민원인 - 토석채취사업에 대한 환경영향평가 협의완료 후 협의를 완료한 해당 토석채취사업 부지를 확장하여 20만제곱미터 이상이 된 면적에 대해 「산지관리법」 제29조제1항에 따른 채석단지의 지정을…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:009410",
+      "law_key": "LAW:009410",
+      "law_name": "도시 및 주거환경정비법",
+      "article": "",
+      "label": "도시 및 주거환경정비법",
+      "catalog_matched": true,
+      "total_interps": 748,
+      "primary_interps": 362,
+      "expc_count": 492,
+      "expc_primary": 270,
+      "cgm_count": 256,
+      "cgm_primary": 92,
+      "expc_escalation_ratio": 0.6578,
+      "interp_org_count": 4,
+      "inquiry_org_count": 72,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "소방청"
+      ],
+      "recent_count": 69,
+      "recent_ratio": 0.093,
+      "confusion_score": 1928.08,
+      "analog_reg_count": 42,
+      "analog_reg_ratio": 0.0561,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육",
+        "육안·현장검사·실지조사"
+      ],
+      "papn_signal_count": 491,
+      "papn_signal_ratio": 0.6564,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342895",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0934",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-09",
+          "title": "민원인 - 「도시 및 주거환경정비법」 제50조의2제1항 각 호 중 둘 이상에 대한 심의가 필요한 경우 반드시 통합하여 검토 및 심의해야 하는지(「도시 및 주거환경정비법」 제50조의2 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343167",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0253",
+          "interp_org": "법제처",
+          "interp_date": "2026-05-06",
+          "title": "국토교통부ㆍ민원인 - “이 법 시행 후 최초로 조합설립인가를 신청하는 분”의 범위(법률 제12116호 도시 및 주거환경정비법 일부개정법률 부칙 제4조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343169",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0017",
+          "interp_org": "법제처",
+          "interp_date": "2026-05-06",
+          "title": "국토교통부ㆍ민원인 - “이 법 시행 후 최초로 조합설립인가를 신청하는 분”의 범위(법률 제12116호 도시 및 주거환경정비법 일부개정법률 부칙 제4조 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:005077",
+      "law_key": "LAW:005077",
+      "law_name": "지방세법 시행령",
+      "article": "",
+      "label": "지방세법 시행령",
+      "catalog_matched": true,
+      "total_interps": 1024,
+      "primary_interps": 874,
+      "expc_count": 73,
+      "expc_primary": 29,
+      "cgm_count": 951,
+      "cgm_primary": 845,
+      "expc_escalation_ratio": 0.0713,
+      "interp_org_count": 4,
+      "inquiry_org_count": 18,
+      "top_interp_orgs": [
+        "행정안전부",
+        "법제처",
+        "국토교통부",
+        "농림축산식품부"
+      ],
+      "recent_count": 82,
+      "recent_ratio": 0.0802,
+      "confusion_score": 1849.38,
+      "analog_reg_count": 18,
+      "analog_reg_ratio": 0.0176,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육",
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 398,
+      "papn_signal_ratio": 0.3887,
+      "top_issues": [
+        "비용·수수료·부담금·세제",
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342727",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0823",
+          "interp_org": "법제처",
+          "interp_date": "2026-02-03",
+          "title": "민원인 - 「지방세법 시행령」 제101조제1항 단서에 따라 별도합산과세대상 토지에서 제외되는 토지의 범위(「지방세법 시행령」 제101조제1항 단서 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:344349",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0585",
+          "interp_org": "법제처",
+          "interp_date": "2026-11-26",
+          "title": "민원인 - 상속으로 인한 주택 취득시 취득세 특례 적용 대상이 되는 「지방세법 시행령」 제29조제1항에 따른 1가구 1주택의 의미(「지방세법 시행령」 제29조제1항 등)"
+        },
+        {
+          "doc_key": "EXPC:340345",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0772",
+          "interp_org": "법제처",
+          "interp_date": "2024-11-26",
+          "title": "민원인 - 전체 주택의 시가표준액이 1억원을 초과하지만 부속토지를 제외한 주거용 건축물의 시가표준액이 1억원 이하인 경우로서 주거용 건축물만 소유한 경우 해당 주거용 건축물이 취득세 중과를 위한…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001766",
+      "law_key": "LAW:001766",
+      "law_name": "산업안전보건법",
+      "article": "",
+      "label": "산업안전보건법",
+      "catalog_matched": true,
+      "total_interps": 1313,
+      "primary_interps": 538,
+      "expc_count": 47,
+      "expc_primary": 22,
+      "cgm_count": 1266,
+      "cgm_primary": 516,
+      "expc_escalation_ratio": 0.0358,
+      "interp_org_count": 13,
+      "inquiry_org_count": 11,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처",
+        "과학기술정보통신부",
+        "산업통상부"
+      ],
+      "recent_count": 36,
+      "recent_ratio": 0.0298,
+      "confusion_score": 1676.84,
+      "analog_reg_count": 248,
+      "analog_reg_ratio": 0.1889,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 430,
+      "papn_signal_ratio": 0.3275,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343005",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0145",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-30",
+          "title": "고용노동부 - 국가기관 또는 지방자치단체가 유해작업 도급금지 의무 등을 위반한 경우 「산업안전보건법」 제161조제1항에 따라 과징금을 부과할 수 있는지(「산업안전보건법」 제161조제1항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343007",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0044",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-30",
+          "title": "고용노동부 - 국가기관 또는 지방자치단체가 유해작업 도급금지 의무 등을 위반한 경우 「산업안전보건법」 제161조제1항에 따라 과징금을 부과할 수 있는지(「산업안전보건법」 제161조제1항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343045",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0064",
+          "interp_org": "법제처",
+          "interp_date": "2026-04-08",
+          "title": "민원인 - 사업주인 신고사용자가 방사선에 노출되는 업무에 종사하는 근로자에 대해 「원자력안전법」 제91조제1항에 따라 건강진단 실시 의무가 면제되어 건강진단을 실시하지 않았다면 「산업안전보건법」…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001821",
+      "law_key": "LAW:001821",
+      "law_name": "도로법",
+      "article": "",
+      "label": "도로법",
+      "catalog_matched": true,
+      "total_interps": 837,
+      "primary_interps": 487,
+      "expc_count": 203,
+      "expc_primary": 53,
+      "cgm_count": 634,
+      "cgm_primary": 434,
+      "expc_escalation_ratio": 0.2425,
+      "interp_org_count": 13,
+      "inquiry_org_count": 61,
+      "top_interp_orgs": [
+        "국토교통부",
+        "법제처",
+        "산림청",
+        "행정안전부"
+      ],
+      "recent_count": 600,
+      "recent_ratio": 0.7407,
+      "confusion_score": 1651.59,
+      "analog_reg_count": 19,
+      "analog_reg_ratio": 0.0227,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 456,
+      "papn_signal_ratio": 0.5448,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:340933",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0983",
+          "interp_org": "법제처",
+          "interp_date": "2025-03-12",
+          "title": "인천광역시 계양구 - 한국도로공사가 「도로법」 제112조제1항에 따라 고속국도의 도로공사에 관한 국토교통부장관의 권한을 대행하는 경우 「도로법」과 그 밖에 도로에 관한 법률을 적용할 때 한국도로공…"
+        },
+        {
+          "doc_key": "EXPC:341319",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0278",
+          "interp_org": "법제처",
+          "interp_date": "2025-05-12",
+          "title": "민원인 - 주차장, 버스정류시설, 휴게시설 외의 시설 또는 공작물이 도로이용 지원시설에 포함될 수 있는지 여부(「도로법」 제2조제2호가목 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:341387",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0335",
+          "interp_org": "법제처",
+          "interp_date": "2025-05-20",
+          "title": "세종특별자치시 - 사용 개시의 공고가 완료된 도로의 도로구역에서 공작물의 설치를 하려는 경우 「도로법」 제27조제1항에 따른 허가를 받아야 하는지 등(「도로법」 제27조제1항 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:009295",
+      "law_key": "LAW:009295",
+      "law_name": "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률",
+      "article": "",
+      "label": "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률",
+      "catalog_matched": true,
+      "total_interps": 901,
+      "primary_interps": 260,
+      "expc_count": 258,
+      "expc_primary": 72,
+      "cgm_count": 643,
+      "cgm_primary": 188,
+      "expc_escalation_ratio": 0.2863,
+      "interp_org_count": 6,
+      "inquiry_org_count": 71,
+      "top_interp_orgs": [
+        "국토교통부",
+        "법제처",
+        "행정안전부",
+        "산림청"
+      ],
+      "recent_count": 163,
+      "recent_ratio": 0.1815,
+      "confusion_score": 1378.01,
+      "analog_reg_count": 26,
+      "analog_reg_ratio": 0.0289,
+      "analog_reg_types": [
+        "대면·출석·방문·집합교육",
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 432,
+      "papn_signal_ratio": 0.4795,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343077",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0012",
+          "interp_org": "법제처",
+          "interp_date": "2026-04-13",
+          "title": "민원인 - 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제14조에 따라 토지조서 및 물건조서를 작성한 감정평가법인등이 같은 법 제68조에 따른 보상액 산정을 위한 감정평가 업무를 수행…"
+        },
+        {
+          "doc_key": "EXPC:341047",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0012",
+          "interp_org": "법제처",
+          "interp_date": "2025-03-28",
+          "title": "경기도 김포시 - 공익사업이 변경된 사실을 환매권자에게 통지해야 하는 사업시행자(「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제91조제6항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:338415",
+          "authority_tier": "moleg_expc",
+          "case_no": "23-0841",
+          "interp_org": "법제처",
+          "interp_date": "2024-03-28",
+          "title": "민원인 - 법률 제18828호 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 일부개정법률 부칙 제2조제1항의 의미(법률 제18828호 공익사업을 위한 토지 등의 취득 및 보상에 관한 법률…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001706",
+      "law_key": "LAW:001706",
+      "law_name": "민법",
+      "article": "",
+      "label": "민법",
+      "catalog_matched": true,
+      "total_interps": 837,
+      "primary_interps": 166,
+      "expc_count": 475,
+      "expc_primary": 7,
+      "cgm_count": 362,
+      "cgm_primary": 159,
+      "expc_escalation_ratio": 0.5675,
+      "interp_org_count": 22,
+      "inquiry_org_count": 104,
+      "top_interp_orgs": [
+        "법제처",
+        "행정안전부",
+        "고용노동부",
+        "법무부"
+      ],
+      "recent_count": 101,
+      "recent_ratio": 0.1288,
+      "confusion_score": 1357.99,
+      "analog_reg_count": 44,
+      "analog_reg_ratio": 0.0526,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육",
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 440,
+      "papn_signal_ratio": 0.5257,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:326937",
+          "authority_tier": "moleg_expc",
+          "case_no": "20-0478",
+          "interp_org": "법제처",
+          "interp_date": "2020-11-26",
+          "title": "산업통상자원부 - 「민법」 제32조가 아닌 다른 개별법에 따라 설립된 비영리법인은 중견기업이 될 수 있는지 여부 등(「중견기업 성장촉진 및 경쟁력 강화에 관한 특별법」 제2조제1호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:328071",
+          "authority_tier": "moleg_expc",
+          "case_no": "20-0578",
+          "interp_org": "법제처",
+          "interp_date": "2020-11-26",
+          "title": "산업통상자원부 - 「민법」 제32조가 아닌 다른 개별법에 따라 설립된 비영리법인은 중견기업이 될 수 있는지 여부 등(「중견기업 성장촉진 및 경쟁력 강화에 관한 특별법」 제2조제1호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:330199",
+          "authority_tier": "moleg_expc",
+          "case_no": "19-0167",
+          "interp_org": "법제처",
+          "interp_date": "2019-07-11",
+          "title": "보건복지부 - 「민법」에 따라 설립된 ‘사단법인’이 「협동조합 기본법」에 따른 ‘사회적협동조합’으로 조직을 변경한 경우, 중증장애인생산품 우선구매 특별법령에 따른 중증장애인생산품 생산시설 지정을…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001783",
+      "law_key": "LAW:001783",
+      "law_name": "약사법",
+      "article": "",
+      "label": "약사법",
+      "catalog_matched": true,
+      "total_interps": 601,
+      "primary_interps": 523,
+      "expc_count": 68,
+      "expc_primary": 32,
+      "cgm_count": 533,
+      "cgm_primary": 491,
+      "expc_escalation_ratio": 0.1131,
+      "interp_org_count": 10,
+      "inquiry_org_count": 14,
+      "top_interp_orgs": [
+        "식품의약품안전처",
+        "보건복지부",
+        "법제처",
+        "해양수산부"
+      ],
+      "recent_count": 341,
+      "recent_ratio": 0.7381,
+      "confusion_score": 1321.18,
+      "analog_reg_count": 20,
+      "analog_reg_ratio": 0.0333,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 308,
+      "papn_signal_ratio": 0.5125,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343575",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0555",
+          "interp_org": "법제처",
+          "interp_date": "2026-08-19",
+          "title": "식품의약품안전처 - 임신중지약물에 대한 수입품목허가가 「모자보건법」에 위반되는 것으로 볼 수 있는지 여부 등(「약사법」 제42조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343577",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0539",
+          "interp_org": "법제처",
+          "interp_date": "2026-08-19",
+          "title": "식품의약품안전처 - 임신중지약물에 대한 수입품목허가가 「모자보건법」에 위반되는 것으로 볼 수 있는지 여부 등(「약사법」 제42조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343639",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0409",
+          "interp_org": "법제처",
+          "interp_date": "2026-09-03",
+          "title": "민원인 - 「약사법」 제20조제2항에 따라 약국을 개설한 한약사가 자신의 약국의 조제실이 아닌 「의료법 시행규칙」 별표 3에 따라 설치된 의료기관의 탕전실을 이용하여 조제할 수 있는지?(「약사법」…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:004949",
+      "law_key": "LAW:004949",
+      "law_name": "주택법 시행령",
+      "article": "",
+      "label": "주택법 시행령",
+      "catalog_matched": true,
+      "total_interps": 456,
+      "primary_interps": 182,
+      "expc_count": 383,
+      "expc_primary": 151,
+      "cgm_count": 73,
+      "cgm_primary": 31,
+      "expc_escalation_ratio": 0.8399,
+      "interp_org_count": 8,
+      "inquiry_org_count": 40,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "고용노동부"
+      ],
+      "recent_count": 70,
+      "recent_ratio": 0.1545,
+      "confusion_score": 1291.88,
+      "analog_reg_count": 25,
+      "analog_reg_ratio": 0.0548,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 274,
+      "papn_signal_ratio": 0.6009,
+      "top_issues": [
+        "위임·조례·하위규범",
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342947",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0988",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-16",
+          "title": "민원인 - 지역주택조합이 「주택법」 제49조제1항에 따라 주택건설사업을 완료하고 주택에 대하여 사용검사를 받은 후 지역주택조합원이 입주자로 선정된 지위를 양도한 경우, 같은 법 시행령 제22조제1…"
+        },
+        {
+          "doc_key": "EXPC:343015",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0877",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-30",
+          "title": "민원인 - 「주택법 시행령」 제16조제1항제2호 단서에 따른 “저당권등의 권리자”의 범위에 “저당권으로 담보한 채권을 가압류한 자”가 포함될 수 있는지(「주택법 시행령」 제16조제1항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343267",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0237",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-04",
+          "title": "민원인 - 「주택법」 제15조제1항에 따른 주택건설 사업계획승인 이후 같은 법 시행령 제16조제1항제2호에 따른 저당권등의 권리자의 변경이 있는 경우, 사업계획승인권자는 같은 법 제15조제4항에…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:010005",
+      "law_key": "LAW:010005",
+      "law_name": "산림자원의 조성 및 관리에 관한 법률",
+      "article": "",
+      "label": "산림자원의 조성 및 관리에 관한 법률",
+      "catalog_matched": true,
+      "total_interps": 641,
+      "primary_interps": 492,
+      "expc_count": 117,
+      "expc_primary": 34,
+      "cgm_count": 524,
+      "cgm_primary": 458,
+      "expc_escalation_ratio": 0.1825,
+      "interp_org_count": 6,
+      "inquiry_org_count": 27,
+      "top_interp_orgs": [
+        "산림청",
+        "법제처",
+        "행정안전부",
+        "국토교통부"
+      ],
+      "recent_count": 20,
+      "recent_ratio": 0.043,
+      "confusion_score": 1266.15,
+      "analog_reg_count": 15,
+      "analog_reg_ratio": 0.0234,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 406,
+      "papn_signal_ratio": 0.6334,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343407",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0381",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-30",
+          "title": "산림청 - 산림사업법인이 등록요건인 기술자격자의 종류 및 수에 대해 거짓등으로 변경등록을 한 경우가 「산림자원의 조성 및 관리에 관한 법률」 제25조제3항제1호에 해당하는지 여부 등(「산림자원의…"
+        },
+        {
+          "doc_key": "EXPC:343419",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0431",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-30",
+          "title": "산림청 - 산림사업법인이 등록요건인 기술자격자의 종류 및 수에 대해 거짓등으로 변경등록을 한 경우가 「산림자원의 조성 및 관리에 관한 법률」 제25조제3항제1호에 해당하는지 여부 등(「산림자원의…"
+        },
+        {
+          "doc_key": "EXPC:338175",
+          "authority_tier": "moleg_expc",
+          "case_no": "23-0835",
+          "interp_org": "법제처",
+          "interp_date": "2024-02-19",
+          "title": "민원인 - 「산림자원의 조성 및 관리에 관한 법률」에 따른 숲길 조성ㆍ관리사업의 인력으로 이미 등록된 사람을 「건설산업기본법」에 따른 조경공사업의 기술인력으로 인정할 수 있는지 여부(「건설산업기본…"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:001656",
+      "law_key": "LAW:001656",
+      "law_name": "지방자치법",
+      "article": "",
+      "label": "지방자치법",
+      "catalog_matched": true,
+      "total_interps": 509,
+      "primary_interps": 121,
+      "expc_count": 456,
+      "expc_primary": 98,
+      "cgm_count": 53,
+      "cgm_primary": 23,
+      "expc_escalation_ratio": 0.8959,
+      "interp_org_count": 12,
+      "inquiry_org_count": 113,
+      "top_interp_orgs": [
+        "법제처",
+        "고용노동부",
+        "행정안전부",
+        "법무부"
+      ],
+      "recent_count": 89,
+      "recent_ratio": 0.1798,
+      "confusion_score": 1241.56,
+      "analog_reg_count": 36,
+      "analog_reg_ratio": 0.0707,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 230,
+      "papn_signal_ratio": 0.4519,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342855",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0066",
+          "interp_org": "법제처",
+          "interp_date": "2026-02-12",
+          "title": "감사원 - 지방의회에서 의결된 예산안에 대하여 지방자치단체의 장이 「지방자치법」 제120조제1항에 따라 재의를 요구하였으나 새로운 회계연도가 시작될 때까지 재의에 부쳐지지 않은 경우, 지방자치단체…"
+        },
+        {
+          "doc_key": "EXPC:342999",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0931",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-30",
+          "title": "경기도 - 「지방자치법」 제117조에 따라 지방자치단체 장의 권한에 속하는 「국민기초생활 보장법」 제22조에 따른 조사 사무를 하부행정기관의 장에게 위임한 경우 같은 조 제4항에 따른 협조 요청…"
+        },
+        {
+          "doc_key": "EXPC:343165",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0269",
+          "interp_org": "법제처",
+          "interp_date": "2026-05-06",
+          "title": "경기도 의왕시의회 - 제척사유에 해당하는 의원을 의사정족수 및 의결정족수를 산정할 때 출석의원의 수에 산입할 수 있는지 여부(「지방자치법」 제72조제1항 등)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:012247",
+      "law_key": "LAW:012247",
+      "law_name": "수입식품안전관리 특별법",
+      "article": "",
+      "label": "수입식품안전관리 특별법",
+      "catalog_matched": true,
+      "total_interps": 842,
+      "primary_interps": 686,
+      "expc_count": 7,
+      "expc_primary": 1,
+      "cgm_count": 835,
+      "cgm_primary": 685,
+      "expc_escalation_ratio": 0.0083,
+      "interp_org_count": 2,
+      "inquiry_org_count": 4,
+      "top_interp_orgs": [
+        "식품의약품안전처",
+        "법제처"
+      ],
+      "recent_count": 763,
+      "recent_ratio": 0.9883,
+      "confusion_score": 1216.51,
+      "analog_reg_count": 7,
+      "analog_reg_ratio": 0.0083,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "육안·현장검사·실지조사",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 481,
+      "papn_signal_ratio": 0.5713,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:326223",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0465",
+          "interp_org": "법제처",
+          "interp_date": "2016-12-01",
+          "title": "서울특별시 - 식품등수입판매업자의 위생교육 미필에 대한 과태료 부과권자의 결정(「수입식품안전관리특별법」 부칙 제7조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:332547",
+          "authority_tier": "moleg_expc",
+          "case_no": "21-0626",
+          "interp_org": "법제처",
+          "interp_date": "2021-11-11",
+          "title": "민원인 - ‘즉석판매제조ㆍ가공업’ 시설기준에서 ‘식품제조ㆍ가공업’ 시설기준을 준용하는 경우의 의미(「식품위생법 시행규칙」 별표 14 제2호가목 및 나목 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:327387",
+          "authority_tier": "moleg_expc",
+          "case_no": "20-0239",
+          "interp_org": "법제처",
+          "interp_date": "2020-05-21",
+          "title": "식품의약품안전처 - 근거 법령이 다른 둘 이상의 위반행위에 대한 행정처분의 기준(「식품 등의 표시ㆍ광고에 관한 법률 시행규칙」 별표 7 등 관련)"
+        }
+      ]
+    },
+    {
+      "node_key": "LAW:002652",
+      "law_key": "LAW:002652",
+      "law_name": "국가를 당사자로 하는 계약에 관한 법률 시행령",
+      "article": "",
+      "label": "국가를 당사자로 하는 계약에 관한 법률 시행령",
+      "catalog_matched": true,
+      "total_interps": 713,
+      "primary_interps": 420,
+      "expc_count": 65,
+      "expc_primary": 23,
+      "cgm_count": 648,
+      "cgm_primary": 397,
+      "expc_escalation_ratio": 0.0912,
+      "interp_org_count": 10,
+      "inquiry_org_count": 32,
+      "top_interp_orgs": [
+        "조달청",
+        "방위사업청",
+        "법제처",
+        "국토교통부"
+      ],
+      "recent_count": 356,
+      "recent_ratio": 0.5258,
+      "confusion_score": 1208.3,
+      "analog_reg_count": 30,
+      "analog_reg_ratio": 0.0421,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육",
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 359,
+      "papn_signal_ratio": 0.5035,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:344351",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0469",
+          "interp_org": "법제처",
+          "interp_date": "2026-11-26",
+          "title": "경찰청 - ‘안전성 검사에서 적합 판정을 받았을 것’을 전자충격기 구매 경쟁입찰의 참가자격요건으로 볼 수 있는지?(「국가를 당사자로 하는 계약에 관한 법률 시행령」 제12조제1항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:341265",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0152",
+          "interp_org": "법제처",
+          "interp_date": "2025-05-07",
+          "title": "민원인 - 「국가를 당사자로 하는 계약에 관한 법률 시행령」 제30조제1항제2호 단서의 “제26조제1항제5호가목5)가)부터 다)까지의 어느 하나에 해당하는 자와 계약을 체결하는 경우”는 여성기업…"
+        },
+        {
+          "doc_key": "EXPC:339923",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0527",
+          "interp_org": "법제처",
+          "interp_date": "2024-09-13",
+          "title": "민원인 - 「국가를 당사자로 하는 계약에 관한 법률 시행령」 제87조제5항에 따라 공정별 우선순위에 따른 공사를 시행하려는 경우 「건축법」 제11조에 따른 건축허가 및 같은 법 제21조에 따른 착…"
+        }
+      ]
+    }
+  ],
+  "analog_reg_priority_targets": [
+    {
+      "node_key": "LAW:000143/제24조",
+      "law_key": "LAW:000143",
+      "law_name": "노동조합 및 노동관계조정법",
+      "article": "제24조",
+      "label": "노동조합 및 노동관계조정법 제24조",
+      "catalog_matched": true,
+      "total_interps": 119,
+      "primary_interps": 21,
+      "expc_count": 1,
+      "expc_primary": 1,
+      "cgm_count": 118,
+      "cgm_primary": 20,
+      "expc_escalation_ratio": 0.0084,
+      "interp_org_count": 2,
+      "inquiry_org_count": 0,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처"
+      ],
+      "recent_count": 1,
+      "recent_ratio": 0.0084,
+      "confusion_score": 70.34,
+      "analog_reg_count": 59,
+      "analog_reg_ratio": 0.4958,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 100,
+      "papn_signal_ratio": 0.8403,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "비용·수수료·부담금·세제",
+        "기한·기간·유효·소급"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:330211",
+          "authority_tier": "moleg_expc",
+          "case_no": "17-0557",
+          "interp_org": "법제처",
+          "interp_date": "2017-12-18",
+          "title": "민원인 - 교섭단위가 분리된 경우 근로시간 면제 한도의 적용(「노동조합 및 노동관계조정법」 제24조제4항 등 관련)"
+        },
+        {
+          "doc_key": "CGM:moelCgmExpc:213892",
+          "authority_tier": "ministry_cgm",
+          "case_no": "노사관계법제과-1296",
+          "interp_org": "고용노동부",
+          "interp_date": "2011-07-14",
+          "title": "노동위원회 근로자위원 직무"
+        },
+        {
+          "doc_key": "CGM:moelCgmExpc:213882",
+          "authority_tier": "ministry_cgm",
+          "case_no": "노사관계법제과-257",
+          "interp_org": "고용노동부",
+          "interp_date": "2010-07-29",
+          "title": "공정방송위원회의 업무"
+        }
+      ],
+      "analog_priority_score": 74.12
+    },
+    {
+      "node_key": "LAW:001766/제15조",
+      "law_key": "LAW:001766",
+      "law_name": "산업안전보건법",
+      "article": "제15조",
+      "label": "산업안전보건법 제15조",
+      "catalog_matched": true,
+      "total_interps": 60,
+      "primary_interps": 9,
+      "expc_count": 7,
+      "expc_primary": 1,
+      "cgm_count": 53,
+      "cgm_primary": 8,
+      "expc_escalation_ratio": 0.1167,
+      "interp_org_count": 4,
+      "inquiry_org_count": 3,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처",
+        "산업통상부",
+        "과학기술정보통신부"
+      ],
+      "recent_count": 5,
+      "recent_ratio": 0.0862,
+      "confusion_score": 50.75,
+      "analog_reg_count": 40,
+      "analog_reg_ratio": 0.6667,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 22,
+      "papn_signal_ratio": 0.3667,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343515",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0284",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-21",
+          "title": "민원인 - 사업주가 「산업안전보건법」 제15조에 따른 안전보건관리책임자가 될 수 있는지(「산업안전보건법」 제15조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343005",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0145",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-30",
+          "title": "고용노동부 - 국가기관 또는 지방자치단체가 유해작업 도급금지 의무 등을 위반한 경우 「산업안전보건법」 제161조제1항에 따라 과징금을 부과할 수 있는지(「산업안전보건법」 제161조제1항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343007",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0044",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-30",
+          "title": "고용노동부 - 국가기관 또는 지방자치단체가 유해작업 도급금지 의무 등을 위반한 경우 「산업안전보건법」 제161조제1항에 따라 과징금을 부과할 수 있는지(「산업안전보건법」 제161조제1항 등 관련)"
+        }
+      ],
+      "analog_priority_score": 58.0
+    },
+    {
+      "node_key": "LAW:003786/제16조",
+      "law_key": "LAW:003786",
+      "law_name": "산업안전보건법 시행령",
+      "article": "제16조",
+      "label": "산업안전보건법 시행령 제16조",
+      "catalog_matched": true,
+      "total_interps": 31,
+      "primary_interps": 7,
+      "expc_count": 1,
+      "expc_primary": 0,
+      "cgm_count": 30,
+      "cgm_primary": 7,
+      "expc_escalation_ratio": 0.0323,
+      "interp_org_count": 4,
+      "inquiry_org_count": 0,
+      "top_interp_orgs": [
+        "고용노동부",
+        "산업통상부",
+        "법제처",
+        "과학기술정보통신부"
+      ],
+      "recent_count": 2,
+      "recent_ratio": 0.069,
+      "confusion_score": 23.91,
+      "analog_reg_count": 25,
+      "analog_reg_ratio": 0.8065,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 8,
+      "papn_signal_ratio": 0.2581,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:340213",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0701",
+          "interp_org": "법제처",
+          "interp_date": "2024-11-04",
+          "title": "민원인 - 상시근로자 300명 미만의 사업장에 선임된 안전관리자의 업무 전담 여부(「산업안전보건법」 제17조 등 관련)"
+        },
+        {
+          "doc_key": "CGM:moelCgmExpc:23474",
+          "authority_tier": "ministry_cgm",
+          "case_no": "산업안전과-1118",
+          "interp_org": "고용노동부",
+          "interp_date": "2021-03-11",
+          "title": "백화점 내 계약 형태에 따른 도급 해당 여부"
+        },
+        {
+          "doc_key": "CGM:moelCgmExpc:30384",
+          "authority_tier": "ministry_cgm",
+          "case_no": "산업안전기준과-492",
+          "interp_org": "고용노동부",
+          "interp_date": "2021-08-24",
+          "title": "교통안전관리자 관련"
+        }
+      ],
+      "analog_priority_score": 35.89
+    },
+    {
+      "node_key": "LAW:001872/제54조",
+      "law_key": "LAW:001872",
+      "law_name": "근로기준법",
+      "article": "제54조",
+      "label": "근로기준법 제54조",
+      "catalog_matched": true,
+      "total_interps": 61,
+      "primary_interps": 15,
+      "expc_count": 8,
+      "expc_primary": 3,
+      "cgm_count": 53,
+      "cgm_primary": 12,
+      "expc_escalation_ratio": 0.1311,
+      "interp_org_count": 2,
+      "inquiry_org_count": 0,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처"
+      ],
+      "recent_count": 1,
+      "recent_ratio": 0.0169,
+      "confusion_score": 47.67,
+      "analog_reg_count": 26,
+      "analog_reg_ratio": 0.4262,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 23,
+      "papn_signal_ratio": 0.377,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "비용·수수료·부담금·세제",
+        "기한·기간·유효·소급"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:326637",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0432",
+          "interp_org": "법제처",
+          "interp_date": "2016-08-19",
+          "title": "민원인 - 「근로기준법」제54조제2항에 따라 근로자에게 휴게시간의 이용장소와 방법에 있어 무제한의 자유가 인정되는 것인지 여부 등(「근로기준법」제54조제2항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:327389",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0239",
+          "interp_org": "법제처",
+          "interp_date": "2016-08-19",
+          "title": "민원인 - 「근로기준법」제54조제2항에 따라 근로자에게 휴게시간의 이용장소와 방법에 있어 무제한의 자유가 인정되는 것인지 여부 등(「근로기준법」제54조제2항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:315320",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0847",
+          "interp_org": "법제처",
+          "interp_date": "2015-12-24",
+          "title": "민원인 - 근로시간이 4시간 이상 8시간 미만인 경우 노사 간 합의로 1시간 이상의 휴게시간을 정할 수 있는지 (「근로기준법」제54조제1항 등 관련)"
+        }
+      ],
+      "analog_priority_score": 34.95
+    },
+    {
+      "node_key": "LAW:001766/제17조",
+      "law_key": "LAW:001766",
+      "law_name": "산업안전보건법",
+      "article": "제17조",
+      "label": "산업안전보건법 제17조",
+      "catalog_matched": true,
+      "total_interps": 29,
+      "primary_interps": 4,
+      "expc_count": 2,
+      "expc_primary": 1,
+      "cgm_count": 27,
+      "cgm_primary": 3,
+      "expc_escalation_ratio": 0.069,
+      "interp_org_count": 5,
+      "inquiry_org_count": 0,
+      "top_interp_orgs": [
+        "고용노동부",
+        "과학기술정보통신부",
+        "법제처",
+        "산업통상부"
+      ],
+      "recent_count": 3,
+      "recent_ratio": 0.12,
+      "confusion_score": 23.82,
+      "analog_reg_count": 22,
+      "analog_reg_ratio": 0.7586,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 8,
+      "papn_signal_ratio": 0.2759,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:340213",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0701",
+          "interp_org": "법제처",
+          "interp_date": "2024-11-04",
+          "title": "민원인 - 상시근로자 300명 미만의 사업장에 선임된 안전관리자의 업무 전담 여부(「산업안전보건법」 제17조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343515",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0284",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-21",
+          "title": "민원인 - 사업주가 「산업안전보건법」 제15조에 따른 안전보건관리책임자가 될 수 있는지(「산업안전보건법」 제15조 등 관련)"
+        },
+        {
+          "doc_key": "CGM:moelCgmExpc:30394",
+          "authority_tier": "ministry_cgm",
+          "case_no": "산업안전기준과-591",
+          "interp_org": "고용노동부",
+          "interp_date": "2021-09-06",
+          "title": "안전관리자 전담 여부"
+        }
+      ],
+      "analog_priority_score": 31.86
+    },
+    {
+      "node_key": "LAW:001872/제50조",
+      "law_key": "LAW:001872",
+      "law_name": "근로기준법",
+      "article": "제50조",
+      "label": "근로기준법 제50조",
+      "catalog_matched": true,
+      "total_interps": 53,
+      "primary_interps": 12,
+      "expc_count": 11,
+      "expc_primary": 1,
+      "cgm_count": 42,
+      "cgm_primary": 11,
+      "expc_escalation_ratio": 0.2075,
+      "interp_org_count": 4,
+      "inquiry_org_count": 3,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처",
+        "국가유산청",
+        "국토교통부"
+      ],
+      "recent_count": 2,
+      "recent_ratio": 0.0392,
+      "confusion_score": 53.54,
+      "analog_reg_count": 20,
+      "analog_reg_ratio": 0.3774,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 21,
+      "papn_signal_ratio": 0.3962,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "기한·기간·유효·소급",
+        "비용·수수료·부담금·세제"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:330463",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0718",
+          "interp_org": "법제처",
+          "interp_date": "2017-01-26",
+          "title": "민원인 - 「근로기준법」 제56조에 따른 연장근로수당 지급을 위해 연장근로시간을 산정할 경우 근로자에게 “월의 소정근로시간”을 기준으로 한 월급을 지급하는 사용자는 「근로기준법」 제50조에 따른…"
+        },
+        {
+          "doc_key": "EXPC:341975",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0485",
+          "interp_org": "법제처",
+          "interp_date": "2025-09-17",
+          "title": "민원인 - 「근로기준법」 제63조제3호에 해당하지 않는 특수경비원은 휴게시간에 「경비업법」 제15조제2항에 따라 경비구역을 벗어날 수 없는지 여부(「경비업법」 제15조제2항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:338633",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0033",
+          "interp_org": "법제처",
+          "interp_date": "2024-04-30",
+          "title": "민원인 - 선택적 근로시간제를 실시하는 사업장에서 임신 중의 여성 근로자에게 금지되는 “시간외근로”의 의미(「근로기준법」 제52조제1항 및 제74조제5항 등 관련)"
+        }
+      ],
+      "analog_priority_score": 27.92
+    },
+    {
+      "node_key": "LAW:000143/제81조",
+      "law_key": "LAW:000143",
+      "law_name": "노동조합 및 노동관계조정법",
+      "article": "제81조",
+      "label": "노동조합 및 노동관계조정법 제81조",
+      "catalog_matched": true,
+      "total_interps": 93,
+      "primary_interps": 15,
+      "expc_count": 0,
+      "expc_primary": 0,
+      "cgm_count": 93,
+      "cgm_primary": 15,
+      "expc_escalation_ratio": 0.0,
+      "interp_org_count": 1,
+      "inquiry_org_count": 0,
+      "top_interp_orgs": [
+        "고용노동부"
+      ],
+      "recent_count": 0,
+      "recent_ratio": 0.0,
+      "confusion_score": 47.38,
+      "analog_reg_count": 24,
+      "analog_reg_ratio": 0.2581,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 49,
+      "papn_signal_ratio": 0.5269,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재",
+        "기한·기간·유효·소급"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "CGM:moelCgmExpc:17768",
+          "authority_tier": "ministry_cgm",
+          "case_no": "공무원노사관계과－2352",
+          "interp_org": "고용노동부",
+          "interp_date": "2016-10-13",
+          "title": "단협상 노사협의회 개최 요구 관련"
+        },
+        {
+          "doc_key": "CGM:moelCgmExpc:17936",
+          "authority_tier": "ministry_cgm",
+          "case_no": "공무원노사관계과－380",
+          "interp_org": "고용노동부",
+          "interp_date": "2012-02-27",
+          "title": "‘출연금 지급’이 노조법 제81조제4호 단서에 해당하는지"
+        },
+        {
+          "doc_key": "CGM:moelCgmExpc:18096",
+          "authority_tier": "ministry_cgm",
+          "case_no": "공무원노사관계과-243",
+          "interp_org": "고용노동부",
+          "interp_date": "2010-02-08",
+          "title": "교섭에 필요한 사항에 대한 협의가 이루어지지 않아 최초 본 교섭일을 정하지 못하는 경우 부당노동행위에 해당하는지"
+        }
+      ],
+      "analog_priority_score": 27.1
+    },
+    {
+      "node_key": "LAW:011357/제2조",
+      "law_key": "LAW:011357",
+      "law_name": "개인정보 보호법",
+      "article": "제2조",
+      "label": "개인정보 보호법 제2조",
+      "catalog_matched": true,
+      "total_interps": 47,
+      "primary_interps": 6,
+      "expc_count": 34,
+      "expc_primary": 1,
+      "cgm_count": 13,
+      "cgm_primary": 5,
+      "expc_escalation_ratio": 0.7234,
+      "interp_org_count": 7,
+      "inquiry_org_count": 10,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "국방부",
+        "경찰청"
+      ],
+      "recent_count": 10,
+      "recent_ratio": 0.2222,
+      "confusion_score": 82.58,
+      "analog_reg_count": 14,
+      "analog_reg_ratio": 0.2979,
+      "analog_reg_types": [
+        "대면·출석·방문·집합교육",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 15,
+      "papn_signal_ratio": 0.3191,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:327797",
+          "authority_tier": "moleg_expc",
+          "case_no": "19-0152",
+          "interp_org": "법제처",
+          "interp_date": "2019-06-24",
+          "title": "행정안전부 - 「개인정보 보호법」상 개인정보처리자의 범위(「개인정보 보호법」 제2조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343005",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0145",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-30",
+          "title": "고용노동부 - 국가기관 또는 지방자치단체가 유해작업 도급금지 의무 등을 위반한 경우 「산업안전보건법」 제161조제1항에 따라 과징금을 부과할 수 있는지(「산업안전보건법」 제161조제1항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343007",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0044",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-30",
+          "title": "고용노동부 - 국가기관 또는 지방자치단체가 유해작업 도급금지 의무 등을 위반한 경우 「산업안전보건법」 제161조제1항에 따라 과징금을 부과할 수 있는지(「산업안전보건법」 제161조제1항 등 관련)"
+        }
+      ],
+      "analog_priority_score": 26.21
+    },
+    {
+      "node_key": "LAW:001872/제53조",
+      "law_key": "LAW:001872",
+      "law_name": "근로기준법",
+      "article": "제53조",
+      "label": "근로기준법 제53조",
+      "catalog_matched": true,
+      "total_interps": 35,
+      "primary_interps": 11,
+      "expc_count": 5,
+      "expc_primary": 0,
+      "cgm_count": 30,
+      "cgm_primary": 11,
+      "expc_escalation_ratio": 0.1429,
+      "interp_org_count": 2,
+      "inquiry_org_count": 1,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처"
+      ],
+      "recent_count": 0,
+      "recent_ratio": 0.0,
+      "confusion_score": 28.71,
+      "analog_reg_count": 18,
+      "analog_reg_ratio": 0.5143,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 10,
+      "papn_signal_ratio": 0.2857,
+      "top_issues": [
+        "기한·기간·유효·소급",
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:333393",
+          "authority_tier": "moleg_expc",
+          "case_no": "22-0186",
+          "interp_org": "법제처",
+          "interp_date": "2022-04-26",
+          "title": "고용노동부 - 「근로기준법」 제74조제5항에 따라 임신 중인 여성근로자에게 금지되는 “시간외근로”의 기준이 되는 시간은 법정근로시간인지 소정근로시간인지 등(「근로기준법」 제74조제5항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:333401",
+          "authority_tier": "moleg_expc",
+          "case_no": "21-0913",
+          "interp_org": "법제처",
+          "interp_date": "2022-04-26",
+          "title": "고용노동부 - 「근로기준법」 제74조제5항에 따라 임신 중인 여성근로자에게 금지되는 “시간외근로”의 기준이 되는 시간은 법정근로시간인지 소정근로시간인지 등(「근로기준법」 제74조제5항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:330463",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0718",
+          "interp_org": "법제처",
+          "interp_date": "2017-01-26",
+          "title": "민원인 - 「근로기준법」 제56조에 따른 연장근로수당 지급을 위해 연장근로시간을 산정할 경우 근로자에게 “월의 소정근로시간”을 기준으로 한 월급을 지급하는 사용자는 「근로기준법」 제50조에 따른…"
+        }
+      ],
+      "analog_priority_score": 25.2
+    },
+    {
+      "node_key": "LAW:014189/제24조",
+      "law_key": "LAW:014189",
+      "law_name": "화재의 예방 및 안전관리에 관한 법률",
+      "article": "제24조",
+      "label": "화재의 예방 및 안전관리에 관한 법률 제24조",
+      "catalog_matched": true,
+      "total_interps": 16,
+      "primary_interps": 14,
+      "expc_count": 3,
+      "expc_primary": 3,
+      "cgm_count": 13,
+      "cgm_primary": 11,
+      "expc_escalation_ratio": 0.1875,
+      "interp_org_count": 2,
+      "inquiry_org_count": 0,
+      "top_interp_orgs": [
+        "소방청",
+        "법제처"
+      ],
+      "recent_count": 3,
+      "recent_ratio": 1.0,
+      "confusion_score": 28.47,
+      "analog_reg_count": 15,
+      "analog_reg_ratio": 0.9375,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 7,
+      "papn_signal_ratio": 0.4375,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:339803",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0421",
+          "interp_org": "법제처",
+          "interp_date": "2024-09-05",
+          "title": "민원인 - 소방안전관리대상물의 관계인이 「화재의 예방 및 안전관리에 관한 법률」 제25조에 따라 관리업자로 하여금 일부 소방안전관리업무를 대행하게 한 경우 소방안전관리자 및 소방안전관리보조자를 선…"
+        },
+        {
+          "doc_key": "EXPC:339813",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0664",
+          "interp_org": "법제처",
+          "interp_date": "2024-09-05",
+          "title": "민원인 - 소방안전관리대상물의 관계인이 「화재의 예방 및 안전관리에 관한 법률」 제25조에 따라 관리업자로 하여금 일부 소방안전관리업무를 대행하게 한 경우 소방안전관리자 및 소방안전관리보조자를 선…"
+        },
+        {
+          "doc_key": "EXPC:339815",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0665",
+          "interp_org": "법제처",
+          "interp_date": "2024-09-05",
+          "title": "민원인 - 소방안전관리대상물의 관계인이 「화재의 예방 및 안전관리에 관한 법률」 제25조에 따라 관리업자로 하여금 일부 소방안전관리업무를 대행하게 한 경우 소방안전관리자 및 소방안전관리보조자를 선…"
+        }
+      ],
+      "analog_priority_score": 24.84
+    },
+    {
+      "node_key": "LAW:001788/제21조",
+      "law_key": "LAW:001788",
+      "law_name": "의료법",
+      "article": "제21조",
+      "label": "의료법 제21조",
+      "catalog_matched": true,
+      "total_interps": 29,
+      "primary_interps": 23,
+      "expc_count": 10,
+      "expc_primary": 4,
+      "cgm_count": 19,
+      "cgm_primary": 19,
+      "expc_escalation_ratio": 0.3448,
+      "interp_org_count": 3,
+      "inquiry_org_count": 17,
+      "top_interp_orgs": [
+        "보건복지부",
+        "법제처",
+        "국방부"
+      ],
+      "recent_count": 2,
+      "recent_ratio": 0.069,
+      "confusion_score": 60.57,
+      "analog_reg_count": 14,
+      "analog_reg_ratio": 0.4828,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 14,
+      "papn_signal_ratio": 0.4828,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:340337",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0712",
+          "interp_org": "법제처",
+          "interp_date": "2024-11-26",
+          "title": "보건복지부 - 「의료법」 제21조제1항 및 제3항에 따라 환자 등이 환자에 관한 기록을 열람하는 경우, 의료기관 개설자는 같은 법 제45조제2항 및 제3항을 근거로 환자 등에게 열람에 대한 비용을…"
+        },
+        {
+          "doc_key": "EXPC:331191",
+          "authority_tier": "moleg_expc",
+          "case_no": "18-0433",
+          "interp_org": "법제처",
+          "interp_date": "2018-12-03",
+          "title": "민원인 - 환자에 관한 기록의 확인 방식(「의료법」 제21조제3항제9호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:331317",
+          "authority_tier": "moleg_expc",
+          "case_no": "18-0310",
+          "interp_org": "법제처",
+          "interp_date": "2018-08-06",
+          "title": "보건복지부 - 의료인이 「형사소송법」 제218조에 따라 수사기관에 환자에 관한 기록 사본을 임의로 제출하는 경우 환자의 동의가 필요한지 여부(「의료법」 제21조제3항제6호 등 관련)"
+        }
+      ],
+      "analog_priority_score": 22.21
+    },
+    {
+      "node_key": "LAW:001656/제2조",
+      "law_key": "LAW:001656",
+      "law_name": "지방자치법",
+      "article": "제2조",
+      "label": "지방자치법 제2조",
+      "catalog_matched": true,
+      "total_interps": 68,
+      "primary_interps": 6,
+      "expc_count": 61,
+      "expc_primary": 1,
+      "cgm_count": 7,
+      "cgm_primary": 5,
+      "expc_escalation_ratio": 0.8971,
+      "interp_org_count": 7,
+      "inquiry_org_count": 25,
+      "top_interp_orgs": [
+        "법제처",
+        "산림청",
+        "지식재산처",
+        "식품의약품안전처"
+      ],
+      "recent_count": 22,
+      "recent_ratio": 0.3438,
+      "confusion_score": 131.92,
+      "analog_reg_count": 11,
+      "analog_reg_ratio": 0.1618,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 22,
+      "papn_signal_ratio": 0.3235,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:330047",
+          "authority_tier": "moleg_expc",
+          "case_no": "17-0504",
+          "interp_org": "법제처",
+          "interp_date": "2017-10-17",
+          "title": "교육부 - 「지방대학 및 지역균형인재 육성에 관한 법률」 제16조에 따른 “지방자치단체”에 「지방자치법」 제2조제1항제2호에 따른 “시·군·구”가 포함되는지(「지방대학 및 지역균형인재육성지원에 관…"
+        },
+        {
+          "doc_key": "EXPC:344247",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0737",
+          "interp_org": "법제처",
+          "interp_date": "2026-11-06",
+          "title": "민원인 - 「도시 및 주거환경정비법」 제43조제1항제6호에 따른 조합임원 또는 전문조합관리인의 결격사유에 해당하는 ‘지방의회의원’의 범위(「도시 및 주거환경정비법」 제43조제1항제6호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:344249",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0591",
+          "interp_org": "법제처",
+          "interp_date": "2026-11-06",
+          "title": "민원인 - 「도시 및 주거환경정비법」 제43조제1항제6호에 따른 조합임원 또는 전문조합관리인의 결격사유에 해당하는 ‘지방의회의원’의 범위(「도시 및 주거환경정비법」 제43조제1항제6호 등 관련)"
+        }
+      ],
+      "analog_priority_score": 21.76
+    },
+    {
+      "node_key": "LAW:000254/제23조",
+      "law_key": "LAW:000254",
+      "law_name": "건축사법",
+      "article": "제23조",
+      "label": "건축사법 제23조",
+      "catalog_matched": true,
+      "total_interps": 42,
+      "primary_interps": 2,
+      "expc_count": 30,
+      "expc_primary": 1,
+      "cgm_count": 12,
+      "cgm_primary": 1,
+      "expc_escalation_ratio": 0.7143,
+      "interp_org_count": 3,
+      "inquiry_org_count": 4,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "국가유산청"
+      ],
+      "recent_count": 20,
+      "recent_ratio": 0.4878,
+      "confusion_score": 56.75,
+      "analog_reg_count": 10,
+      "analog_reg_ratio": 0.2381,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "육안·현장검사·실지조사",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 27,
+      "papn_signal_ratio": 0.6429,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:340823",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0906",
+          "interp_org": "법제처",
+          "interp_date": "2025-02-24",
+          "title": "민원인 - 건축사사무소개설자가 건축사사무소 개설신고를 한 사무소 외에 다른 사무소를 두어 영업활동을 할 수 있는지(「건축사법」 제23조제7항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343115",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0069",
+          "interp_org": "법제처",
+          "interp_date": "2026-04-22",
+          "title": "민원인 - 「건설기술 진흥법 시행령」 별표 8 제5호나목15)에 따라 가설구조물이 시공상세도면 및 시방서의 내용에 적합하게 설치되었는지에 대한 확인 업무 소홀로 부실공사 책임이 발생하여 벌점을 부…"
+        },
+        {
+          "doc_key": "EXPC:343765",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0416",
+          "interp_org": "법제처",
+          "interp_date": "2026-09-22",
+          "title": "민원인 - 건축사사무소개설자가 공사감리를 성실히 수행하지 않은 경우 「건설기술 진흥법 시행령」 별표 8 제5호나목에 따라 벌점을 부과할 수 있는지 여부 등(「건설기술 진흥법 시행령」 별표 8 등…"
+        }
+      ],
+      "analog_priority_score": 18.33
+    },
+    {
+      "node_key": "LAW:001872/제17조",
+      "law_key": "LAW:001872",
+      "law_name": "근로기준법",
+      "article": "제17조",
+      "label": "근로기준법 제17조",
+      "catalog_matched": true,
+      "total_interps": 33,
+      "primary_interps": 13,
+      "expc_count": 2,
+      "expc_primary": 0,
+      "cgm_count": 31,
+      "cgm_primary": 13,
+      "expc_escalation_ratio": 0.0606,
+      "interp_org_count": 4,
+      "inquiry_org_count": 1,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처",
+        "해양수산부",
+        "보건복지부"
+      ],
+      "recent_count": 3,
+      "recent_ratio": 0.0909,
+      "confusion_score": 32.6,
+      "analog_reg_count": 14,
+      "analog_reg_ratio": 0.4242,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 11,
+      "papn_signal_ratio": 0.3333,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외",
+        "기한·기간·유효·소급"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:344461",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0860",
+          "interp_org": "법제처",
+          "interp_date": "2026-12-04",
+          "title": "민원인 - 지방자치단체가 기간제근로자 등과 근로 계약을 체결하는 것도 「지방자치단체를 당사자로 하는 계약에 관한 법률」 제6조제1항 및 제3항의 적용대상인지 여부(「지방자치단체를 당사자로 하는 계…"
+        },
+        {
+          "doc_key": "EXPC:344467",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0590",
+          "interp_org": "법제처",
+          "interp_date": "2026-12-04",
+          "title": "민원인 - 지방자치단체가 기간제근로자 등과 근로 계약을 체결하는 것도 「지방자치단체를 당사자로 하는 계약에 관한 법률」 제6조제1항 및 제3항의 적용대상인지 여부(「지방자치단체를 당사자로 하는 계…"
+        },
+        {
+          "doc_key": "CGM:moelCgmExpc:16482",
+          "authority_tier": "ministry_cgm",
+          "case_no": "근로기준정책과-816",
+          "interp_org": "고용노동부",
+          "interp_date": "2023-03-13",
+          "title": "근로조건 명시 의무 위반 여부"
+        }
+      ],
+      "analog_priority_score": 17.82
+    },
+    {
+      "node_key": "LAW:001655/제29조",
+      "law_key": "LAW:001655",
+      "law_name": "주민등록법",
+      "article": "제29조",
+      "label": "주민등록법 제29조",
+      "catalog_matched": true,
+      "total_interps": 11,
+      "primary_interps": 5,
+      "expc_count": 9,
+      "expc_primary": 5,
+      "cgm_count": 2,
+      "cgm_primary": 0,
+      "expc_escalation_ratio": 0.8182,
+      "interp_org_count": 3,
+      "inquiry_org_count": 2,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "경찰청"
+      ],
+      "recent_count": 1,
+      "recent_ratio": 0.0909,
+      "confusion_score": 25.94,
+      "analog_reg_count": 8,
+      "analog_reg_ratio": 0.7273,
+      "analog_reg_types": [
+        "대면·출석·방문·집합교육",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 9,
+      "papn_signal_ratio": 0.8182,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:326547",
+          "authority_tier": "moleg_expc",
+          "case_no": "20-0347",
+          "interp_org": "법제처",
+          "interp_date": "2020-09-01",
+          "title": "행정안전부 - 국가나 지방자치단체가 주민등록표 열람 등을 할 수 있는 “공무상 필요로 하는 경우”에서 “공무”의 범위(「주민등록법」 제29조제2항제1호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:327553",
+          "authority_tier": "moleg_expc",
+          "case_no": "20-0132",
+          "interp_org": "법제처",
+          "interp_date": "2020-05-28",
+          "title": "민원인 - 「기술보증기금법」 제50조제1항이 「주민등록법」 제29조제2항제3호에 따른 “다른 법령에 주민등록자료를 요청할 수 있는 근거가 있는 경우”에 해당하는지 여부(「주민등록법」 제29조 등…"
+        },
+        {
+          "doc_key": "EXPC:330059",
+          "authority_tier": "moleg_expc",
+          "case_no": "17-0167",
+          "interp_org": "법제처",
+          "interp_date": "2017-06-01",
+          "title": "경상남도 - 국가나 지방자치단체가 주민등록표의 열람이나 등ㆍ초본을 교부신청할 수 있는 “공무상 필요로 하는 경우”의 의미(「주민등록법」 제29조제2항 등 관련)"
+        }
+      ],
+      "analog_priority_score": 17.45
+    },
+    {
+      "node_key": "LAW:002000/제2조",
+      "law_key": "LAW:002000",
+      "law_name": "전자문서 및 전자거래 기본법",
+      "article": "제2조",
+      "label": "전자문서 및 전자거래 기본법 제2조",
+      "catalog_matched": true,
+      "total_interps": 16,
+      "primary_interps": 1,
+      "expc_count": 10,
+      "expc_primary": 0,
+      "cgm_count": 6,
+      "cgm_primary": 1,
+      "expc_escalation_ratio": 0.625,
+      "interp_org_count": 3,
+      "inquiry_org_count": 2,
+      "top_interp_orgs": [
+        "법제처",
+        "고용노동부",
+        "과학기술정보통신부"
+      ],
+      "recent_count": 3,
+      "recent_ratio": 0.1875,
+      "confusion_score": 18.25,
+      "analog_reg_count": 9,
+      "analog_reg_ratio": 0.5625,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 6,
+      "papn_signal_ratio": 0.375,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외",
+        "비용·수수료·부담금·세제"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:344287",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0637",
+          "interp_org": "법제처",
+          "interp_date": "2026-11-13",
+          "title": "민원인 - 「빈집 및 소규모주택 정비에 관한 특례법」 제25조제1항제3호에 대한 토지등소유자의 동의를 받으려는 경우, 같은 법 제56조제1항에 따라 「도시 및 주거환경정비법」 제36조가 준용되어…"
+        },
+        {
+          "doc_key": "EXPC:342299",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0608",
+          "interp_org": "법제처",
+          "interp_date": "2025-11-21",
+          "title": "민원인 - 입주자등의 요구가 없는 경우에도 입주자대표회의가 전체 입주자등 과반수의 동의를 얻어 새로운 주택관리업자 선정을 위한 입찰에서 기존 주택관리업자의 참가를 제한할 수 있는지(「공동주택관리법…"
+        },
+        {
+          "doc_key": "EXPC:334247",
+          "authority_tier": "moleg_expc",
+          "case_no": "22-0027",
+          "interp_org": "법제처",
+          "interp_date": "2022-07-06",
+          "title": "민원인 - 법률 제18388호 도시 및 주거환경정비법 일부개정법률 부칙 제3조에서 규정한 “이 법 시행 이후 총회를 소집하는 경우”의 의미(법률 제18388호 도시 및 주거환경정비법 일부개정법률…"
+        }
+      ],
+      "analog_priority_score": 17.16
+    },
+    {
+      "node_key": "LAW:001766/제13조",
+      "law_key": "LAW:001766",
+      "law_name": "산업안전보건법",
+      "article": "제13조",
+      "label": "산업안전보건법 제13조",
+      "catalog_matched": true,
+      "total_interps": 25,
+      "primary_interps": 8,
+      "expc_count": 1,
+      "expc_primary": 0,
+      "cgm_count": 24,
+      "cgm_primary": 8,
+      "expc_escalation_ratio": 0.04,
+      "interp_org_count": 4,
+      "inquiry_org_count": 0,
+      "top_interp_orgs": [
+        "고용노동부",
+        "산업통상부",
+        "법제처",
+        "보건복지부"
+      ],
+      "recent_count": 0,
+      "recent_ratio": 0.0,
+      "confusion_score": 21.51,
+      "analog_reg_count": 13,
+      "analog_reg_ratio": 0.52,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 15,
+      "papn_signal_ratio": 0.6,
+      "top_issues": [
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:313846",
+          "authority_tier": "moleg_expc",
+          "case_no": "12-0069",
+          "interp_org": "법제처",
+          "interp_date": "2012-03-02",
+          "title": "민원인 - 「산업안전보건법」 제23조제3항에 따른 추락 위험을 방지하기 위한 안전난간 설치작업 지휘 업무를 전담 안전관리자로 하여금 상시 업무로 전담하여 수행하게 할 수 있는지(「산업안전보건법」…"
+        },
+        {
+          "doc_key": "CGM:moelCgmExpc:30082",
+          "authority_tier": "ministry_cgm",
+          "case_no": "산재예방정책과-705",
+          "interp_org": "고용노동부",
+          "interp_date": "2016-03-14",
+          "title": "사무직에 종사하는 근로자만을 사용하는 사업장 여부"
+        },
+        {
+          "doc_key": "CGM:moelCgmExpc:28856",
+          "authority_tier": "ministry_cgm",
+          "case_no": "산재예방정책과-229",
+          "interp_org": "고용노동부",
+          "interp_date": "2012-01-16",
+          "title": "안전보건관리책임자와 안전보건총괄책임자 선임 및 지정서류 비치 관련"
+        }
+      ],
+      "analog_priority_score": 16.9
+    },
+    {
+      "node_key": "LAW:001872/제59조",
+      "law_key": "LAW:001872",
+      "law_name": "근로기준법",
+      "article": "제59조",
+      "label": "근로기준법 제59조",
+      "catalog_matched": true,
+      "total_interps": 56,
+      "primary_interps": 28,
+      "expc_count": 3,
+      "expc_primary": 2,
+      "cgm_count": 53,
+      "cgm_primary": 26,
+      "expc_escalation_ratio": 0.0536,
+      "interp_org_count": 2,
+      "inquiry_org_count": 1,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처"
+      ],
+      "recent_count": 0,
+      "recent_ratio": 0.0,
+      "confusion_score": 52.63,
+      "analog_reg_count": 14,
+      "analog_reg_ratio": 0.25,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 25,
+      "papn_signal_ratio": 0.4464,
+      "top_issues": [
+        "기한·기간·유효·소급",
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:314969",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0068",
+          "interp_org": "법제처",
+          "interp_date": "2015-03-27",
+          "title": "민원인 - 「근로기준법」 제59조에 따른 휴게시간의 변경을 통해 휴게시간을 전혀 주지 않거나 이를 단축할 수 있는지 여부(「근로기준법」 제59조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:325381",
+          "authority_tier": "moleg_expc",
+          "case_no": "07-0039",
+          "interp_org": "법제처",
+          "interp_date": "2007-04-06",
+          "title": "노동부 -「근로기준법」제59조 제1항(연차유급휴가의 산정) 관련"
+        },
+        {
+          "doc_key": "EXPC:329903",
+          "authority_tier": "moleg_expc",
+          "case_no": "18-0408",
+          "interp_org": "법제처",
+          "interp_date": "2018-10-01",
+          "title": "민원인 - 연장근로한도 특례업종임에도 연장근로한도 특례를 적용하지 않은 사업장에 대한 근로시간 52시간 단축 규정의 시행시기(「근로기준법」 부칙 제1조제2항제1호 등 관련)"
+        }
+      ],
+      "analog_priority_score": 16.5
+    },
+    {
+      "node_key": "LAW:001357/제2조",
+      "law_key": "LAW:001357",
+      "law_name": "공공기관의 정보공개에 관한 법률",
+      "article": "제2조",
+      "label": "공공기관의 정보공개에 관한 법률 제2조",
+      "catalog_matched": true,
+      "total_interps": 31,
+      "primary_interps": 16,
+      "expc_count": 28,
+      "expc_primary": 14,
+      "cgm_count": 3,
+      "cgm_primary": 2,
+      "expc_escalation_ratio": 0.9032,
+      "interp_org_count": 3,
+      "inquiry_org_count": 7,
+      "top_interp_orgs": [
+        "법제처",
+        "행정안전부",
+        "경찰청"
+      ],
+      "recent_count": 4,
+      "recent_ratio": 0.129,
+      "confusion_score": 86.94,
+      "analog_reg_count": 8,
+      "analog_reg_ratio": 0.2581,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 6,
+      "papn_signal_ratio": 0.1935,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:328839",
+          "authority_tier": "moleg_expc",
+          "case_no": "20-0107",
+          "interp_org": "법제처",
+          "interp_date": "2020-05-04",
+          "title": "행정안전부 - 시ㆍ군ㆍ자치구의회 의장의 전국적 협의체에 두는 지역협의체가 「공공기관의 정보공개에 관한 법률」에 따른 공공기관에 해당하는지 여부(「공공기관의 정보공개에 관한 법률」 제2조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:324599",
+          "authority_tier": "moleg_expc",
+          "case_no": "12-0188",
+          "interp_org": "법제처",
+          "interp_date": "2012-04-20",
+          "title": "행정안전부 - 「공공기관의 정보공개에 관한 법률」 에 따른 공개대상 정보의 범위(「공공기관의 정보공개에 관한 법률」 제2조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:324235",
+          "authority_tier": "moleg_expc",
+          "case_no": "11-0261",
+          "interp_org": "법제처",
+          "interp_date": "2011-07-21",
+          "title": "행정안전부 - 「성폭력방지 및 피해자보호 등에 관한 법률」 제18조 등에 따라 민간병원에 설치·운영되고 있는 성폭력피해자통합지원센터가 「공공기관의 정보공개에 관한 법률」 제2조에 따른 공공기관인지…"
+        }
+      ],
+      "analog_priority_score": 16.26
+    },
+    {
+      "node_key": "LAW:011357/제18조",
+      "law_key": "LAW:011357",
+      "law_name": "개인정보 보호법",
+      "article": "제18조",
+      "label": "개인정보 보호법 제18조",
+      "catalog_matched": true,
+      "total_interps": 36,
+      "primary_interps": 24,
+      "expc_count": 24,
+      "expc_primary": 15,
+      "cgm_count": 12,
+      "cgm_primary": 9,
+      "expc_escalation_ratio": 0.6667,
+      "interp_org_count": 7,
+      "inquiry_org_count": 9,
+      "top_interp_orgs": [
+        "법제처",
+        "국방부",
+        "방위사업청",
+        "법무부"
+      ],
+      "recent_count": 7,
+      "recent_ratio": 0.2121,
+      "confusion_score": 112.88,
+      "analog_reg_count": 9,
+      "analog_reg_ratio": 0.25,
+      "analog_reg_types": [
+        "대면·출석·방문·집합교육",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 11,
+      "papn_signal_ratio": 0.3056,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342103",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0554",
+          "interp_org": "법제처",
+          "interp_date": "2025-10-29",
+          "title": "민원인 - 「개인정보 보호법」 제18조제2항제2호의 “다른 법률에 특별한 규정이 있는 경우”의 범위(「개인정보 보호법」 제18조제2항제2호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:342121",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0484",
+          "interp_org": "법제처",
+          "interp_date": "2025-10-14",
+          "title": "민원인 - 「개인정보 보호법」 제18조제2항제3호의 “명백히 정보주체 또는 제3자의 급박한 생명, 신체, 재산의 이익을 위하여 필요하다고 인정되는 경우”의 범위(「개인정보 보호법」 제18조제2항제…"
+        },
+        {
+          "doc_key": "EXPC:335693",
+          "authority_tier": "moleg_expc",
+          "case_no": "22-0993",
+          "interp_org": "법제처",
+          "interp_date": "2023-03-13",
+          "title": "민원인 - 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제68조제2항이 사업시행자가 제3자에게 개인정보 제공을 할 수 있도록 하는 「개인정보 보호법」 제18조제2항제2호에 따른 ‘다른…"
+        }
+      ],
+      "analog_priority_score": 16.13
+    }
+  ],
+  "papn_priority_targets": [
+    {
+      "node_key": "LAW:001823/제11조",
+      "law_key": "LAW:001823",
+      "law_name": "건축법",
+      "article": "제11조",
+      "label": "건축법 제11조",
+      "catalog_matched": true,
+      "total_interps": 282,
+      "primary_interps": 56,
+      "expc_count": 225,
+      "expc_primary": 35,
+      "cgm_count": 57,
+      "cgm_primary": 21,
+      "expc_escalation_ratio": 0.7979,
+      "interp_org_count": 6,
+      "inquiry_org_count": 52,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "과학기술정보통신부",
+        "산림청"
+      ],
+      "recent_count": 41,
+      "recent_ratio": 0.1513,
+      "confusion_score": 597.96,
+      "analog_reg_count": 6,
+      "analog_reg_ratio": 0.0213,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 221,
+      "papn_signal_ratio": 0.7837,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:340619",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0716",
+          "interp_org": "법제처",
+          "interp_date": "2025-01-15",
+          "title": "민원인 - 시장 등이 「부동산개발업의 관리 및 육성에 관한 법률」 제4조제1항에 따른 부동산개발에 해당하는 건축허가의 신청을 받은 경우, 그 건축허가 시 부동산개발업 등록 여부를 심사하여 서류 등…"
+        },
+        {
+          "doc_key": "EXPC:339923",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0527",
+          "interp_org": "법제처",
+          "interp_date": "2024-09-13",
+          "title": "민원인 - 「국가를 당사자로 하는 계약에 관한 법률 시행령」 제87조제5항에 따라 공정별 우선순위에 따른 공사를 시행하려는 경우 「건축법」 제11조에 따른 건축허가 및 같은 법 제21조에 따른 착…"
+        },
+        {
+          "doc_key": "EXPC:339937",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0667",
+          "interp_org": "법제처",
+          "interp_date": "2024-09-13",
+          "title": "민원인 - 「국가를 당사자로 하는 계약에 관한 법률 시행령」 제87조제5항에 따라 공정별 우선순위에 따른 공사를 시행하려는 경우 「건축법」 제11조에 따른 건축허가 및 같은 법 제21조에 따른 착…"
+        }
+      ],
+      "papn_priority_score": 468.62
+    },
+    {
+      "node_key": "LAW:009412/제14조",
+      "law_key": "LAW:009412",
+      "law_name": "산지관리법",
+      "article": "제14조",
+      "label": "산지관리법 제14조",
+      "catalog_matched": true,
+      "total_interps": 251,
+      "primary_interps": 83,
+      "expc_count": 118,
+      "expc_primary": 20,
+      "cgm_count": 133,
+      "cgm_primary": 63,
+      "expc_escalation_ratio": 0.4701,
+      "interp_org_count": 7,
+      "inquiry_org_count": 37,
+      "top_interp_orgs": [
+        "법제처",
+        "산림청",
+        "행정안전부",
+        "국토교통부"
+      ],
+      "recent_count": 13,
+      "recent_ratio": 0.0619,
+      "confusion_score": 449.19,
+      "analog_reg_count": 7,
+      "analog_reg_ratio": 0.0279,
+      "analog_reg_types": [
+        "수기대장·물리보관",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 231,
+      "papn_signal_ratio": 0.9203,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "위임·조례·하위규범",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:344529",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0846",
+          "interp_org": "법제처",
+          "interp_date": "2026-12-11",
+          "title": "민원인 - 건축물 신축을 목적으로 산지전용허가를 받아 건축물을 건축하고 지목을 대(垈)로 변경한 토지와 연접한 산지에 대하여 기존 건축물의 부지 증설만을 목적으로 산지전용허가를 받으려는 경우, 산…"
+        },
+        {
+          "doc_key": "EXPC:344535",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0587",
+          "interp_org": "법제처",
+          "interp_date": "2026-12-11",
+          "title": "민원인 - 건축물 신축을 목적으로 산지전용허가를 받아 건축물을 건축하고 지목을 대(垈)로 변경한 토지와 연접한 산지에 대하여 기존 건축물의 부지 증설만을 목적으로 산지전용허가를 받으려는 경우, 산…"
+        },
+        {
+          "doc_key": "EXPC:341307",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0238",
+          "interp_org": "법제처",
+          "interp_date": "2025-05-12",
+          "title": "행정안전부 - 「산업집적활성화 및 공장설립에 관한 법률」 제13조의2에 따라 「산지관리법」 제14조에 따른 산지전용허가가 의제되는 사업에 대한 재해영향평가의 협의 대상 판단기준 (「자연재해대책법…"
+        }
+      ],
+      "papn_priority_score": 413.39
+    },
+    {
+      "node_key": "LAW:010356/제4조",
+      "law_key": "LAW:010356",
+      "law_name": "기간제 및 단시간근로자 보호 등에 관한 법률",
+      "article": "제4조",
+      "label": "기간제 및 단시간근로자 보호 등에 관한 법률 제4조",
+      "catalog_matched": true,
+      "total_interps": 394,
+      "primary_interps": 114,
+      "expc_count": 6,
+      "expc_primary": 4,
+      "cgm_count": 388,
+      "cgm_primary": 110,
+      "expc_escalation_ratio": 0.0152,
+      "interp_org_count": 3,
+      "inquiry_org_count": 3,
+      "top_interp_orgs": [
+        "고용노동부",
+        "법제처",
+        "국방부"
+      ],
+      "recent_count": 2,
+      "recent_ratio": 0.0051,
+      "confusion_score": 321.02,
+      "analog_reg_count": 26,
+      "analog_reg_ratio": 0.066,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "사람판단·자격독점"
+      ],
+      "papn_signal_count": 387,
+      "papn_signal_ratio": 0.9822,
+      "top_issues": [
+        "기한·기간·유효·소급",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:315162",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0333",
+          "interp_org": "법제처",
+          "interp_date": "2015-06-02",
+          "title": "민원인 - 기간제교원이 4년을 초과하여 근로하고 있다면, 기간의 정함이 없는 근로계약을 체결한 근로자로 보아야 하는지(「기간제 및 단시간근로자 보호 등에 관한 법률」 제4조제2항 관련)"
+        },
+        {
+          "doc_key": "EXPC:315203",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0129",
+          "interp_org": "법제처",
+          "interp_date": "2015-06-02",
+          "title": "민원인 - 기간제교원이 4년을 초과하여 근로하고 있다면, 기간의 정함이 없는 근로계약을 체결한 근로자로 보아야 하는지(「기간제 및 단시간근로자 보호 등에 관한 법률」 제4조제2항 관련)"
+        },
+        {
+          "doc_key": "EXPC:314619",
+          "authority_tier": "moleg_expc",
+          "case_no": "14-0269",
+          "interp_org": "법제처",
+          "interp_date": "2014-05-12",
+          "title": "고용노동부 - 학교운동부지도자가 기간제근로자 사용기간 제한의 예외에 해당되는지 여부(「기간제 및 단시간근로자 보호 등에 관한 법률」 제4조 등 관련)"
+        }
+      ],
+      "papn_priority_score": 315.31
+    },
+    {
+      "node_key": "LAW:001809/제15조",
+      "law_key": "LAW:001809",
+      "law_name": "주택법",
+      "article": "제15조",
+      "label": "주택법 제15조",
+      "catalog_matched": true,
+      "total_interps": 178,
+      "primary_interps": 26,
+      "expc_count": 152,
+      "expc_primary": 18,
+      "cgm_count": 26,
+      "cgm_primary": 8,
+      "expc_escalation_ratio": 0.8539,
+      "interp_org_count": 4,
+      "inquiry_org_count": 23,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "소방청"
+      ],
+      "recent_count": 47,
+      "recent_ratio": 0.2749,
+      "confusion_score": 355.64,
+      "analog_reg_count": 3,
+      "analog_reg_ratio": 0.0169,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 142,
+      "papn_signal_ratio": 0.7978,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342797",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0061",
+          "interp_org": "법제처",
+          "interp_date": "2026-02-19",
+          "title": "민원인 - 「주택법」 제15조에 따라 사업계획의 승인신청 시 산지전용허가의 의제 협의를 위하여 산지 사용ㆍ수익권 증명서류를 제출해야 하는지 여부(「주택법」 제15조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:343267",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0237",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-04",
+          "title": "민원인 - 「주택법」 제15조제1항에 따른 주택건설 사업계획승인 이후 같은 법 시행령 제16조제1항제2호에 따른 저당권등의 권리자의 변경이 있는 경우, 사업계획승인권자는 같은 법 제15조제4항에…"
+        },
+        {
+          "doc_key": "EXPC:343503",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0430",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-21",
+          "title": "민원인 - 「도시 및 주거환경정비법」 제57조제1항제1호에 따라 「주택법」 제15조에 따른 사업계획의 승인이 의제되는 사업은 「수도권정비계획법」 제9조에 따른 행위 제한의 대상이 되는지 여부(「수…"
+        }
+      ],
+      "papn_priority_score": 283.73
+    },
+    {
+      "node_key": "LAW:010005/제36조",
+      "law_key": "LAW:010005",
+      "law_name": "산림자원의 조성 및 관리에 관한 법률",
+      "article": "제36조",
+      "label": "산림자원의 조성 및 관리에 관한 법률 제36조",
+      "catalog_matched": true,
+      "total_interps": 257,
+      "primary_interps": 213,
+      "expc_count": 28,
+      "expc_primary": 11,
+      "cgm_count": 229,
+      "cgm_primary": 202,
+      "expc_escalation_ratio": 0.1089,
+      "interp_org_count": 2,
+      "inquiry_org_count": 8,
+      "top_interp_orgs": [
+        "산림청",
+        "법제처"
+      ],
+      "recent_count": 1,
+      "recent_ratio": 0.0068,
+      "confusion_score": 390.78,
+      "analog_reg_count": 2,
+      "analog_reg_ratio": 0.0078,
+      "analog_reg_types": [
+        "대면·출석·방문·집합교육",
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 184,
+      "papn_signal_ratio": 0.716,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:337815",
+          "authority_tier": "moleg_expc",
+          "case_no": "23-0723",
+          "interp_org": "법제처",
+          "interp_date": "2023-12-20",
+          "title": "산림청 - 법률 제19117호 산림자원의 조성 및 관리에 관한 법률 제36조제4항의 적용 범위(「산림자원의 조성 및 관리에 관한 법률」 제36조제4항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:327243",
+          "authority_tier": "moleg_expc",
+          "case_no": "19-0700",
+          "interp_org": "법제처",
+          "interp_date": "2019-12-24",
+          "title": "산림청 - 「산림자원의 조성 및 관리에 관한 법률」 제36조제7항에 따라 허가 또는 신고 없이 벌채할 수 있는 경우에 해당하면 산림 소유자의 동의가 없어도 되는지(「산림자원의 조성 및 관리에 관한…"
+        },
+        {
+          "doc_key": "EXPC:327893",
+          "authority_tier": "moleg_expc",
+          "case_no": "19-0696",
+          "interp_org": "법제처",
+          "interp_date": "2019-12-24",
+          "title": "산림청 - 「산림자원의 조성 및 관리에 관한 법률」 제36조제7항에 따라 허가 또는 신고 없이 벌채할 수 있는 경우에 해당하면 산림 소유자의 동의가 없어도 되는지(「산림자원의 조성 및 관리에 관한…"
+        }
+      ],
+      "papn_priority_score": 279.8
+    },
+    {
+      "node_key": "LAW:009294/제56조",
+      "law_key": "LAW:009294",
+      "law_name": "국토의 계획 및 이용에 관한 법률",
+      "article": "제56조",
+      "label": "국토의 계획 및 이용에 관한 법률 제56조",
+      "catalog_matched": true,
+      "total_interps": 134,
+      "primary_interps": 33,
+      "expc_count": 108,
+      "expc_primary": 25,
+      "cgm_count": 26,
+      "cgm_primary": 8,
+      "expc_escalation_ratio": 0.806,
+      "interp_org_count": 7,
+      "inquiry_org_count": 42,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "산림청"
+      ],
+      "recent_count": 24,
+      "recent_ratio": 0.189,
+      "confusion_score": 310.66,
+      "analog_reg_count": 0,
+      "analog_reg_ratio": 0.0,
+      "analog_reg_types": [],
+      "papn_signal_count": 115,
+      "papn_signal_ratio": 0.8582,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343511",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0347",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-21",
+          "title": "경상북도 울진군 - 산지에서 쇄골재용 석재를 채취하려는 자가 골재생산에 필요한 쇄석시설을 설치하려는 경우, 「산지관리법」 제25조에 따른 토석채취허가와 별도로 「국토의 계획 및 이용에 관한 법률」…"
+        },
+        {
+          "doc_key": "EXPC:340929",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0125",
+          "interp_org": "법제처",
+          "interp_date": "2025-03-07",
+          "title": "경기도 평택시 - 「국토의 계획 및 이용에 관한 법률」 제56조제4항제2호에 따라 개발행위허가를 받지 않고 할 수 있는 행위의 범위(「국토의 계획 및 이용에 관한 법률」 제56조제4항 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:340931",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0126",
+          "interp_org": "법제처",
+          "interp_date": "2025-03-07",
+          "title": "민원인 - 「국토의 계획 및 이용에 관한 법률」 제56조제1항제3호에 따른 개발행위허가 대상의 범위(「국토의 계획 및 이용에 관한 법률」 제56조제1항제3호 등 관련)"
+        }
+      ],
+      "papn_priority_score": 266.61
+    },
+    {
+      "node_key": "LAW:009294/제2조",
+      "law_key": "LAW:009294",
+      "law_name": "국토의 계획 및 이용에 관한 법률",
+      "article": "제2조",
+      "label": "국토의 계획 및 이용에 관한 법률 제2조",
+      "catalog_matched": true,
+      "total_interps": 228,
+      "primary_interps": 28,
+      "expc_count": 178,
+      "expc_primary": 1,
+      "cgm_count": 50,
+      "cgm_primary": 27,
+      "expc_escalation_ratio": 0.7807,
+      "interp_org_count": 7,
+      "inquiry_org_count": 46,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "산림청"
+      ],
+      "recent_count": 41,
+      "recent_ratio": 0.183,
+      "confusion_score": 407.6,
+      "analog_reg_count": 2,
+      "analog_reg_ratio": 0.0088,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 144,
+      "papn_signal_ratio": 0.6316,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범",
+        "신청·허가·신고·등록"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:331325",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0161",
+          "interp_org": "법제처",
+          "interp_date": "2016-10-24",
+          "title": "민원인 - 기초조사에 관한 개정규정의 적용례를 규정한 “수립하는 도시·군기본계획”의 기준일(구 「국토의 계획 및 이용에 관한 법률」 부칙 제2조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:342963",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0924",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-25",
+          "title": "민원인 - 개발제한구역의 건축물로서 재해로 멸실되어 현존하지 않는 주택을 개발제한구역의 취락지구로 이축하려는 경우, 자기 소유의 토지에 이축하여야 하는지 아니면 자기 소유의 토지가 아닌 토지에도…"
+        },
+        {
+          "doc_key": "EXPC:343339",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0272",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-16",
+          "title": "민원인 - 「개발제한구역의 지정 및 관리에 관한 특별조치법 시행령」 별표 1 제5호다목다)①에 따라 기존 주택의 소유자가 주택을 신축하려는 경우로서 주택 신축에 대하여 토지를 공유하는 다른 공유자…"
+        }
+      ],
+      "papn_priority_score": 257.44
+    },
+    {
+      "node_key": "LAW:001025/제2조",
+      "law_key": "LAW:001025",
+      "law_name": "행정사법",
+      "article": "제2조",
+      "label": "행정사법 제2조",
+      "catalog_matched": true,
+      "total_interps": 86,
+      "primary_interps": 57,
+      "expc_count": 75,
+      "expc_primary": 55,
+      "cgm_count": 11,
+      "cgm_primary": 2,
+      "expc_escalation_ratio": 0.8721,
+      "interp_org_count": 2,
+      "inquiry_org_count": 7,
+      "top_interp_orgs": [
+        "법제처",
+        "행정안전부"
+      ],
+      "recent_count": 30,
+      "recent_ratio": 0.3896,
+      "confusion_score": 269.32,
+      "analog_reg_count": 4,
+      "analog_reg_ratio": 0.0465,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 73,
+      "papn_signal_ratio": 0.8488,
+      "top_issues": [
+        "대상·자격·요건·예외",
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342621",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0911",
+          "interp_org": "법제처",
+          "interp_date": "2026-01-12",
+          "title": "민원인 - 「부패방지 및 국민권익위원회 설치와 운영에 관한 법률」에 따른 감사청구서의 작성 및 제출을 대행하는 업무가 「행정사법」 제2조제1항제1호ㆍ제4호에 따른 행정사의 업무에 해당하는지 여부(…"
+        },
+        {
+          "doc_key": "EXPC:342623",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-1033",
+          "interp_org": "법제처",
+          "interp_date": "2026-01-12",
+          "title": "민원인 - 「부패방지 및 국민권익위원회 설치와 운영에 관한 법률」에 따른 감사청구서의 작성 및 제출을 대행하는 업무가 「행정사법」 제2조제1항제1호ㆍ제4호에 따른 행정사의 업무에 해당하는지 여부(…"
+        },
+        {
+          "doc_key": "EXPC:343485",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0263",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-15",
+          "title": "민원인 - 「국민기초생활 보장법」 제21조제1항에 따른 급여의 신청을 대리하는 것이 「행정사법」 제2조제1항제5호에 따른 행정사의 업무에 해당하는지(「행정사법」 제2조제1항제5호 등 관련)"
+        }
+      ],
+      "papn_priority_score": 228.6
+    },
+    {
+      "node_key": "LAW:001809/제16조",
+      "law_key": "LAW:001809",
+      "law_name": "주택법",
+      "article": "제16조",
+      "label": "주택법 제16조",
+      "catalog_matched": true,
+      "total_interps": 137,
+      "primary_interps": 43,
+      "expc_count": 106,
+      "expc_primary": 20,
+      "cgm_count": 31,
+      "cgm_primary": 23,
+      "expc_escalation_ratio": 0.7737,
+      "interp_org_count": 5,
+      "inquiry_org_count": 30,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부",
+        "산림청"
+      ],
+      "recent_count": 5,
+      "recent_ratio": 0.0368,
+      "confusion_score": 310.46,
+      "analog_reg_count": 4,
+      "analog_reg_ratio": 0.0292,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 98,
+      "papn_signal_ratio": 0.7153,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:322235",
+          "authority_tier": "moleg_expc",
+          "case_no": "21-0053",
+          "interp_org": "법제처",
+          "interp_date": "2021-03-25",
+          "title": "민원인 - 사업주체를 변경하는 변경승인을 받은 경우 「주택법」 제16조제1항제1호의 “승인받은 날부터 5년 이내”를 판단하는 기산점(「주택법」 제16조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:317625",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0039",
+          "interp_org": "법제처",
+          "interp_date": "2016-07-28",
+          "title": "평택시 - 주택건설사업계획의 승인에 따라 의제된 도시ㆍ군관리계획의 결정이 주택건설사업계획의 승인이 취소됨에 따라 당연히 취소되는지?(주택법 제17조제1항제5호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:329063",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0160",
+          "interp_org": "법제처",
+          "interp_date": "2016-07-20",
+          "title": "민원인 - 주택건설사업을 시행하려는 대지에 처분금지가처분등기가 경료되어 있는 경우 그 “대지를 사용할 수 있는 권원”의 의미(「주택법」 제16조제4항제2호 관련)"
+        }
+      ],
+      "papn_priority_score": 222.07
+    },
+    {
+      "node_key": "LAW:002018/제12조",
+      "law_key": "LAW:002018",
+      "law_name": "개발제한구역의 지정 및 관리에 관한 특별조치법",
+      "article": "제12조",
+      "label": "개발제한구역의 지정 및 관리에 관한 특별조치법 제12조",
+      "catalog_matched": true,
+      "total_interps": 79,
+      "primary_interps": 33,
+      "expc_count": 69,
+      "expc_primary": 24,
+      "cgm_count": 10,
+      "cgm_primary": 9,
+      "expc_escalation_ratio": 0.8734,
+      "interp_org_count": 5,
+      "inquiry_org_count": 19,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "산림청",
+        "농림축산식품부"
+      ],
+      "recent_count": 10,
+      "recent_ratio": 0.1316,
+      "confusion_score": 225.61,
+      "analog_reg_count": 1,
+      "analog_reg_ratio": 0.0127,
+      "analog_reg_types": [
+        "대면·출석·방문·집합교육"
+      ],
+      "papn_signal_count": 75,
+      "papn_signal_ratio": 0.9494,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "위임·조례·하위규범",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:341571",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0358",
+          "interp_org": "법제처",
+          "interp_date": "2025-06-23",
+          "title": "민원인 - 개인이 조성하는 「수목원ㆍ정원의 조성 및 진흥에 관한 법률」 제4조제2항제6호에 따른 주제정원이 「개발제한구역의 지정 및 관리에 관한 특별조치법 시행령」 별표 1 제1호아목나)에 따라…"
+        },
+        {
+          "doc_key": "EXPC:338091",
+          "authority_tier": "moleg_expc",
+          "case_no": "23-1153",
+          "interp_org": "법제처",
+          "interp_date": "2024-01-26",
+          "title": "울산광역시 중구 - 개발제한구역에서 공익사업의 시행으로 인하여 철거되는 기존 주택을 취락지구로 이축하는 경우 취락지구 내 일정 입지기준에 적합한 자기 소유의 토지로만 이축허가가 가능한지 여부 등(…"
+        },
+        {
+          "doc_key": "EXPC:338093",
+          "authority_tier": "moleg_expc",
+          "case_no": "23-1154",
+          "interp_org": "법제처",
+          "interp_date": "2024-01-26",
+          "title": "울산광역시 중구 - 개발제한구역에서 공익사업의 시행으로 인하여 철거되는 기존 주택을 취락지구로 이축하는 경우 취락지구 내 일정 입지기준에 적합한 자기 소유의 토지로만 이축허가가 가능한지 여부 등(…"
+        }
+      ],
+      "papn_priority_score": 214.19
+    },
+    {
+      "node_key": "LAW:009412/제2조",
+      "law_key": "LAW:009412",
+      "law_name": "산지관리법",
+      "article": "제2조",
+      "label": "산지관리법 제2조",
+      "catalog_matched": true,
+      "total_interps": 151,
+      "primary_interps": 44,
+      "expc_count": 69,
+      "expc_primary": 9,
+      "cgm_count": 82,
+      "cgm_primary": 35,
+      "expc_escalation_ratio": 0.457,
+      "interp_org_count": 4,
+      "inquiry_org_count": 28,
+      "top_interp_orgs": [
+        "산림청",
+        "법제처",
+        "국토교통부",
+        "행정안전부"
+      ],
+      "recent_count": 9,
+      "recent_ratio": 0.0657,
+      "confusion_score": 240.45,
+      "analog_reg_count": 3,
+      "analog_reg_ratio": 0.0199,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 117,
+      "papn_signal_ratio": 0.7748,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:338635",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0012",
+          "interp_org": "법제처",
+          "interp_date": "2024-04-30",
+          "title": "민원인 - 「농어촌정비법」 제83조제2항에 따른 관광농원의 사업계획에 포함되는 영농체험시설 부지 중 임업용산지에 해당하는 부지에서 개발사업계획에 따라 「산지관리법」 제2조제2호다목의 임산물을 재배…"
+        },
+        {
+          "doc_key": "EXPC:314834",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0060",
+          "interp_org": "법제처",
+          "interp_date": "2015-03-17",
+          "title": "민원인 - 사실상의 도로가 산지에서 제외되는 도로에 해당하는지 여부(산지관리법 제2조제1항 관련)"
+        },
+        {
+          "doc_key": "EXPC:314290",
+          "authority_tier": "moleg_expc",
+          "case_no": "12-0714",
+          "interp_org": "법제처",
+          "interp_date": "2013-03-25",
+          "title": "산림청 - 「산지관리법」 제2조제1호에 따라 산지에서 제외되는 주택지의 범위(「산지관리법」 제2조제1호 등 관련)"
+        }
+      ],
+      "papn_priority_score": 186.3
+    },
+    {
+      "node_key": "LAW:001823/제14조",
+      "law_key": "LAW:001823",
+      "law_name": "건축법",
+      "article": "제14조",
+      "label": "건축법 제14조",
+      "catalog_matched": true,
+      "total_interps": 115,
+      "primary_interps": 17,
+      "expc_count": 89,
+      "expc_primary": 10,
+      "cgm_count": 26,
+      "cgm_primary": 7,
+      "expc_escalation_ratio": 0.7739,
+      "interp_org_count": 8,
+      "inquiry_org_count": 27,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "식품의약품안전처",
+        "국방부"
+      ],
+      "recent_count": 26,
+      "recent_ratio": 0.2342,
+      "confusion_score": 226.31,
+      "analog_reg_count": 2,
+      "analog_reg_ratio": 0.0174,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 90,
+      "papn_signal_ratio": 0.7826,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:342869",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0013",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-03",
+          "title": "민원인 - 「건축법」에 따라 개발행위허가가 의제되는 건축신고를 하려는 경우, 「국토의 계획 및 이용에 관한 법률」에 따른 개발행위허가 관련 서류를 제출해야 하는지(「건축법」 제14조 등)"
+        },
+        {
+          "doc_key": "EXPC:342871",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0905",
+          "interp_org": "법제처",
+          "interp_date": "2026-03-03",
+          "title": "민원인 - 「건축법」에 따라 개발행위허가가 의제되는 건축신고를 하려는 경우, 「국토의 계획 및 이용에 관한 법률」에 따른 개발행위허가 관련 서류를 제출해야 하는지(「건축법」 제14조 등)"
+        },
+        {
+          "doc_key": "EXPC:340289",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0569",
+          "interp_org": "법제처",
+          "interp_date": "2024-11-19",
+          "title": "민원인 - 「건축법 시행령」 제6조제1항제6호에 따른 건축물의 리모델링이 「건축법」 제14조제1항에 따른 신고 대상 대수선에 해당하는 경우에도 같은 영 제19조제1항제1호나목에 따라 건축사를 공사…"
+        }
+      ],
+      "papn_priority_score": 177.11
+    },
+    {
+      "node_key": "LAW:002024/제11조",
+      "law_key": "LAW:002024",
+      "law_name": "도시개발법",
+      "article": "제11조",
+      "label": "도시개발법 제11조",
+      "catalog_matched": true,
+      "total_interps": 108,
+      "primary_interps": 56,
+      "expc_count": 56,
+      "expc_primary": 26,
+      "cgm_count": 52,
+      "cgm_primary": 30,
+      "expc_escalation_ratio": 0.5185,
+      "interp_org_count": 3,
+      "inquiry_org_count": 15,
+      "top_interp_orgs": [
+        "법제처",
+        "국토교통부",
+        "행정안전부"
+      ],
+      "recent_count": 14,
+      "recent_ratio": 0.1321,
+      "confusion_score": 230.01,
+      "analog_reg_count": 1,
+      "analog_reg_ratio": 0.0093,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 83,
+      "papn_signal_ratio": 0.7685,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343567",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0515",
+          "interp_org": "법제처",
+          "interp_date": "2026-08-20",
+          "title": "충청북도 청주시 - 「도시개발법」 제11조제1항제8호에 해당하는 자가 같은 조 제5항에 따라 도시개발구역의 지정을 제안하려는 경우, ‘경영건전성’ 판단 시점(「도시개발법」 제11조제1항제8호 등…"
+        },
+        {
+          "doc_key": "EXPC:343569",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0487",
+          "interp_org": "법제처",
+          "interp_date": "2026-08-20",
+          "title": "충청북도 청주시 - 「도시개발법」 제11조제1항제8호에 해당하는 자가 같은 조 제5항에 따라 도시개발구역의 지정을 제안하려는 경우, ‘경영건전성’ 판단 시점(「도시개발법」 제11조제1항제8호 등…"
+        },
+        {
+          "doc_key": "EXPC:343587",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0516",
+          "interp_org": "법제처",
+          "interp_date": "2026-08-20",
+          "title": "충청북도 청주시 - 「도시개발법」 제11조제1항제8호에 해당하는 자가 같은 조 제5항에 따라 도시개발구역의 지정을 제안하려는 경우, ‘경영건전성’ 판단 시점(「도시개발법」 제11조제1항제8호 등…"
+        }
+      ],
+      "papn_priority_score": 176.76
+    },
+    {
+      "node_key": "LAW:004097/제21조",
+      "law_key": "LAW:004097",
+      "law_name": "식품위생법 시행령",
+      "article": "제21조",
+      "label": "식품위생법 시행령 제21조",
+      "catalog_matched": true,
+      "total_interps": 174,
+      "primary_interps": 91,
+      "expc_count": 32,
+      "expc_primary": 2,
+      "cgm_count": 142,
+      "cgm_primary": 89,
+      "expc_escalation_ratio": 0.1839,
+      "interp_org_count": 6,
+      "inquiry_org_count": 22,
+      "top_interp_orgs": [
+        "식품의약품안전처",
+        "보건복지부",
+        "법제처",
+        "행정안전부"
+      ],
+      "recent_count": 26,
+      "recent_ratio": 0.3377,
+      "confusion_score": 286.69,
+      "analog_reg_count": 3,
+      "analog_reg_ratio": 0.0172,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지",
+        "수기대장·물리보관"
+      ],
+      "papn_signal_count": 104,
+      "papn_signal_ratio": 0.5977,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:315488",
+          "authority_tier": "moleg_expc",
+          "case_no": "16-0044",
+          "interp_org": "법제처",
+          "interp_date": "2016-04-19",
+          "title": "민원인 - 집단급식소 식품판매업자의 영업범위(「식품위생법 시행령」 제21조 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:315530",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0834",
+          "interp_org": "법제처",
+          "interp_date": "2016-02-15",
+          "title": "익산시 - 「식품위생법 시행령」 제21조제2호에 따른 “최종소비자”의 의미 등(「식품위생법 시행령」 제21조제2호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:344171",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0471",
+          "interp_org": "법제처",
+          "interp_date": "2026-10-29",
+          "title": "해양수산부 - 공유수면관리청이 관로의 형태ㆍ규모 등을 정하여 고시하는 시설을 이용하여 공유수면으로부터 물을 끌어 들이거나 공유수면에 물을 내보내는 행위의 공유수면 점용ㆍ사용허가 면제 범위(「공유수…"
+        }
+      ],
+      "papn_priority_score": 171.35
+    },
+    {
+      "node_key": "LAW:009412/제15조의2",
+      "law_key": "LAW:009412",
+      "law_name": "산지관리법",
+      "article": "제15조의2",
+      "label": "산지관리법 제15조의2",
+      "catalog_matched": true,
+      "total_interps": 104,
+      "primary_interps": 53,
+      "expc_count": 34,
+      "expc_primary": 6,
+      "cgm_count": 70,
+      "cgm_primary": 47,
+      "expc_escalation_ratio": 0.3269,
+      "interp_org_count": 3,
+      "inquiry_org_count": 17,
+      "top_interp_orgs": [
+        "산림청",
+        "법제처",
+        "행정안전부"
+      ],
+      "recent_count": 5,
+      "recent_ratio": 0.0704,
+      "confusion_score": 167.89,
+      "analog_reg_count": 1,
+      "analog_reg_ratio": 0.0096,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 99,
+      "papn_signal_ratio": 0.9519,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "위임·조례·하위규범"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343041",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0941",
+          "interp_org": "법제처",
+          "interp_date": "2026-04-08",
+          "title": "민원인 - 「산지관리법 시행령」 별표 8 제4호에 따라 설정된 토석채취허가구역 내 완충구역에 대하여 같은 법 제15조의2제4항에 따른 산지일시사용신고를 하고 진입로를 설치할 수 있는지 여부(「산지…"
+        },
+        {
+          "doc_key": "EXPC:341035",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0055",
+          "interp_org": "법제처",
+          "interp_date": "2025-03-28",
+          "title": "민원인 - 「산지관리법」 제25조의4에 따라 토석채취제한지역에서 예외적으로 토석채취를 할 수 있는 경우, 해당 토석채취제한지역에서 노천채굴을 위한 산지일시사용허가를 할 수 있는지(「산지관리법」 제…"
+        },
+        {
+          "doc_key": "EXPC:335541",
+          "authority_tier": "moleg_expc",
+          "case_no": "22-0667",
+          "interp_org": "법제처",
+          "interp_date": "2023-02-20",
+          "title": "민원인 - 개발제한구역의 공익용산지에 「개발제한구역의 지정 및 관리에 관한 특별조치법」에 따라 영농을 위한 지하수의 개발ㆍ이용시설을 설치하려는 경우 「산지관리법」 제15조의2에 따른 산지일시사용신…"
+        }
+      ],
+      "papn_priority_score": 159.81
+    },
+    {
+      "node_key": "LAW:001821/제61조",
+      "law_key": "LAW:001821",
+      "law_name": "도로법",
+      "article": "제61조",
+      "label": "도로법 제61조",
+      "catalog_matched": true,
+      "total_interps": 125,
+      "primary_interps": 74,
+      "expc_count": 21,
+      "expc_primary": 1,
+      "cgm_count": 104,
+      "cgm_primary": 73,
+      "expc_escalation_ratio": 0.168,
+      "interp_org_count": 3,
+      "inquiry_org_count": 7,
+      "top_interp_orgs": [
+        "국토교통부",
+        "법제처",
+        "경찰청"
+      ],
+      "recent_count": 109,
+      "recent_ratio": 0.872,
+      "confusion_score": 192.75,
+      "analog_reg_count": 1,
+      "analog_reg_ratio": 0.008,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 103,
+      "papn_signal_ratio": 0.824,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "의무·재량·처분·제재",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:315247",
+          "authority_tier": "moleg_expc",
+          "case_no": "15-0092",
+          "interp_org": "법제처",
+          "interp_date": "2015-03-17",
+          "title": "민원인 - 건축사법 제30조의3 제1항제3호 등 관련"
+        },
+        {
+          "doc_key": "EXPC:340983",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0144",
+          "interp_org": "법제처",
+          "interp_date": "2025-03-18",
+          "title": "민원인 - 도로점용허가를 받은 진입로ㆍ출입로 설치의 개발행위허가 대상 여부 등(「국토의 계획 및 이용에 관한 법률」 제56조제1항제1호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:340991",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0005",
+          "interp_org": "법제처",
+          "interp_date": "2025-03-18",
+          "title": "민원인 - 도로점용허가를 받은 진입로ㆍ출입로 설치의 개발행위허가 대상 여부 등(「국토의 계획 및 이용에 관한 법률」 제56조제1항제1호 등 관련)"
+        }
+      ],
+      "papn_priority_score": 158.83
+    },
+    {
+      "node_key": "LAW:001649/제138조",
+      "law_key": "LAW:001649",
+      "law_name": "지방세법",
+      "article": "제138조",
+      "label": "지방세법 제138조",
+      "catalog_matched": true,
+      "total_interps": 146,
+      "primary_interps": 142,
+      "expc_count": 1,
+      "expc_primary": 0,
+      "cgm_count": 145,
+      "cgm_primary": 142,
+      "expc_escalation_ratio": 0.0068,
+      "interp_org_count": 2,
+      "inquiry_org_count": 0,
+      "top_interp_orgs": [
+        "행정안전부",
+        "법제처"
+      ],
+      "recent_count": 0,
+      "recent_ratio": 0.0,
+      "confusion_score": 178.72,
+      "analog_reg_count": 1,
+      "analog_reg_ratio": 0.0068,
+      "analog_reg_types": [
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 126,
+      "papn_signal_ratio": 0.863,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "비용·수수료·부담금·세제",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:325317",
+          "authority_tier": "moleg_expc",
+          "case_no": "09-0019",
+          "interp_org": "법제처",
+          "interp_date": "2009-03-05",
+          "title": "행정안전부 - 「지방세법 시행령」 제101조제1항제10호(정부출자법인의 범위) 관련"
+        },
+        {
+          "doc_key": "CGM:moisCgmExpc:416618",
+          "authority_tier": "ministry_cgm",
+          "case_no": "지방세운영과-316",
+          "interp_org": "행정안전부",
+          "interp_date": "2013-04-16",
+          "title": "분할시 종전법인 지점용 부동산의 중과세대상 여부"
+        },
+        {
+          "doc_key": "CGM:moisCgmExpc:422872",
+          "authority_tier": "ministry_cgm",
+          "case_no": "지방세운영과-1748",
+          "interp_org": "행정안전부",
+          "interp_date": "2009-04-30",
+          "title": "부동산 등록세 중과관련 질의 회신"
+        }
+      ],
+      "papn_priority_score": 154.24
+    },
+    {
+      "node_key": "LAW:009294/제30조",
+      "law_key": "LAW:009294",
+      "law_name": "국토의 계획 및 이용에 관한 법률",
+      "article": "제30조",
+      "label": "국토의 계획 및 이용에 관한 법률 제30조",
+      "catalog_matched": true,
+      "total_interps": 111,
+      "primary_interps": 25,
+      "expc_count": 84,
+      "expc_primary": 9,
+      "cgm_count": 27,
+      "cgm_primary": 16,
+      "expc_escalation_ratio": 0.7568,
+      "interp_org_count": 6,
+      "inquiry_org_count": 30,
+      "top_interp_orgs": [
+        "법제처",
+        "행정안전부",
+        "국토교통부",
+        "산림청"
+      ],
+      "recent_count": 20,
+      "recent_ratio": 0.1869,
+      "confusion_score": 226.36,
+      "analog_reg_count": 0,
+      "analog_reg_ratio": 0.0,
+      "analog_reg_types": [],
+      "papn_signal_count": 73,
+      "papn_signal_ratio": 0.6577,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "위임·조례·하위규범",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343043",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0038",
+          "interp_org": "법제처",
+          "interp_date": "2026-04-08",
+          "title": "민원인 - 물류단지지정권자가 「물류시설의 개발 및 운영에 관한 법률」 제30조제1항에 따라 물류단지개발실시계획을 승인하면서 의제되는 「국토의 계획 및 이용에 관한 법률」 제30조에 따른 도시ㆍ군관…"
+        },
+        {
+          "doc_key": "EXPC:344203",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0743",
+          "interp_org": "법제처",
+          "interp_date": "2026-11-02",
+          "title": "민원인 - 「빈집 및 소규모주택 정비에 관한 특례법」 제55조제1항제10호에 따라 의제되는 「국토의 계획 및 이용에 관한 법률」 제30조에 따른 도시ㆍ군관리계획 결정의 범위(「빈집 및 소규모주택…"
+        },
+        {
+          "doc_key": "EXPC:344205",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0643",
+          "interp_org": "법제처",
+          "interp_date": "2026-11-02",
+          "title": "민원인 - 「빈집 및 소규모주택 정비에 관한 특례법」 제55조제1항제10호에 따라 의제되는 「국토의 계획 및 이용에 관한 법률」 제30조에 따른 도시ㆍ군관리계획 결정의 범위(「빈집 및 소규모주택…"
+        }
+      ],
+      "papn_priority_score": 148.88
+    },
+    {
+      "node_key": "LAW:009412/제25조",
+      "law_key": "LAW:009412",
+      "law_name": "산지관리법",
+      "article": "제25조",
+      "label": "산지관리법 제25조",
+      "catalog_matched": true,
+      "total_interps": 80,
+      "primary_interps": 33,
+      "expc_count": 39,
+      "expc_primary": 15,
+      "cgm_count": 41,
+      "cgm_primary": 18,
+      "expc_escalation_ratio": 0.4875,
+      "interp_org_count": 3,
+      "inquiry_org_count": 21,
+      "top_interp_orgs": [
+        "산림청",
+        "법제처",
+        "국토교통부"
+      ],
+      "recent_count": 7,
+      "recent_ratio": 0.0959,
+      "confusion_score": 149.82,
+      "analog_reg_count": 3,
+      "analog_reg_ratio": 0.0375,
+      "analog_reg_types": [
+        "종이서면·날인·게시"
+      ],
+      "papn_signal_count": 79,
+      "papn_signal_ratio": 0.9875,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "위임·조례·하위규범",
+        "대상·자격·요건·예외"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:343511",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0347",
+          "interp_org": "법제처",
+          "interp_date": "2026-07-21",
+          "title": "경상북도 울진군 - 산지에서 쇄골재용 석재를 채취하려는 자가 골재생산에 필요한 쇄석시설을 설치하려는 경우, 「산지관리법」 제25조에 따른 토석채취허가와 별도로 「국토의 계획 및 이용에 관한 법률」…"
+        },
+        {
+          "doc_key": "EXPC:341965",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0292",
+          "interp_org": "법제처",
+          "interp_date": "2025-09-18",
+          "title": "민원인 - 「골재채취법」 제32조의2제3호에서 규정하고 있는 「산지관리법」 제25조에 따라 토석채취허가를 받은 자의 범위(「골재채취법」 제32조의2제3호 등 관련)"
+        },
+        {
+          "doc_key": "EXPC:341967",
+          "authority_tier": "moleg_expc",
+          "case_no": "25-0641",
+          "interp_org": "법제처",
+          "interp_date": "2025-09-18",
+          "title": "민원인 - 「골재채취법」 제32조의2제3호에서 규정하고 있는 「산지관리법」 제25조에 따라 토석채취허가를 받은 자의 범위(「골재채취법」 제32조의2제3호 등 관련)"
+        }
+      ],
+      "papn_priority_score": 147.95
+    },
+    {
+      "node_key": "LAW:001805/제2조",
+      "law_key": "LAW:001805",
+      "law_name": "식품위생법",
+      "article": "제2조",
+      "label": "식품위생법 제2조",
+      "catalog_matched": true,
+      "total_interps": 127,
+      "primary_interps": 45,
+      "expc_count": 30,
+      "expc_primary": 1,
+      "cgm_count": 97,
+      "cgm_primary": 44,
+      "expc_escalation_ratio": 0.2362,
+      "interp_org_count": 7,
+      "inquiry_org_count": 17,
+      "top_interp_orgs": [
+        "식품의약품안전처",
+        "법제처",
+        "보건복지부",
+        "소방청"
+      ],
+      "recent_count": 41,
+      "recent_ratio": 0.4881,
+      "confusion_score": 190.39,
+      "analog_reg_count": 2,
+      "analog_reg_ratio": 0.0157,
+      "analog_reg_types": [
+        "종이서면·날인·게시",
+        "인력상주·전담·겸직금지"
+      ],
+      "papn_signal_count": 94,
+      "papn_signal_ratio": 0.7402,
+      "top_issues": [
+        "신청·허가·신고·등록",
+        "대상·자격·요건·예외",
+        "의무·재량·처분·제재"
+      ],
+      "sample_cases": [
+        {
+          "doc_key": "EXPC:324181",
+          "authority_tier": "moleg_expc",
+          "case_no": "11-0553",
+          "interp_org": "법제처",
+          "interp_date": "2011-11-04",
+          "title": "식품의약품안전청 - 「주세법」 제6조제1항에 따라 주류제조면허는 받았으나, 「식품위생법」에 따른 영업신고를 하지 아니한 자를 「식품위생법」에 따른 영업자로 볼 수 있는지(「식품위생법」 제2조 등…"
+        },
+        {
+          "doc_key": "EXPC:343261",
+          "authority_tier": "moleg_expc",
+          "case_no": "26-0236",
+          "interp_org": "법제처",
+          "interp_date": "2026-06-04",
+          "title": "민원인 - 「산업안전보건법 시행령」 제86조 각 호에 해당하여 물질안전보건자료대상물질에서 제외되는 화학물질 등에 대하여 「산업안전보건법」 제114조에 따른 물질안전보건자료의 게시ㆍ비치 및 교육 등…"
+        },
+        {
+          "doc_key": "EXPC:338933",
+          "authority_tier": "moleg_expc",
+          "case_no": "24-0015",
+          "interp_org": "법제처",
+          "interp_date": "2024-06-26",
+          "title": "식품의약품안전처 - 하나의 행위가 「식품 등의 표시ㆍ광고에 관한 법률」 및 「식품위생법」의 위반행위에 모두 해당되는 경우 행정처분의 적용 법령(「식품 등의 표시ㆍ광고에 관한 법률」 제4조 및 「식…"
+        }
+      ],
+      "papn_priority_score": 140.93
+    }
+  ],
+  "agency_distribution": [
+    {
+      "agency": "고용노동부",
+      "total_interps": 9636,
+      "expc_count": 0,
+      "analog_signal_count": 1070,
+      "analog_signal_ratio": 0.111,
+      "top_statutes": [
+        {
+          "law_name": "근로기준법",
+          "primary_count": 1053
+        },
+        {
+          "law_name": "산업안전보건법",
+          "primary_count": 510
+        },
+        {
+          "law_name": "노동조합 및 노동관계조정법",
+          "primary_count": 382
+        }
+      ]
+    },
+    {
+      "agency": "법제처",
+      "total_interps": 9037,
+      "expc_count": 8998,
+      "analog_signal_count": 528,
+      "analog_signal_ratio": 0.0584,
+      "top_statutes": [
+        {
+          "law_name": "도시 및 주거환경정비법",
+          "primary_count": 293
+        },
+        {
+          "law_name": "건축법",
+          "primary_count": 217
+        },
+        {
+          "law_name": "주택법",
+          "primary_count": 192
+        }
+      ]
+    },
+    {
+      "agency": "국토교통부",
+      "total_interps": 5961,
+      "expc_count": 0,
+      "analog_signal_count": 200,
+      "analog_signal_ratio": 0.0336,
+      "top_statutes": [
+        {
+          "law_name": "도로법",
+          "primary_count": 495
+        },
+        {
+          "law_name": "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률",
+          "primary_count": 173
+        },
+        {
+          "law_name": "도시개발법",
+          "primary_count": 172
+        }
+      ]
+    },
+    {
+      "agency": "식품의약품안전처",
+      "total_interps": 5308,
+      "expc_count": 0,
+      "analog_signal_count": 51,
+      "analog_signal_ratio": 0.0096,
+      "top_statutes": [
+        {
+          "law_name": "화장품법",
+          "primary_count": 807
+        },
+        {
+          "law_name": "식품위생법",
+          "primary_count": 738
+        },
+        {
+          "law_name": "수입식품안전관리 특별법",
+          "primary_count": 734
+        }
+      ]
+    },
+    {
+      "agency": "행정안전부",
+      "total_interps": 4189,
+      "expc_count": 0,
+      "analog_signal_count": 91,
+      "analog_signal_ratio": 0.0217,
+      "top_statutes": [
+        {
+          "law_name": "지방세법",
+          "primary_count": 2741
+        },
+        {
+          "law_name": "지방세법 시행령",
+          "primary_count": 938
+        },
+        {
+          "law_name": "지방세특례제한법",
+          "primary_count": 601
+        }
+      ]
+    },
+    {
+      "agency": "기후에너지환경부",
+      "total_interps": 2371,
+      "expc_count": 0,
+      "analog_signal_count": 92,
+      "analog_signal_ratio": 0.0388,
+      "top_statutes": [
+        {
+          "law_name": "대기환경보전법 시행규칙",
+          "primary_count": 490
+        },
+        {
+          "law_name": "대기환경보전법",
+          "primary_count": 328
+        },
+        {
+          "law_name": "폐기물관리법",
+          "primary_count": 49
+        }
+      ]
+    },
+    {
+      "agency": "보건복지부",
+      "total_interps": 1421,
+      "expc_count": 0,
+      "analog_signal_count": 79,
+      "analog_signal_ratio": 0.0556,
+      "top_statutes": [
+        {
+          "law_name": "의료법",
+          "primary_count": 417
+        },
+        {
+          "law_name": "약사법",
+          "primary_count": 255
+        },
+        {
+          "law_name": "식품위생법 시행규칙",
+          "primary_count": 154
+        }
+      ]
+    },
+    {
+      "agency": "산림청",
+      "total_interps": 1411,
+      "expc_count": 0,
+      "analog_signal_count": 31,
+      "analog_signal_ratio": 0.022,
+      "top_statutes": [
+        {
+          "law_name": "산지관리법",
+          "primary_count": 540
+        },
+        {
+          "law_name": "산림자원의 조성 및 관리에 관한 법률",
+          "primary_count": 532
+        },
+        {
+          "law_name": "산림자원의 조성 및 관리에 관한 법률 시행규칙",
+          "primary_count": 159
+        }
+      ]
+    },
+    {
+      "agency": "관세청",
+      "total_interps": 1261,
+      "expc_count": 0,
+      "analog_signal_count": 19,
+      "analog_signal_ratio": 0.0151,
+      "top_statutes": [
+        {
+          "law_name": "관세법",
+          "primary_count": 394
+        },
+        {
+          "law_name": "수출용 원재료에 대한 관세 등 환급에 관한 특례법",
+          "primary_count": 195
+        },
+        {
+          "law_name": "대외무역법 시행령",
+          "primary_count": 88
+        }
+      ]
+    },
+    {
+      "agency": "해양수산부",
+      "total_interps": 1027,
+      "expc_count": 0,
+      "analog_signal_count": 12,
+      "analog_signal_ratio": 0.0117,
+      "top_statutes": [
+        {
+          "law_name": "항만법",
+          "primary_count": 155
+        },
+        {
+          "law_name": "항만법 시행령",
+          "primary_count": 77
+        },
+        {
+          "law_name": "수산자원관리법",
+          "primary_count": 40
+        }
+      ]
+    },
+    {
+      "agency": "지식재산처",
+      "total_interps": 1013,
+      "expc_count": 0,
+      "analog_signal_count": 24,
+      "analog_signal_ratio": 0.0237,
+      "top_statutes": [
+        {
+          "law_name": "특허법",
+          "primary_count": 256
+        },
+        {
+          "law_name": "상표법",
+          "primary_count": 124
+        },
+        {
+          "law_name": "특허법 시행규칙",
+          "primary_count": 86
+        }
+      ]
+    },
+    {
+      "agency": "조달청",
+      "total_interps": 953,
+      "expc_count": 0,
+      "analog_signal_count": 42,
+      "analog_signal_ratio": 0.0441,
+      "top_statutes": [
+        {
+          "law_name": "공기업ㆍ준정부기관 계약사무규칙",
+          "primary_count": 140
+        },
+        {
+          "law_name": "국가를 당사자로 하는 계약에 관한 법률",
+          "primary_count": 110
+        },
+        {
+          "law_name": "국가를 당사자로 하는 계약에 관한 법률 시행령",
+          "primary_count": 106
+        }
+      ]
+    },
+    {
+      "agency": "산업통상부",
+      "total_interps": 941,
+      "expc_count": 0,
+      "analog_signal_count": 61,
+      "analog_signal_ratio": 0.0648,
+      "top_statutes": [
+        {
+          "law_name": "광업법",
+          "primary_count": 400
+        },
+        {
+          "law_name": "액화석유가스의안전및사업관리법",
+          "primary_count": 128
+        },
+        {
+          "law_name": "광업법 시행령",
+          "primary_count": 105
+        }
+      ]
+    },
+    {
+      "agency": "국가유산청",
+      "total_interps": 818,
+      "expc_count": 0,
+      "analog_signal_count": 28,
+      "analog_signal_ratio": 0.0342,
+      "top_statutes": [
+        {
+          "law_name": "국가유산기본법",
+          "primary_count": 70
+        },
+        {
+          "law_name": "문화유산의 보존 및 활용에 관한 법률",
+          "primary_count": 67
+        },
+        {
+          "law_name": "문화재수리 등에 관한 법률",
+          "primary_count": 66
+        }
+      ]
+    },
+    {
+      "agency": "소방청",
+      "total_interps": 808,
+      "expc_count": 0,
+      "analog_signal_count": 72,
+      "analog_signal_ratio": 0.0891,
+      "top_statutes": [
+        {
+          "law_name": "소방시설공사업법",
+          "primary_count": 48
+        },
+        {
+          "law_name": "다중이용업소의 안전관리에 관한 특별법 시행규칙",
+          "primary_count": 44
+        },
+        {
+          "law_name": "다중이용업소의 안전관리에 관한 특별법",
+          "primary_count": 40
+        }
+      ]
+    },
+    {
+      "agency": "경찰청",
+      "total_interps": 740,
+      "expc_count": 0,
+      "analog_signal_count": 25,
+      "analog_signal_ratio": 0.0338,
+      "top_statutes": [
+        {
+          "law_name": "도로교통법",
+          "primary_count": 167
+        },
+        {
+          "law_name": "경범죄 처벌법",
+          "primary_count": 41
+        },
+        {
+          "law_name": "민원 처리에 관한 법률",
+          "primary_count": 41
+        }
+      ]
+    },
+    {
+      "agency": "방위사업청",
+      "total_interps": 723,
+      "expc_count": 0,
+      "analog_signal_count": 46,
+      "analog_signal_ratio": 0.0636,
+      "top_statutes": [
+        {
+          "law_name": "국가를 당사자로 하는 계약에 관한 법률 시행령",
+          "primary_count": 237
+        },
+        {
+          "law_name": "방위사업법",
+          "primary_count": 85
+        },
+        {
+          "law_name": "방위사업법 시행령",
+          "primary_count": 57
+        }
+      ]
+    },
+    {
+      "agency": "국가보훈부",
+      "total_interps": 700,
+      "expc_count": 0,
+      "analog_signal_count": 4,
+      "analog_signal_ratio": 0.0057,
+      "top_statutes": [
+        {
+          "law_name": "● 국가유공자 등 예우 및 지원에 관한 법률",
+          "primary_count": 723
+        },
+        {
+          "law_name": "●국가유공자 등 예우 및 지원에 관한 법률",
+          "primary_count": 98
+        },
+        {
+          "law_name": "● 국가유공자 등 예우 및 지원에 관한 법률 시행령",
+          "primary_count": 95
+        }
+      ]
+    },
+    {
+      "agency": "국방부",
+      "total_interps": 569,
+      "expc_count": 0,
+      "analog_signal_count": 20,
+      "analog_signal_ratio": 0.0351,
+      "top_statutes": [
+        {
+          "law_name": "군인사법",
+          "primary_count": 216
+        },
+        {
+          "law_name": "병역법",
+          "primary_count": 76
+        },
+        {
+          "law_name": "군인사법 시행령",
+          "primary_count": 67
+        }
+      ]
+    },
+    {
+      "agency": "과학기술정보통신부",
+      "total_interps": 445,
+      "expc_count": 0,
+      "analog_signal_count": 23,
+      "analog_signal_ratio": 0.0517,
+      "top_statutes": [
+        {
+          "law_name": "연구실 안전환경 조성에 관한 법률",
+          "primary_count": 58
+        },
+        {
+          "law_name": "방송통신설비의 기술기준에 관한 규정",
+          "primary_count": 44
+        },
+        {
+          "law_name": "전파법",
+          "primary_count": 39
+        }
+      ]
+    },
+    {
+      "agency": "법무부",
+      "total_interps": 385,
+      "expc_count": 0,
+      "analog_signal_count": 14,
+      "analog_signal_ratio": 0.0364,
+      "top_statutes": [
+        {
+          "law_name": "질서위반행위규제법",
+          "primary_count": 274
+        },
+        {
+          "law_name": "집합건물의 소유 및 관리에 관한 법률",
+          "primary_count": 120
+        },
+        {
+          "law_name": "도로교통법",
+          "primary_count": 59
+        }
+      ]
+    },
+    {
+      "agency": "농림축산식품부",
+      "total_interps": 373,
+      "expc_count": 0,
+      "analog_signal_count": 7,
+      "analog_signal_ratio": 0.0188,
+      "top_statutes": [
+        {
+          "law_name": "농지법",
+          "primary_count": 176
+        },
+        {
+          "law_name": "농지법 시행령",
+          "primary_count": 89
+        },
+        {
+          "law_name": "가축전염병 예방법",
+          "primary_count": 46
+        }
+      ]
+    },
+    {
+      "agency": "교육부",
+      "total_interps": 312,
+      "expc_count": 0,
+      "analog_signal_count": 21,
+      "analog_signal_ratio": 0.0673,
+      "top_statutes": [
+        {
+          "law_name": "고등교육법",
+          "primary_count": 32
+        },
+        {
+          "law_name": "고등교육법 시행령",
+          "primary_count": 25
+        },
+        {
+          "law_name": "초ㆍ중등교육법",
+          "primary_count": 17
+        }
+      ]
+    },
+    {
+      "agency": "인사혁신처",
+      "total_interps": 154,
+      "expc_count": 0,
+      "analog_signal_count": 9,
+      "analog_signal_ratio": 0.0584,
+      "top_statutes": [
+        {
+          "law_name": "공무원임용시험령",
+          "primary_count": 24
+        },
+        {
+          "law_name": "공무원임용령",
+          "primary_count": 21
+        },
+        {
+          "law_name": "국가공무원법",
+          "primary_count": 18
+        }
+      ]
+    },
+    {
+      "agency": "농촌진흥청",
+      "total_interps": 117,
+      "expc_count": 0,
+      "analog_signal_count": 0,
+      "analog_signal_ratio": 0.0,
+      "top_statutes": [
+        {
+          "law_name": "민원 처리에 관한 법률",
+          "primary_count": 111
+        },
+        {
+          "law_name": "비료관리법 시행령",
+          "primary_count": 1
+        },
+        {
+          "law_name": "곤충산업의 육성 및 지원에 관한 법률",
+          "primary_count": 1
+        }
+      ]
+    }
+  ]
+}

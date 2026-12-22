@@ -1,0 +1,14 @@
+{
+  "category": "restaurant",
+  "total_rows": 218,
+  "ledger_units": 2590,
+  "tags_emitted": 162,
+  "item_grades": {
+    "candidate": 148,
+    "adopted": 14
+  },
+  "mech_fail": 7,
+  "audit_status": "not_measured",
+  "harmful_rate": null,
+  "wrong_rate": null
+}

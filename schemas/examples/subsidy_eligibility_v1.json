@@ -1,0 +1,188 @@
+{
+  "name": "subsidy_eligibility_v1",
+  "schema_id": "subsidy-eligibility",
+  "version": "1.0",
+  "owner": "개인 실험 (보조금 자격·제외·중복수급 시범 스키마)",
+  "title": "지자체·부처 보조금 지원대상·제외대상·중복수급 제한 태깅",
+  "scope": {
+    "sources": [
+      "ordin",
+      "law",
+      "g24",
+      "subsidy_notice"
+    ],
+    "asof": "2026-12-19"
+  },
+  "instructions": "지자체 조례·부처 사업지침·보조금 공고문에서 (1) 지원대상, (2) 제외대상, (3) 중복수급 제한 규정을 추출한다. 모든 항목은 대상자 표현을 원문 그대로 q_target에 복사하고, 세부 조건(condition)을 채웠으면 반드시 q_condition 서브쿼트를 원문 그대로 복사한다(둘 다 q 안에 포함). 중복수급 제한 항목은 비교 대상 타 사업·급여명(duplicate_program)을 반드시 채우며, 지원대상 항목에는 duplicate_program을 비워 둔다. [문의처]/[신청방법]/[서식안내]/[참고] 구간이나 단순 예산 범위 안내문은 추출하지 않는다.",
+  "fields": {
+    "rule_type": {
+      "type": "enum",
+      "enum": [
+        "지원대상",
+        "제외대상",
+        "중복수급 제한"
+      ],
+      "required": true,
+      "desc": "규정 유형(지원대상 | 제외대상 | 중복수급 제한)"
+    },
+    "target_group": {
+      "type": "string",
+      "required": true,
+      "desc": "지원·제외·중복제한 적용 대상자·가구·사업자(원문 낱말 기반, 40자 이내)"
+    },
+    "q_target": {
+      "type": "string",
+      "required": true,
+      "desc": "target_group을 원문에서 그대로 복사한 직결 서브쿼트(q 안에 포함)"
+    },
+    "condition": {
+      "type": "string",
+      "required": false,
+      "desc": "소득·연령·거주기간·사업요건 등 세부 조건(없으면 빈 문자열)"
+    },
+    "q_condition": {
+      "type": "string",
+      "required": false,
+      "desc": "condition을 채웠을 때 필수: 조건 구절을 q 안에서 원문 그대로 복사(condition이 비어 있으면 빈 문자열)"
+    },
+    "duplicate_program": {
+      "type": "string",
+      "required": false,
+      "desc": "중복수급 제한 시 비교 대상 타 사업·법령·급여명(중복수급 제한이면 필수, 지원대상이면 빈 문자열)"
+    },
+    "basis_law": {
+      "type": "string",
+      "required": false,
+      "desc": "근거 법령·조례명(원문에 명시된 경우)"
+    },
+    "basis_article": {
+      "type": "string",
+      "required": false,
+      "desc": "근거 조문번호(예: 제7조)"
+    }
+  },
+  "evidence": {
+    "field": "q",
+    "required": true,
+    "rule": "대상·조건·제한 결론이 원문 그대로 드러나는 12~180자 인용(줄임표 금지)",
+    "min_len": 12
+  },
+  "slot_key": {
+    "mode": "sentence_code",
+    "field": "rule_type"
+  },
+  "guards": {
+    "spec_version": "2.0",
+    "min_quote_chars": 12,
+    "max_quote_chars": 180,
+    "field_max_chars": {
+      "target_group": 45,
+      "condition": 60
+    },
+    "required_subquotes": {
+      "target_group": {
+        "field": "q_target",
+        "required": true,
+        "must_be_in_q": true,
+        "min_chars": 2,
+        "max_chars": 80,
+        "support_need": 0.6,
+        "forbid_orphan": true
+      },
+      "condition": {
+        "field": "q_condition",
+        "required": false,
+        "required_when_filled": true,
+        "must_be_in_q": true,
+        "min_chars": 2,
+        "max_chars": 100,
+        "support_need": 0.5,
+        "forbid_orphan": true
+      }
+    },
+    "forbid_section_headers": [
+      "[문의처]",
+      "[신청방법]",
+      "[서식안내]",
+      "[참고]"
+    ],
+    "forbid_quote_regex": [
+      {
+        "pattern": "문의하시기\\s*바랍니다|연락하시기\\s*바랍니다",
+        "code": "subsidy_inquiry_boilerplate",
+        "detail": "단순 문의 안내 문구는 보조금 자격 규정이 아님"
+      },
+      {
+        "pattern": "^\\s*예산의\\s*범위\\s*(?:안|내)에서\\s*지원할\\s*수\\s*있다[.\\s]*$",
+        "code": "subsidy_budget_only_clause",
+        "detail": "대상자 없이 예산 범위만 선언한 일반 조항은 지원대상 규정이 아님"
+      }
+    ],
+    "max_items_per_unit": 4,
+    "label_polarity_rules": [
+      {
+        "label_field": "rule_type",
+        "label": "지원대상",
+        "target_field": "q",
+        "scope": "final_clause",
+        "require_regex": "지원|지급|대상|해당|혜택|받을\\s*수\\s*있|교부|보조",
+        "forbid_regex": "제외(?:한다|된다|함|됨)|지원하지\\s*아니한다|지원할\\s*수\\s*없|지급하지\\s*아니한다|중복\\s*(?:지원|수급|지급).{0,20}(?:불가|금지|제외|아니한다)",
+        "allow_if_regex": "제외되는\\s*것은\\s*아(?:니|닙)|제외하지\\s*아니한다",
+        "forbid_fields": [
+          "duplicate_program"
+        ],
+        "code": "subsidy_eligible_polarity_conflict",
+        "detail": "지원대상 라벨에 제외·부지급·중복금지 어미가 충돌하거나 duplicate_program이 혼입됨"
+      },
+      {
+        "label_field": "rule_type",
+        "label": "제외대상",
+        "target_field": "q",
+        "require_regex": "제외|아니한\\s*자|지원하지\\s*아니|지급하지\\s*아니|대상에서\\s*뺀|제한|불가|결격|해당하지\\s*않",
+        "forbid_regex": "중복\\s*(?:지원|수급|지급).{0,20}(?:금지|불가|제외|아니한다)|병급\\s*(?:금지|불가)",
+        "code": "subsidy_exclusion_polarity_conflict",
+        "detail": "제외대상 라벨에 제외 단서가 없거나 중복수급 제한 규정을 제외대상으로 오분류함"
+      },
+      {
+        "label_field": "rule_type",
+        "label": "중복수급 제한",
+        "target_field": "q",
+        "require_regex": "중복|이중|병급|유사\\s*(?:사업|지원|급여)|타\\s*(?:법령|사업|기관)|다른\\s*(?:법령|사업|조례|지원금)",
+        "require_fields": [
+          "duplicate_program"
+        ],
+        "code": "subsidy_duplicate_rule_conflict",
+        "detail": "중복수급 제한 라벨에 중복·타사업 단서 또는 duplicate_program 필드가 누락됨"
+      }
+    ],
+    "graph_mapping": {
+      "enabled": true,
+      "law_name_fields": [
+        "basis_law"
+      ],
+      "article_fields": [
+        "basis_article"
+      ],
+      "extract_from_text_fields": [
+        "q"
+      ],
+      "relation": "ELIGIBILITY_RULE_OF",
+      "node_kind": "subsidy_rule",
+      "label_field": "rule_type"
+    }
+  },
+  "models": {
+    "first": "upstage:solar-mini-4-5",
+    "escalate": "og:deepseek/deepseek-v4.1-flash-eco"
+  },
+  "routing": {
+    "first": "upstage:solar-mini-4-5",
+    "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+    "retry_low_jev": false,
+    "budget_usd": 5.0
+  },
+  "judge": {
+    "question": "원문과 추출 JSON을 비교하라. 지원대상·제외대상·중복수급 제한 구분과 대상자·조건 서브쿼트가 원문과 정확히 일치하면 1, 극성 반전이나 대상 오인이 있으면 0.",
+    "threshold": 0.7
+  }
+}

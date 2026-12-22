@@ -1,0 +1,72 @@
+{
+ "schema_id": "g24.cond.groups",
+ "version": "1.5",
+ "owner": "개인 실험",
+ "title": "정부24 서비스 지원대상 집단 목록 및 분류 축 (판정기준 v1.5)",
+ "scope": {
+  "sources": [
+   "gov24"
+  ],
+  "asof": "2026-12-14"
+ },
+ "watched_sections": [
+  "target",
+  "criteria"
+ ],
+ "slot_key": {
+  "mode": "singleton"
+ },
+ "instructions": "정부24 서비스 카드의 [지원대상]·[선정기준]에서 대상 집단 목록을 빠짐도 추가도 없이 추출한다(집-1). 함께 걸린 나이·이력·소득 조건은 한 항목으로 묶고(집-2), 상위 범주 아래 세부 항목이 나열되면 세부 항목만 넣는다(집-6). (집-3) list가 비어 있으면 axis=없음, 모든 세부 항목이 8개 지정 축 중 단일 축에만 속하면 그 축, 2개 이상 지정 축이 섞여 있으면 무조건 axis=기타로 둔다(단, 원문이 '저소득층' 범주 아래 기초수급자·차상위·저소득 한부모를 묶은 경우만 저소득 자격 예외). (집-4/5) 원문에 '등'·'그 밖에'가 있으면 closed=false, 목록 끝이 보이고 없으면 closed=true.",
+ "fields": {
+  "axis": {
+   "type": "enum",
+   "enum": [
+    "보훈",
+    "장애",
+    "한부모·조손",
+    "저소득 자격",
+    "다문화·탈북",
+    "임신·출산",
+    "학생",
+    "농어업",
+    "기타",
+    "없음"
+   ],
+   "required": true,
+   "desc": "엄격 단일 축 분류(집-3: 2축 이상 혼합 시 무조건 기타)"
+  },
+  "list": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "required": true,
+   "desc": "원문 대상 집단 열거 목록(집-1/2/6)"
+  },
+  "closed": {
+   "type": "boolean",
+   "required": true,
+   "desc": "열거 닫힘 여부(집-4/5: '등'·'그 밖에' 존재 시 false)"
+  }
+ },
+ "evidence": {
+  "multi_span": true,
+  "field": "q",
+  "required": true,
+  "rule": "list의 각 세부 항목이 모두 인용 안에 포함되도록 원문 구간을 그대로 복사(복수 구간은 ' / '로 연결, 인-2)",
+  "min_len": 10
+ },
+ "routing": {
+  "first": "og:deepseek/deepseek-v4.1-flash-eco",
+  "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+  "retry_low_jev": false,
+  "budget_usd": 15.0
+ },
+ "judge": {
+  "question": "원문과 '추출' JSON을 판정기준 v1.5(집-1~6, 인-2)로 비교하라. list가 원문 대상을 누락·축소·중복 없이 담았고, 2개 이상 축 혼합 시 axis=기타로 두었으며, 각 항목이 인용 q에 있으면 1에 가깝게, 아니면 0에 가깝게.",
+  "threshold": 0.7
+ },
+ "graph": {
+  "org_fields": []
+ }
+}

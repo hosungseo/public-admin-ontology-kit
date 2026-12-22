@@ -1,0 +1,19 @@
+공공행정온톨로지키트 (Public Administration Ontology Kit)
+Copyright 2026 hosungseo
+
+Code (everything outside data/) is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Data (data/) is licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) for the structure, tags and grades
+produced by this project. Quoted source text inside data records is not covered by that grant
+and keeps its original terms:
+  - Statute, ordinance, and administrative rule text: Korea Ministry of Government Legislation,
+    National Law Information Center (https://www.law.go.kr). Treated as non-protected works under
+    Article 7 of the Copyright Act.
+  - Law names and short names in rulecheck/data/: Korea Ministry of Government Legislation,
+    National Law Information Center.
+  - Optional press context ingested via governance/press_ingest.py is isolated as non-binding context_only under KOGL
+    attribution terms.
+
+This is a personal, non-commercial experiment. It is not an official service of any
+government agency and is not sponsored or endorsed by one. The data is not an authoritative copy.

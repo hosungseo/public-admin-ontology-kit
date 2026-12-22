@@ -1,0 +1,505 @@
+{
+  "generated_at": "2026-12-15T15:25:22+09:00",
+  "disclaimer": "서호성 개인 실험 도구 · 행정안전부 공식 서비스 아님",
+  "criteria_version": "v1.6",
+  "purpose": "공식 유권해석(EXPC/CGM)은 최종 사용자 직접 서빙용이 아니라, 태깅·감사 판단 기준(규칙책·골드 기준점)을 확정·교정하기 위한 공식 근거층",
+  "corpus_scanned": 51291,
+  "boundary_categories": 8,
+  "total_selected_cases": 128,
+  "selected_expc_cases": 96,
+  "selected_cgm_cases": 32,
+  "categories": [
+    {
+      "code": "B1_DUTY_VS_DISCRETION",
+      "name": "의무 vs 재량·기속 vs 임의 경계",
+      "criteria_refs": [
+        "의-2",
+        "의-3",
+        "의-4",
+        "해-2"
+      ],
+      "target_schemas": [
+        "apply_duty"
+      ],
+      "corpus_matched_total": 593,
+      "corpus_expc_count": 202,
+      "corpus_cgm_count": 391,
+      "selected_count": 16,
+      "selected_expc_count": 12,
+      "selected_cgm_count": 4,
+      "top_statutes": [
+        {
+          "law_name": "근로기준법",
+          "count": 47
+        },
+        {
+          "law_name": "노동조합 및 노동관계조정법",
+          "count": 40
+        },
+        {
+          "law_name": "지방세법",
+          "count": 36
+        },
+        {
+          "law_name": "산업안전보건법",
+          "count": 21
+        },
+        {
+          "law_name": "산지관리법",
+          "count": 13
+        }
+      ],
+      "top_agencies": [
+        {
+          "agency": "법제처",
+          "count": 202
+        },
+        {
+          "agency": "고용노동부",
+          "count": 199
+        },
+        {
+          "agency": "행정안전부",
+          "count": 51
+        },
+        {
+          "agency": "국토교통부",
+          "count": 33
+        }
+      ],
+      "guidance": "조문 문언이 '~할 수 있다'라도 기속·의무로 해석되거나, '~하여야 한다'가 절차적 선택·수리 요부로 갈리는 경계다. 원문 문언 기준(의-2~4)을 1차 적용하되, 동일 조문에 법제처(EXPC) 또는 소관부처(CGM) 유권해석이 기속/재량·수리요부를 명시한 경우 규칙책 주석과 감사 골드 기준점에 반영한다."
+    },
+    {
+      "code": "B2_APPLICATION_REQ_EXCEPTION",
+      "name": "신청 요건·대상 포함·면제·예외 경계",
+      "criteria_refs": [
+        "의-7",
+        "집-1",
+        "집-2",
+        "집-6",
+        "해-2"
+      ],
+      "target_schemas": [
+        "apply_duty",
+        "g24.cond.groups"
+      ],
+      "corpus_matched_total": 1650,
+      "corpus_expc_count": 548,
+      "corpus_cgm_count": 1102,
+      "selected_count": 16,
+      "selected_expc_count": 12,
+      "selected_cgm_count": 4,
+      "top_statutes": [
+        {
+          "law_name": "기간제 및 단시간근로자 보호 등에 관한 법률",
+          "count": 90
+        },
+        {
+          "law_name": "근로기준법",
+          "count": 49
+        },
+        {
+          "law_name": "산지관리법",
+          "count": 43
+        },
+        {
+          "law_name": "지방세법",
+          "count": 39
+        },
+        {
+          "law_name": "공중위생관리법",
+          "count": 35
+        }
+      ],
+      "top_agencies": [
+        {
+          "agency": "법제처",
+          "count": 548
+        },
+        {
+          "agency": "고용노동부",
+          "count": 343
+        },
+        {
+          "agency": "국토교통부",
+          "count": 116
+        },
+        {
+          "agency": "산림청",
+          "count": 110
+        }
+      ],
+      "guidance": "신청 전제 요건(cond)과 면제·예외 단서(허가·신고 면제, 변경신고 대상, 지위승계 등)는 원문만 보고 추론하면 값-2 위반이 빈발한다. 단서·예외 조항을 별도 인용 구간으로 함께 확보하고(인-2), 적용 범위 경계는 공식 유권해석(EXPC/CGM)으로 확정한다."
+    },
+    {
+      "code": "B3_DEADLINE_PERIOD_RETROACTIVE",
+      "name": "기한·기간 기산점·경과·소급·유효기간 경계",
+      "criteria_refs": [
+        "의-1",
+        "혜-2",
+        "혜-4",
+        "혜-6",
+        "해-3"
+      ],
+      "target_schemas": [
+        "apply_duty",
+        "deadline_fee_appeal",
+        "g24.benefit"
+      ],
+      "corpus_matched_total": 980,
+      "corpus_expc_count": 211,
+      "corpus_cgm_count": 769,
+      "selected_count": 16,
+      "selected_expc_count": 12,
+      "selected_cgm_count": 4,
+      "top_statutes": [
+        {
+          "law_name": "노동조합 및 노동관계조정법",
+          "count": 85
+        },
+        {
+          "law_name": "근로기준법",
+          "count": 61
+        },
+        {
+          "law_name": "산지관리법",
+          "count": 47
+        },
+        {
+          "law_name": "관세법",
+          "count": 30
+        },
+        {
+          "law_name": "지방세법",
+          "count": 29
+        }
+      ],
+      "top_agencies": [
+        {
+          "agency": "고용노동부",
+          "count": 310
+        },
+        {
+          "agency": "법제처",
+          "count": 212
+        },
+        {
+          "agency": "식품의약품안전처",
+          "count": 68
+        },
+        {
+          "agency": "관세청",
+          "count": 64
+        }
+      ],
+      "guidance": "기한(deadline)은 '언제부터(기산점)'와 '경과 시 효력 상실 vs 훈시규정'이 현장 혼선의 핵심이다. 부칙 경과조치·보완기간 중 기간 도과·연장 가능 여부는 원문 명시 외 추론을 금지(값-2)하고, 기한 엔진과 규칙책에 유권해석을 연동한다."
+    },
+    {
+      "code": "B4_DELEGATION_SCOPE",
+      "name": "위임·하위법령·조례 한계 및 수임·참조 경계",
+      "criteria_refs": [
+        "범-2",
+        "범-4",
+        "위-1",
+        "위-3",
+        "해-2"
+      ],
+      "target_schemas": [
+        "delegation"
+      ],
+      "corpus_matched_total": 994,
+      "corpus_expc_count": 923,
+      "corpus_cgm_count": 71,
+      "selected_count": 16,
+      "selected_expc_count": 12,
+      "selected_cgm_count": 4,
+      "top_statutes": [
+        {
+          "law_name": "건축법",
+          "count": 47
+        },
+        {
+          "law_name": "건축법 시행령",
+          "count": 41
+        },
+        {
+          "law_name": "주택법",
+          "count": 29
+        },
+        {
+          "law_name": "국토의 계획 및 이용에 관한 법률 시행령",
+          "count": 20
+        },
+        {
+          "law_name": "산지관리법",
+          "count": 20
+        }
+      ],
+      "top_agencies": [
+        {
+          "agency": "법제처",
+          "count": 923
+        },
+        {
+          "agency": "고용노동부",
+          "count": 19
+        },
+        {
+          "agency": "국토교통부",
+          "count": 11
+        },
+        {
+          "agency": "산림청",
+          "count": 10
+        }
+      ],
+      "guidance": "상위법 위임 범위 일탈 여부, 조례로의 재위임 가부, '정하는 바에 따라' 포괄 위임(위-3)과 단순 수임·참조 조문(범-4)은 감사 불일치가 잦다. 범-4(신규 위임만 추출)와 위-3(포괄 행위 위임은 절차·서식)을 유지하되, 조례·고시 위임 가능 여부의 법리 경계는 EXPC 해석을 기준점으로 둔다."
+    },
+    {
+      "code": "B5_NOTICE_PUBLICATION_OPINION",
+      "name": "공고·고시·통지 및 딸린 의견수렴·심의 절차 경계",
+      "criteria_refs": [
+        "의-5",
+        "의-6",
+        "의-9",
+        "해-2"
+      ],
+      "target_schemas": [
+        "apply_duty"
+      ],
+      "corpus_matched_total": 387,
+      "corpus_expc_count": 187,
+      "corpus_cgm_count": 200,
+      "selected_count": 16,
+      "selected_expc_count": 12,
+      "selected_cgm_count": 4,
+      "top_statutes": [
+        {
+          "law_name": "행정절차법",
+          "count": 22
+        },
+        {
+          "law_name": "국토의 계획 및 이용에 관한 법률",
+          "count": 22
+        },
+        {
+          "law_name": "도시개발법",
+          "count": 18
+        },
+        {
+          "law_name": "국토의 계획 및 이용에 관한 법률 시행령",
+          "count": 13
+        },
+        {
+          "law_name": "산지관리법",
+          "count": 12
+        }
+      ],
+      "top_agencies": [
+        {
+          "agency": "법제처",
+          "count": 190
+        },
+        {
+          "agency": "국토교통부",
+          "count": 59
+        },
+        {
+          "agency": "고용노동부",
+          "count": 40
+        },
+        {
+          "agency": "행정안전부",
+          "count": 40
+        }
+      ],
+      "guidance": "공고·고시·통보는 kind=통지(의-5), 공고에 딸린 의견수렴·열람은 단일 항목 통합(의-9)이 원칙이다. 기관 간 사전협의·위원회 심의의 필수성(생략 가능 여부)과 주민 의견청취 대상 범위는 공식 유권해석을 통해 target(기관→국민 vs 기관 간)과 필수 요건을 검증한다."
+    },
+    {
+      "code": "B6_ANALOG_WRITTEN_ELECTRONIC",
+      "name": "아날로그 서면·원본·날인·게시 vs 전자문서 대체 경계",
+      "criteria_refs": [
+        "아-범1",
+        "아-1",
+        "아-2",
+        "해-4"
+      ],
+      "target_schemas": [
+        "analog_reg_ai_replace",
+        "shared_docs"
+      ],
+      "corpus_matched_total": 93,
+      "corpus_expc_count": 34,
+      "corpus_cgm_count": 59,
+      "selected_count": 16,
+      "selected_expc_count": 12,
+      "selected_cgm_count": 4,
+      "top_statutes": [
+        {
+          "law_name": "근로기준법",
+          "count": 8
+        },
+        {
+          "law_name": "인감증명법 시행령",
+          "count": 5
+        },
+        {
+          "law_name": "행정사법",
+          "count": 4
+        },
+        {
+          "law_name": "도시개발법 시행령",
+          "count": 4
+        },
+        {
+          "law_name": "도시 및 주거환경정비법",
+          "count": 3
+        }
+      ],
+      "top_agencies": [
+        {
+          "agency": "법제처",
+          "count": 34
+        },
+        {
+          "agency": "국토교통부",
+          "count": 14
+        },
+        {
+          "agency": "고용노동부",
+          "count": 12
+        },
+        {
+          "agency": "지식재산처",
+          "count": 5
+        }
+      ],
+      "guidance": "서면 교부·제출·보관·게시 의무가 전자문서·전자서명·온라인 공시로 대체 가능한지 여부는 아날로그 규제 태깅(아-범1·digital_status)의 핵심 경계다. 법령 문언에 전자문서 허용이 명시되지 않았더라도 유권해석이 전자적 대체 가능/불가를 밝힌 경우 digital_status 판정 근거로 기록한다."
+    },
+    {
+      "code": "B7_ANALOG_INPERSON_RESIDENT",
+      "name": "대면·출석·방문·현장검사·인력상주·겸직금지 경계",
+      "criteria_refs": [
+        "아-1",
+        "아-2",
+        "해-4"
+      ],
+      "target_schemas": [
+        "analog_reg_ai_replace"
+      ],
+      "corpus_matched_total": 547,
+      "corpus_expc_count": 55,
+      "corpus_cgm_count": 492,
+      "selected_count": 16,
+      "selected_expc_count": 12,
+      "selected_cgm_count": 4,
+      "top_statutes": [
+        {
+          "law_name": "산업안전보건법",
+          "count": 133
+        },
+        {
+          "law_name": "산업안전보건법 시행령",
+          "count": 54
+        },
+        {
+          "law_name": "화재의 예방 및 안전관리에 관한 법률",
+          "count": 17
+        },
+        {
+          "law_name": "건설기술 진흥법",
+          "count": 14
+        },
+        {
+          "law_name": "기업활동 규제완화에 관한 특별조치법",
+          "count": 13
+        }
+      ],
+      "top_agencies": [
+        {
+          "agency": "고용노동부",
+          "count": 290
+        },
+        {
+          "agency": "법제처",
+          "count": 55
+        },
+        {
+          "agency": "기후에너지환경부",
+          "count": 52
+        },
+        {
+          "agency": "국토교통부",
+          "count": 37
+        }
+      ],
+      "guidance": "상주·전담·겸직금지·대면출석·현장점검은 AI·원격 전환(Phase 2~3) 시 안전·권리 침해 판단(아-2)이 갈리는 최다 혼선 영역이다. 유권해석이 원격·겸임 예외를 인정했는지 또는 물리적 상주·대면 직접수행을 엄격 요구했는지 확인해 ai_replaceability 등급을 교정한다."
+    },
+    {
+      "code": "B8_BENEFIT_RECIPIENT_OVERLAP",
+      "name": "혜택·보조금·감면 수령 주체·중복지원·주기 경계",
+      "criteria_refs": [
+        "혜-2",
+        "혜-4",
+        "받-1",
+        "받-4",
+        "받-5",
+        "받-7",
+        "받-8",
+        "해-2"
+      ],
+      "target_schemas": [
+        "g24.benefit",
+        "g24.cond.recipient",
+        "g24.cond.groups"
+      ],
+      "corpus_matched_total": 814,
+      "corpus_expc_count": 240,
+      "corpus_cgm_count": 574,
+      "selected_count": 16,
+      "selected_expc_count": 12,
+      "selected_cgm_count": 4,
+      "top_statutes": [
+        {
+          "law_name": "근로기준법",
+          "count": 79
+        },
+        {
+          "law_name": "지방세법",
+          "count": 57
+        },
+        {
+          "law_name": "고용보험법",
+          "count": 47
+        },
+        {
+          "law_name": "사회복지사업법",
+          "count": 21
+        },
+        {
+          "law_name": "지방세특례제한법",
+          "count": 21
+        }
+      ],
+      "top_agencies": [
+        {
+          "agency": "고용노동부",
+          "count": 281
+        },
+        {
+          "agency": "법제처",
+          "count": 240
+        },
+        {
+          "agency": "행정안전부",
+          "count": 135
+        },
+        {
+          "agency": "국토교통부",
+          "count": 43
+        }
+      ],
+      "guidance": "지원금·수당·감면의 실제 수혜 주체(본인 vs 가구 전체 vs 사업체 vs 단체·기관)와 중복 수급·차감 주기(USE vs MONTH vs OTHER_CYCLE)는 정부24 카드 요약만으로는 모호한 경우가 많다. 근거 법령의 유권해석을 통해 받-1~9 및 혜-2~6 판정 기준을 보강한다."
+    }
+  ]
+}

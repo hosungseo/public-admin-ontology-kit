@@ -1,0 +1,187 @@
+{
+  "name": "public_ux_writing_v2",
+  "schema_id": "public-ux-writing",
+  "version": "2.4",
+  "supersedes": "public-ux-writing@1.0",
+  "owner": "개인 실험 (행정정음 공공 UX 라이팅 정식 스키마)",
+  "title": "행정정음 공공 UX 라이팅 6대 기준 자동 검수 및 국민친화 대안 문구 추천 (v2.4)",
+  "scope": {
+    "sources": [
+      "form",
+      "web_notice",
+      "admrul"
+    ],
+    "asof": "2026-12-19"
+  },
+  "instructions": "행정안전부 「행정정음」 3대 원칙(존중·공감 / 명확한 설명 / 완결된 행동 안내)과 6대 전환 기준(C1_ONE_SIDED_CMD, C2_WARNING_FIRST, C3_COERCED_PLEDGE, C4_RESULT_ONLY_NO_NEXT, C5_HARD_MOMENT_NO_EMPATHY, C6_JARGON_CODE_TYPO)에 따라 법령 별지서식·웹 민원안내문에서 실제로 국민 친화적이지 않은 표현만 확정하고 구체적인 국민 친화 대체문구(suggested_rewrite)를 작성한다. [절대 규칙] 1) 원문 구절을 한 글자도 바꾸지 않고 q_problem_span과 q에 복사한다. 2) 원문의 법정 의무('~하여야 함/해야 함')는 반드시 '~해 주세요' 또는 '~하셔야 합니다'로 바꾸고, 절대 '~하실 수 있습니다/하시면 됩니다' 같은 임의 표현으로 약화하지 마라(G_MODAL_LOCK). 3) 수신처 '○○장 귀하', 정중한 소유격 '귀하의 신청에 대하여 ... 알려드립니다', 법령 요건 목록('85㎡ 이하일 것'), 법령 고유명사 속 '처벌', 보호 문구('압류금지', '불이익 없음'), 뒷면 처리절차 도표('경유기관'/'송부'), 서명·유의사항 이후 구간 및 일상 '신고증 반납', 웹 민원안내문 '[근거법령]'·'[접수-처리]' 라벨, 연료 '경유'·정상 용량 '킬로바이트', 조건부 강제집행 예고('제기하지 않거나'), 복합 요청서('요청서'), 일상 민원·연금 청산 서식('재발급'/'취소'/'신상신고'/'청산'/'지급정지'/'법인')은 정상 표현이므로 절대 지적하지 말고 {\"items\": []}를 반환한다.",
+  "fields": {
+    "criterion": {
+      "type": "enum",
+      "enum": [
+        "C1_ONE_SIDED_CMD",
+        "C2_WARNING_FIRST",
+        "C3_COERCED_PLEDGE",
+        "C4_RESULT_ONLY_NO_NEXT",
+        "C5_HARD_MOMENT_NO_EMPATHY",
+        "C6_JARGON_CODE_TYPO"
+      ],
+      "required": true,
+      "desc": "행정정음 6대 기준 코드 (C1 명령·일방통보 / C2 경고 앞배치 / C3 강제서약·면책 / C4 결과만 통보·다음행동 누락 / C5 힘든 순간 공감·지원연계 부재 / C6 공급자 한자어·폐지사이트·약호·오타)"
+    },
+    "principle": {
+      "type": "enum",
+      "enum": [
+        "존중·공감",
+        "명확한 설명",
+        "완결된 행동 안내"
+      ],
+      "required": true,
+      "desc": "행정정음 3대 원칙 (C1·C2·C3·C5=존중·공감, C4=완결된 행동 안내, C6=명확한 설명)"
+    },
+    "problem_type": {
+      "type": "string",
+      "required": true,
+      "from_source": false,
+      "desc": "짧은 문제 유형명 (예: 명령체 지시, 과태료 앞배치, 일방 강제서약, 불복안내 누락, 유족 공감부재, 공급자 한자어)"
+    },
+    "q_problem_span": {
+      "type": "string",
+      "required": true,
+      "desc": "문제가 되는 원문 구절(C4·C5 문서 수준 누락은 차가운 통보 문장 또는 서식명·사무명)을 원문에서 한 글자도 바꾸지 않고 복사(2~180자)"
+    },
+    "reason": {
+      "type": "string",
+      "required": true,
+      "from_source": false,
+      "desc": "국민 관점에서 개선이 필요한 이유(1문장)"
+    },
+    "suggested_rewrite": {
+      "type": "string",
+      "required": true,
+      "from_source": false,
+      "desc": "법적 요건·의무를 왜곡하지 않고(G_MODAL_LOCK 준수) 정중하고 쉽게 고친 「행정정음」 대체문구(C4·C5는 추가할 불복·보완 또는 위로·상담 연계 문구)"
+    },
+    "basis_law": {
+      "type": "string",
+      "required": false,
+      "desc": "서식·안내문의 근거 법령명(원문에 명시된 경우)"
+    },
+    "basis_article": {
+      "type": "string",
+      "required": false,
+      "desc": "근거 조문번호(원문에 명시된 경우, 예: 제44조)"
+    }
+  },
+  "evidence": {
+    "field": "q",
+    "required": true,
+    "rule": "q_problem_span을 그대로 포함하는 원문 문장·구절(2~240자, 줄임표 금지)",
+    "min_len": 2
+  },
+  "slot_key": {
+    "mode": "sentence_code",
+    "field": "criterion"
+  },
+  "guards": {
+    "spec_version": "2.0",
+    "min_quote_chars": 2,
+    "max_quote_chars": 240,
+    "required_subquotes": [
+      {
+        "field": "q_problem_span",
+        "required": true,
+        "must_be_in_q": true,
+        "min_chars": 2,
+        "max_chars": 180
+      }
+    ],
+    "forbid_section_headers": [
+      "[서식번호]",
+      "[결재란]",
+      "[기관코드]",
+      "[근거법령]",
+      "[접수-처리]"
+    ],
+    "max_items_per_unit": 4,
+    "label_polarity_rules": [
+      {
+        "label_field": "principle",
+        "label": "존중·공감",
+        "target_field": "criterion",
+        "require_regex": "^(C1_ONE_SIDED_CMD|C2_WARNING_FIRST|C3_COERCED_PLEDGE|C5_HARD_MOMENT_NO_EMPATHY)$",
+        "code": "ux2_principle_criterion_mismatch",
+        "detail": "'존중·공감' 원칙은 C1·C2·C3·C5 기준과만 짝지어야 함"
+      },
+      {
+        "label_field": "principle",
+        "label": "명확한 설명",
+        "target_field": "criterion",
+        "require_regex": "^C6_JARGON_CODE_TYPO$",
+        "code": "ux2_principle_criterion_mismatch",
+        "detail": "'명확한 설명' 원칙은 C6_JARGON_CODE_TYPO 기준과만 짝지어야 함"
+      },
+      {
+        "label_field": "principle",
+        "label": "완결된 행동 안내",
+        "target_field": "criterion",
+        "require_regex": "^C4_RESULT_ONLY_NO_NEXT$",
+        "code": "ux2_principle_criterion_mismatch",
+        "detail": "'완결된 행동 안내' 원칙은 C4_RESULT_ONLY_NO_NEXT 기준과만 짝지어야 함"
+      }
+    ],
+    "modal_preservation_rules": [
+      {
+        "source_field": "q_problem_span",
+        "target_field": "suggested_rewrite",
+        "when": {
+          "criterion": "C1_ONE_SIDED_CMD"
+        },
+        "source_regex": "(?:하여야|해야)\\s*(?:함|합니다|한다)",
+        "forbid_target_regex": "(?:하실|할)\\s*수\\s*있습니다|하시면\\s*됩니다",
+        "allow_target_regex": "해\\s*주세요|해\\s*주시기\\s*바랍니다|하셔야\\s*합니다|해야\\s*합니다|하여야\\s*합니다|제출해\\s*주세요|신고해\\s*주세요|신청해\\s*주세요|등록해\\s*주세요|지켜\\s*주시기",
+        "code": "modal_obligation_downgrade",
+        "detail": "원문 법정 의무('~하여야 함/해야 함')를 임의 표현('~하실 수 있습니다/하시면 됩니다')으로 약화함 (G_MODAL_LOCK)"
+      }
+    ],
+    "graph_mapping": {
+      "enabled": true,
+      "law_name_fields": [
+        "basis_law"
+      ],
+      "article_fields": [
+        "basis_article"
+      ],
+      "extract_from_text_fields": [
+        "q"
+      ],
+      "relation": "UX_ISSUE_ON_STATUTE",
+      "node_kind": "ux_writing_issue",
+      "label_field": "criterion"
+    }
+  },
+  "models": {
+    "first": "upstage:solar-mini-4-5",
+    "escalate": "og:deepseek/deepseek-v4.1-flash-eco"
+  },
+  "routing": {
+    "first": "upstage:solar-mini-4-5",
+    "escalate": "og:deepseek/deepseek-v4.1-flash-eco",
+    "retry_low_jev": false,
+    "budget_usd": 5.0
+  },
+  "judge": {
+    "question": "원문과 추출 JSON을 「행정정음」 6대 기준으로 비교하라. q_problem_span이 원문에 실재하고 6대 기준에 진정으로 해당하며 suggested_rewrite가 법적 의무·요건을 왜곡하지 않고 국민 친화적으로 개선했으면 1, 아니면 0.",
+    "threshold": 0.7
+  },
+  "benchmark": {
+    "recommended_model": "upstage:solar-mini-4-5",
+    "unseen_sample": "기출 400행 제외 비노출 100행 (법령 별지서식 50 + 웹 민원안내문 50, 양호·오탐유인 50 포함)",
+    "true_harmful_rate": 0.0294,
+    "true_harmful_fraction": "1/34",
+    "clean_specificity": 1.0,
+    "cost_per_1000_krw_list": 170.5,
+    "cost_per_1000_krw_promo": 21.6,
+    "avg_latency_sec": 0.61,
+    "gate_status": "PASS (H <= 5%)"
+  }
+}
