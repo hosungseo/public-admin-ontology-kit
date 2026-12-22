@@ -6,7 +6,7 @@ import unittest
 from rulecheck import report_preview
 from rulecheck.check import Rule
 from rulecheck.law import Law, dated, parse_page
-from rulecheck.preview import Preview, changed, figures, mask, next_month_end, next_year, order, overlap, ro, show
+from rulecheck.preview import Preview, changed, figures, mask, next_month_end, next_year, on_day, order, overlap, ro, show
 from rulecheck.tests.test_check import law_text
 from rulecheck.units import split_articles
 
@@ -188,6 +188,46 @@ class T(unittest.TestCase):
             h = (d / '시행전확인.html').read_text(encoding='utf-8')
             self.assertIn('입법예고', h)
             self.assertNotIn('<b>「신고법」 제6조', h)
+
+
+class Twins(unittest.TestCase):
+    """Two acts that take effect on one day: each place is shown with the act that changes it."""
+
+    class Law(Fake):
+        SUPP = {'2': ('100', '제1조(시행일) 이 법은 2027년 3월 1일부터 시행한다.'), '5': ('105', '제1조(시행일) 이 법은 공포한 날부터 시행한다. 다만, 제7조의 개정규정은 2027년 3월 1일부터 시행한다.')}
+
+        def __init__(self, **k):
+            b = A.replace('7일 안에 접수증을 내주어야 한다.', '10일 안에 접수증을 내주어야 한다. <개정 2026. 9. 1.>')
+            c = b.replace('임기는 두 해로 한다.', '임기는 세 해로 한다. <개정 2026. 11. 1.>')
+            super().__init__(texts={'1': A, '2': b, '5': c}, **k)
+
+        def call(self, name, **a):
+            if name == 'compare_law_versions' and a.get('law_name') == '신고법' and 'date' not in a:
+                return {'법령명': '신고법', '사이에_시행된_개정': [{'ef_yd': '20270301', '공포일자': p, 'mst': m, '공포번호': n, '제개정구분': '일부개정'} for p, m, n in (('20260901', '2', '100'), ('20261101', '5', '105'), ('20261101', '5', '105'))]}
+            return {}
+
+        def page(self, p, immutable=False):
+            m = '5' if 'lsiSeq=5&' in p else '2'
+            n, s = self.SUPP[m]
+            return f'<input id="lsNm" value="신고법" /> 부칙 영역 <p>부 칙 &lt;법률 제{n}호, 2026. 9. 1.&gt;</p><p>{s}</p>'
+
+    def test_each_place_names_its_own_act(self):
+        fs = Preview(self.Law()).check(Rule('내규', split_articles('제1조(목적) 「신고법」 제5조제2항에 따른다.\n제2조(위원) 「신고법」 제7조에 따른다.')[0], date='20240101'))
+        self.assertEqual([(f['law_at'], f['pub'], 'lsiSeq=2&' in f['url']) for f in fs], [('제5조제2항', '20260901', True), ('제7조', '20261101', False)])
+
+    def test_which_day(self):
+        c = '제1조(시행일) 이 영은 공포한 날부터 시행한다. 다만, 다음 각 호의 개정규정은 해당 호에서 정하는 날부터 시행한다.\n1. 제9조, 부칙 제3조의 개정규정: 2026년 8월 1일\n2. 제5조제2항, 제50조의3의 개정규정: 2027년 1월 1일'
+        self.assertEqual([on_day(c, '20270101', x) for x in ('5', '50의3', '50', '9', '3')], [True, True, False, False, False])
+        c = '제1조(시행일) 이 영은 2027년 1월 1일부터 시행한다. 다만, 제9조의 개정규정은 공포한 날부터, 제8조제2항의 개정규정은 2026년 8월 1일부터 시행한다.'
+        self.assertEqual([on_day(c, '20270101', x) for x in ('5', '9', '8')], [True, False, True])
+        self.assertIsNone(on_day('제1조(시행일) 이 법은 공포 후 1년이 경과한 날부터 시행한다.', '20270101', '5'))
+
+    def test_a_supplementary_article_of_the_same_number_is_not_the_place(self):
+        docs = {'2': '제9조 중 “가”를 “나”로 한다.\n부 칙\n제2조(적용례) 제9조의 개정규정은 이 법 시행 이후부터 적용한다.', '5': '부 칙\n제3조(다른 법률의 개정) 신고법 일부를 다음과 같이 개정한다.\n제2조제3호를 삭제한다.'}
+        p = Preview(Fake())
+        p.law.page = lambda u, immutable=False: '【제정·개정문】\n' + docs['5' if 'lsiSeq=5&' in u else '2'].replace('\n', '<br>')
+        f = lambda m, t: [p.names(dict(mst=m, ef='20270301', type=t), x) for x in ('2', '9')]
+        self.assertEqual((f('2', '일부개정'), f('5', '타법개정')), ([False, True], [True, False]))
 
 
 if __name__ == '__main__':

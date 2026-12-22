@@ -11,7 +11,7 @@ from collections import Counter
 
 from .check import ORGS, WHOLE, Checker, _alt, _has, _url, cut, josa, ymd
 from .cite import cites, sentence
-from .law import LawError, norm
+from .law import ARTREF, LawError, clean, norm
 from .units import art_key, body_of, squash, strip_tags, unit_label, units
 
 SURE = {1: '번호·이름이 달라짐', 2: '내규에 적힌 말이 바뀜', 3: '가리킨 글이 바뀜', 4: '따로 둠: 가리킨 글의 이름·번호만 바뀜'}
@@ -66,6 +66,23 @@ def unit_text(art, k):
         return None
     x = k if k in u else _alt(u, k)
     return u[x] if x in u else body_of(u[WHOLE])
+
+
+def on_day(clause, ef, jo):
+    """Does this 시행일 article bring the 조 into force on that day? None = the wording does not tell."""
+    days = lambda t: {'%s%02d%02d' % (y, int(m), int(d)) for y, m, d in re.findall(r'(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일', t)}
+    head, _, rest = re.sub(r'부칙\s*제\s*\d+\s*조', '', clause).partition('다만')
+    lead, *items = re.split(r'\n\s*\d+\.\s*(?=\S)', rest)
+    whole = False
+    for t in items or [lead]:
+        for m in re.finditer(ARTREF + r'(\s*제\s*\d+\s*[항호])?', t):
+            if art_key(m.group(1), m.group(2)) == jo:
+                if ef in (days(t) or days(lead)):
+                    return True
+                whole = whole or not m.group(3)
+    if ef in days(head):
+        return not whole
+    return False if days(head) or '공포한 날' in head else None
 
 
 def words(t):
@@ -186,6 +203,7 @@ class Preview:
         self.unread, self.unresolved = {}, {}
         self.part = {}  # places where the page shows a later part in advance, so that before and after look the same
         self._up, self._gone, self._org = {}, {}, None
+        self._twins = {}  # (law, day) -> the acts that take effect on that day, oldest first
         self._day = {}
 
     # --- what is coming ------------------------------------------------------
@@ -194,12 +212,39 @@ class Preview:
         if name not in self._up:
             r = {}
             for w in self.law.coming(name):
+                if w['ef'] <= self.until and w['mst'] not in [x['mst'] for x in self._twins.setdefault((name, w['ef']), [])]:
+                    self._twins[name, w['ef']].append(w)
                 if w['ef'] <= self.until and (w['ef'] not in r or r[w['ef']]['pub'] <= w['pub']):  # one day, two acts: the later one holds both
                     r[w['ef']] = w
             if name in self.law.cut_lists:
                 self.stats['시행 예정 목록이 잘린 법령'] += 1
             self._up[name] = [r[k] for k in sorted(r)]
         return self._up[name]
+
+    def behind(self, law, w, jo):
+        """The acts that change this 조 on w['ef'], oldest first. `w` stands for the whole day, and several acts may start on it."""
+        ts = sorted(self._twins.get((law, w['ef']), []), key=lambda x: (x['pub'], int(x['mst'])))
+        if len(ts) < 2:
+            return [w]
+        a = self.law.text(w).get(jo) or {}
+        text = a.get('page') or a.get('text', '')
+        mark = lambda x: not text or f'{x["pub"][:4]}. {int(x["pub"][4:6])}. {int(x["pub"][6:])}.' in text
+        c = []
+        for x in ts:
+            m = re.search(r'제\s*1\s*조\s*\(시행일\)[^\n]*(?:\n\s*\d+\.[^\n]*)*|이\s*(?:법|영|규칙)은[^\n]*시행한다[^\n]*(?:\n\s*\d+\.[^\n]*)*', self.supp_text(x))
+            if mark(x) and on_day(m.group(0) if m else '', w['ef'], jo) is not False:
+                c.append(x)
+        if len({x['pub'] for x in c}) < len(c):  # promulgated on one day: only the amending sentences tell them apart
+            c = [x for x in c if self.names(x, jo)] or c
+        return c or [w]
+
+    def names(self, ver, jo):
+        """Is this 조 named in the act's amending sentences, outside the wording they quote?"""
+        t = clean(self.law.page(f'lsRvsDocInfoR.do?lsiSeq={ver["mst"]}&efYd={ver["ef"]}', immutable=True)).split('【제정·개정문】')[-1]
+        if ver.get('type') != '타법개정':  # an amendment made by another act sits in that act's 부칙
+            t = re.split(r'\n\s*부\s*칙', t)[0]
+        t = re.sub(r'“[^”]*”|"[^"]*"|「[^」]*」', ' ', t)
+        return any(jo in [art_key(*x) for x in re.findall(ARTREF, l)] for l in t.split('\n') if not re.match(r'\s*' + ARTREF + r'\s*\(', l) and re.match(r'\s*(?:제\s*\d+\s*조|(?:법률|대통령령|총리령|[가-힣]+령)\s*제)', l) and re.search(r'다\.?\s*$', l))
 
     def before(self, law, w):
         """The text the act behind `w` really amended.
@@ -255,16 +300,21 @@ class Preview:
             self._gone[name] = min(h, key=lambda x: x['ef_yd']) if h else None
         return self._gone[name]
 
-    def supp(self, ver, jo):
-        """(name of the act that caused the amendment, 부칙 articles on this 조 that may delay or soften it)"""
+    def supp_text(self, ver):
+        """The 부칙 of the act behind this version."""
         s = self.law.page(f'lsInfoR.do?lsiSeq={ver["mst"]}&efYd={ver["ef"]}', immutable=True)
         t = re.sub(r'[ \t\r\xa0]+', ' ', html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<br\s*/?>|</p>|</div>', '\n', s[max(s.find('부칙 영역'), 0):]))))
         b = [x for x in re.split(r'부\s*칙\s*(?=<)', t) if re.match(r'<[^>]*제\s*0*' + re.escape(ver['no'].lstrip('0') or '-') + r'호', x)]
+        return b[-1] if b else ''
+
+    def supp(self, ver, jo):
+        """(name of the act that caused the amendment, 부칙 articles on this 조 that may delay or soften it)"""
+        b = self.supp_text(ver)
         if not b:
             return '', []
-        why = re.match(r'<[^>]*>\s*[(（]([^)）]+)[)）]', b[-1])
+        why = re.match(r'<[^>]*>\s*[(（]([^)）]+)[)）]', b)
         out = []
-        for m in re.finditer(r'제\s*\d+\s*조(?:\s*의\s*\d+)?\s*\(([^)]*(?:적용례|경과조치|특례|시행일)[^)]*)\)([^\n]*(?:\n(?!\s*제\s*\d+\s*조(?:\s*의\s*\d+)?\s*\()[^\n]*)*)', b[-1]):
+        for m in re.finditer(r'제\s*\d+\s*조(?:\s*의\s*\d+)?\s*\(([^)]*(?:적용례|경과조치|특례|시행일)[^)]*)\)([^\n]*(?:\n(?!\s*제\s*\d+\s*조(?:\s*의\s*\d+)?\s*\()[^\n]*)*)', b):
             if jo in [art_key(*x) for x in re.findall(r'제\s*(\d+)\s*조(?:\s*의\s*(\d+))?', m.group(2))]:
                 out.append(cut(re.sub(r'\s+', ' ', m.group(0)), 200))
         return (why.group(1).strip() if why else ''), out[:3]
@@ -379,15 +429,19 @@ class Preview:
                 continue
             f = Step(self.law, law, prev, w)._cite(_Now(rule, prev['ef']), c)
             kind = KIND.get(f.kind) if f else None
+            acts = self.behind(law, w, c.jo)
+            day, w = w, acts[-1]  # from here on `w` only says which act to show
             by, sup = self.supp(w, c.jo)
             ex = dict(by=by, supp=sup, how=c.how)
             say = (f' 「{by}」에 따른 개정입니다.' if by and squash(by) != squash(law) else '') + (' 부칙에 이 조문의 시행일·적용례·경과조치가 있습니다.' if sup else '') + (' 내규에 약칭 풀이가 없어 제1조에 적힌 법령으로 보았습니다.' if c.how == '추정' else '') + (' 나중에 공포된 다른 개정이 먼저 시행되어, 왼쪽 글이 오늘 글과 다를 수 있습니다.' if squash(old) != squash(t0) else '')
+            if len(acts) > 1:
+                say += f' 같은 날 시행되는 개정 {len(acts)}개가 함께 고칩니다: ' + ', '.join(f'{ymd(x["pub"])} 공포 제{x["no"].lstrip("0")}호' for x in acts) + '.'
             if kind == '삭제' or new is None and kind != '이동':
                 out.append(self._row(rule, c.art, '삭제', 1, law, at, w, f'{josa(at, "이", "가")} 삭제될 예정입니다.' + say, cut(old, 420), cut(plain(b['text']), 200) if b and b['deleted'] else f'(시행 뒤에는 {josa(at, "이", "가")} 없음)', q, **ex))
                 break
             if kind == '이동':
                 x = f' 그때 {josa(at, "은", "는")} 다른 내용이 됩니다.' if new is not None else ''
-                out.append(self._row(rule, c.art, '이동', 1, law, at, w, f'{at}의 내용이 {f.now}{ro(f.now)} 옮겨 갈 예정입니다.{x}' + say, cut(old, 420), self._there(w, f.now) or cut(f.law_quote, 420), q, now=f.now, **ex))
+                out.append(self._row(rule, c.art, '이동', 1, law, at, w, f'{at}의 내용이 {f.now}{ro(f.now)} 옮겨 갈 예정입니다.{x}' + say, cut(old, 420), self._there(day, f.now) or cut(f.law_quote, 420), q, now=f.now, **ex))
                 break
             if len(squash(new)) < 5:
                 out.append(self._row(rule, c.art, '삭제', 1, law, at, w, f'{at}의 글이 없어질 예정입니다.' + say, cut(old, 420), new, q, **ex))
