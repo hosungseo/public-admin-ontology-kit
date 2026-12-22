@@ -16,6 +16,7 @@ data/governance/expc_rubric_cases.jsonl
 *.egg-info/
 /점검결과*/
 /예시결과*/
+/미리보기*/
 /우리내규/
 build/
 dist/

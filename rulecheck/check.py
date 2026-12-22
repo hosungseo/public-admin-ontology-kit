@@ -82,7 +82,9 @@ class Checker:
         self.names = {}
         self.stats = Counter()
         self.unresolved = {}
+        self.unread = {}
         self.orgs = None
+        self.org_error = ''
 
     # --- names ------------------------------------------------------------
     def resolve(self, n):
@@ -141,6 +143,7 @@ class Checker:
                 if '멈춤' in str(e):
                     raise
                 self.stats['확인 못 한 인용'] += 1
+                self._failed(rule, e)
                 self._unres(rule, c.art, c.name, unit_label(c.jo, c.unit), str(e)[:80])
                 continue
             if f:
@@ -149,6 +152,10 @@ class Checker:
         for f in out:
             f.rule, f.org, f.rule_seq = rule.name, rule.org, rule.seq
         return _dedup(_merge_orgs(out))
+
+    def _failed(self, rule, e):
+        """Something could not be fetched: a place that does not show up this time is unread, not settled."""
+        self.unread.setdefault((rule.name, rule.seq), str(e)[:80])
 
     def _unres(self, rule, art, name, at, why):
         self.unresolved.setdefault((rule.name, name), dict(rule=rule.name, art=art, name=name, at=at, why=why))
@@ -167,6 +174,7 @@ class Checker:
             except LawError as e:
                 if '멈춤' in str(e):
                     raise
+                self._failed(rule, e)
                 self._unres(rule, art, n, '', str(e)[:80])
                 continue
             t = strip_tags(rule.arts[art]['text'])
@@ -194,6 +202,7 @@ class Checker:
             return None
         law = r['name']
         v = self.law.versions(law) or self.law.versions(c.name)
+        self._settle(law, v['cur'], c.jo)
         cur = self.law.text(v['cur'])
         self.stats['현행 법령과 맞춰 본 인용'] += 1
         rt = strip_tags(rule.arts[c.art]['text'])
@@ -225,12 +234,16 @@ class Checker:
         if not problem and not miss and (not ov or (ov['mst'], ov['ef']) == (v['cur']['mst'], v['cur']['ef'])):
             return self._title(c, a, cur, mk)
         try:
+            if ov:
+                self._settle(law, ov, c.jo)
             old = self.law.text(ov) if ov else {}
         except LawError:
             old, ov = {}, None
         o = old.get(c.jo)
         if o and (o['deleted'] or len(squash(body_of(o['text']))) < 5):
             o = None
+        if problem or miss:
+            self._settle_all(law, v['cur'])  # the content may have gone to any other 조
         bridging = self._bridge(v, D, c, cur) if ov else False
         lim = '보통' if bridging else '높음'
         was = f'이 문구가 들어온 때({ymd(D)})' if D else ''
@@ -255,6 +268,7 @@ class Checker:
             same_title = squash(o['title']) and squash(o['title']) == squash(a['title'])
             s = sim(body_of(o['text']), body_of(a['text']))
             if s < 0.5 and not same_title:
+                self._settle_all(law, v['cur'])
                 if self._fits_now(q, o, a):
                     self.stats['지금 조문 제목과 내규 문구가 맞음(알리지 않음)'] += 1
                     return self._title(c, a, cur, mk)
@@ -270,6 +284,11 @@ class Checker:
         uo = units(o['text']) if o else {}
         lab = '항' if c.unit[0] and not c.unit[1] else ('호' if not c.unit[2] else '목')
         ot = uo.get(c.unit) or uo.get(_alt(uo, c.unit) or ('?',))
+        if o and o.get('page') and ov['pub'] <= D:  # the rule may have been written for a part that was promulgated but not yet in force
+            up = units(o['page'])
+            pt = up.get(c.unit) or up.get(_alt(up, c.unit) or ('?',))
+            if pt and _meant(q, ot or '', pt):
+                ot, was = pt, f'{was}에 이미 공포되어 있던 글'
         if miss:
             if ot and len(squash(ot)) >= 12:
                 to, s2 = _best(ot, uc, c.unit)
@@ -300,6 +319,16 @@ class Checker:
                 if s < 0.3:
                     return mk('내용이 달라졌을 수 있음', f'{was}의 {josa(at, "과", "와")} 지금의 {josa(at, "은", "는")} 글이 많이 다릅니다.', '', cut(nt), group='판단', old=cut(ot, 600))
         return self._title(c, a, cur, mk)
+
+    def _settle(self, law, ver, jo):
+        """An act may take effect in parts, and its page prints the later parts from the first day: use that day's own text."""
+        if self.law.settle(law, ver, jo):
+            self.stats['나뉘어 시행되는 법이라 그날 글을 따로 받은 조문'] += 1
+
+    def _settle_all(self, law, ver):
+        for d in self.law.ahead_days(law, ver):
+            for jo in sorted(self.law.day_list(law, d) or ()):
+                self._settle(law, ver, jo)
 
     def _title(self, c, a, cur, mk):
         """The rule wrote a title beside the number, e.g. 제38조(인건비 기준); compare it with current titles."""
@@ -365,7 +394,8 @@ class Checker:
             try:
                 v = self.law.versions(r['basis'])
                 L = self.law.text(v['cur'])
-            except (LawError, TypeError):
+            except (LawError, TypeError) as e:
+                self.org_error = f'기관 이름표의 {r["basis"]}: {e}'[:80]
                 continue
             hit = []
             for n in r['new']:
@@ -381,6 +411,8 @@ class Checker:
     def _org_names(self, rule):
         if self.orgs is None:
             self._load_orgs()
+        if self.org_error:
+            self._failed(rule, self.org_error)
         out = []
         for art, a in rule.arts.items():
             t = strip_tags(a['text'])
@@ -466,6 +498,12 @@ def _dedup(fs):
 
 def _nonum(t):
     return re.sub(r'제\d+[조항호](?:의\d+)?', '', squash(t))
+
+
+def _meant(q, then, coming):
+    """The rule's sentence shares more words with the text that was about to take effect than with the text of that day."""
+    s, a, b = grams(_nonum(q)), grams(_nonum(then)), grams(_nonum(coming))
+    return len(s & (b - a)) > len(s & (a - b))
 
 
 def _nearer(after, now, to):

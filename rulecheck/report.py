@@ -11,7 +11,8 @@ from .units import unit_label
 NOTE = '담당 부서가 확인할 곳을 찾은 목록입니다. 내규가 잘못되었다는 뜻이 아닙니다.'
 UNOFFICIAL = '개인이 만든 실험 도구의 결과이며 공식 자료가 아닙니다. 고치기 전에 법제처 국가법령정보센터 원문을 확인해 주십시오.'
 LIMIT = '별표와 별지 서식은 보지 못합니다. 조번호를 적지 않은 문장, 훈령·예규·고시·조례 인용, 「」 없이 쓴 옛 법령 이름도 찾지 못합니다. 목록에 없다고 해서 맞다는 뜻은 아닙니다.'
-COLS = ['번호', '기관', '내규', '내규 조문', '구분', '종류', '확실한 정도', '법령', '법령 조문', '확인할 까닭', '지금 위치·이름', '내규 원문', '법령 원문', '법령 시행일', '기준일', '법제처 주소', '확인 결과(담당자)', '메모']
+COLS = ['번호', '기관', '내규', '내규 조문', '구분', '종류', '확실한 정도', '법령', '법령 조문', '확인할 까닭', '지금 위치·이름', '내규 원문', '법령 원문', '법령 시행일', '기준일', '법제처 주소', '확인 결과(담당자)', '메모', '식별값']
+PREV = ['지난 점검과 견줌', '지난 판단(참고)', '견준 까닭']
 
 
 def fresh(out):
@@ -39,15 +40,34 @@ def safe(v):
 def write_csv(p, fs, date):
     with open(p, 'x', encoding='utf-8-sig', newline='') as h:
         w = csv.writer(h)
-        w.writerow(COLS)
-        for r in rows(fs, date):
+        more = any('carry' in f for f in fs)
+        w.writerow(COLS + PREV if more else COLS)
+        for f, r in zip(fs, rows(fs, date)):
             r[5], r[6] = r[6], r[5]
-            w.writerow([safe(x) for x in r] + ['', ''])
+            c = f.get('carry') or {}
+            w.writerow([safe(x) for x in r + [c.get('done', ''), c.get('memo', ''), f.get('id', '')] + ([c['state'], c['last'], c['why']] if more else [])])
+
+
+def write_gone(p, gone):
+    """Earlier findings that did not come back, with what the owner had written."""
+    with open(p, 'x', encoding='utf-8-sig', newline='') as h:
+        w = csv.writer(h)
+        w.writerow(['지난 점검과 견줌', '까닭', '내규', '내규 조문', '종류', '법령', '법령 조문', '내규 원문', '확인 결과(담당자)', '메모', '식별값'])
+        for o in gone:
+            w.writerow([safe(x) for x in (o['state'], o['gone_why'], o['rule'], unit_label(o['art']), o['kind'], o['law'], o['law_at'], o['rule_quote'], o['done'], o['memo'], o['id'])])
 
 
 def order(fs):
     s = {'높음': 0, '보통': 1}
     return sorted(fs, key=lambda f: (f['group'] != '규칙', s.get(f['sure'], 2), f['org'], f['rule'], int(f['art'].split('의')[0].split('#')[0] or 0)))
+
+
+def carried(f):
+    c = f.get('carry')
+    if not c:
+        return ''
+    t = ' · '.join(x for x in (c['state'], c['why'], '이어받은 판단: ' + ' | '.join(x for x in (c['done'], c['memo']) if x) if c['done'] or c['memo'] else '', '지난 판단(참고만): ' + c['last'] if c['last'] else '') if x)
+    return f'<p class="prev">{html.escape(t)}</p>'
 
 
 def write_html(p, fs, date, meta, title='내규 정비 점검표'):
@@ -60,12 +80,16 @@ def write_html(p, fs, date, meta, title='내규 정비 점검표'):
         link = f'<a href="{e(f["url"])}" target="_blank" rel="noopener">법제처 원문</a>' if f['url'].startswith('https://www.law.go.kr/') else ''
         body.append(f'''<article data-k="{e(f['kind'])}" data-s="{e(f['sure'])}" data-r="{e(f['rule'])}">
 <header><span class="no">{i}</span><h3>{e(f['rule'])} {e(unit_label(f['art']))}</h3><span class="tag {cls}">{e(f['sure'])}</span><span class="kind">{e(f['kind'])}</span></header>
-<p class="why">{e(f['why'])}</p>
+<p class="why">{e(f['why'])}</p>{carried(f)}
 <div class="two"><section><h4>내규 원문</h4><blockquote>{e(f['rule_quote'])}</blockquote></section>
 <section><h4>{e(f['law'])} {e(f['law_at'])} <small>{e(ymd(f['law_date']))} 시행 {link}</small></h4><blockquote>{e(f['law_quote'])}</blockquote></section></div></article>''')
     un = meta.get('unresolved') or []
     bad = meta.get('bad') or []
     extra = ''
+    gone = meta.get('지난_점검에서_남은_것') or []
+    if gone:
+        extra += f'<h2>지난번에 있었으나 이번 목록에 없는 곳 {len(gone)}개</h2><p>「이번에 못 읽음」은 고쳐졌다는 뜻이 아닙니다. 적어 두신 판단은 다음 점검까지 이어집니다.</p><table><tr><th>견준 결과</th><th>내규</th><th>종류</th><th>까닭</th><th>지난 판단</th></tr>' + ''.join(
+            f'<tr><td>{e(o["state"])}</td><td>{e(o["rule"])} {e(unit_label(o["art"]))}</td><td>{e(o["kind"])}</td><td>{e(o["gone_why"])}</td><td>{e(" | ".join(x for x in (o["done"], o["memo"]) if x))}</td></tr>' for o in gone) + '</table>'
     if bad:
         extra += '<h2>읽지 못한 내규</h2><ul>' + ''.join(f'<li>{e(a)}: {e(b)}</li>' for a, b in bad) + '</ul>'
     if un:
@@ -82,7 +106,7 @@ main{{max-width:1120px;margin:0 auto;padding:28px 20px 80px}}h1{{font-size:28px;
 .sum{{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:0 0 8px}}.sum b{{font-size:22px;margin-right:6px}}.scope{{color:var(--sub);font-size:14px}}
 .bar{{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;z-index:1}}select,input{{font:inherit;font-size:15px;padding:6px 8px;border:1px solid #9aa4af;border-radius:4px;background:#fff;color:inherit;max-width:100%}}#n{{align-self:center;color:var(--sub);font-size:14px}}
 article{{border-bottom:1px solid var(--line);padding:18px 0}}article header{{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}}.no{{color:var(--sub);min-width:26px}}.kind{{color:var(--sub);font-size:14px}}
-.tag{{font-size:13px;padding:1px 8px;border-radius:3px;border:1px solid}}.hi{{color:#0b5a46}}.mid{{color:#7a4b00}}.ask{{color:#3d3f8f}}.why{{margin:6px 0 10px}}
+.tag{{font-size:13px;padding:1px 8px;border-radius:3px;border:1px solid}}.hi{{color:#0b5a46}}.mid{{color:#7a4b00}}.ask{{color:#3d3f8f}}.why{{margin:6px 0 10px}}.prev{{margin:0 0 10px;padding:4px 10px;border-left:3px solid #9aa4af;color:#3a424c}}
 .two{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}blockquote{{margin:0;padding:10px 12px;background:var(--soft);white-space:pre-line;font-size:15px}}table{{border-collapse:collapse;width:100%;font-size:14px}}td,th{{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}}a{{color:#0a4fa3}}
 @media(max-width:700px){{.two{{grid-template-columns:1fr}}h1{{font-size:24px}}select,input{{width:100%}}.bar{{position:static}}}}@media print{{.bar{{display:none}}article{{break-inside:avoid}}}}
 </style></head><body><main><h1>{e(title)}</h1><p class="base"><b>기준일 {e(ymd(date))}</b> 현재 시행 중인 법령과 맞춰 보았습니다.</p>

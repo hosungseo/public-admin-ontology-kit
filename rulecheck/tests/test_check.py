@@ -1,6 +1,6 @@
 import unittest
-from rulecheck.check import Checker, Rule, _nearer
-from rulecheck.law import moves
+from rulecheck.check import Checker, Rule, _meant, _nearer
+from rulecheck.law import Law, moves
 from rulecheck.units import split_articles, title_of, is_deleted
 
 
@@ -47,6 +47,14 @@ class Fake:
     def text(self, v):
         return OLD if v['mst'] == '1' else NEW
 
+    def settle(self, *a):
+        return False
+
+    def later_parts(self, *a):
+        return []
+
+    ahead_days = later_parts
+
     def future(self, n):
         return None, {}
 
@@ -58,7 +66,38 @@ def run(body, date='20220101'):
     return [(f.kind, f.law_at, f.now, f.sure) for f in ck.check(Rule('규정', a, date=date))]
 
 
+class Parts(Fake):
+    """The act in force today has a last part next July. Another act repeals 제5조 in March, and today's page shows that already."""
+    def __init__(self):
+        self._settled, self.kept = set(), {}
+
+    later_parts = Law.later_parts
+    ahead_days = Law.ahead_days
+    settle = Law.settle
+
+    def coming(self, n):
+        return [dict(ef='20270301', pub='20260901', mst='3', name='신고법'), dict(ef='20270701', pub='20250101', mst='2', name='신고법')]
+
+    def day_list(self, n, ef):
+        return {'5'} if ef == '20270301' else {'9'}
+
+    def call(self, name, **a):
+        return {'적용버전': {'mst': '2', 'ef_yd': '20250101'}, '조문_원문': {'본문': NEW['5']['text']}}
+
+    def text(self, v):
+        return self.kept.setdefault(v['mst'], dict(Fake.text(self, v), **({'5': dict(title='', text='제5조 삭제 <2025. 1. 1.>', deleted=True, moved=[])} if v['mst'] == '2' else {})))
+
+
 class T(unittest.TestCase):
+    def test_part_that_is_not_in_force_yet(self):
+        ck = Checker(Parts())
+        ck.orgs = []
+        r = lambda: Rule('규정', split_articles('제1조(목적) 이 규정은 「신고법」에 따른다.\n제2조(가) 「신고법」 제5조에 따른다.')[0], date='20220101')
+        self.assertEqual([f.kind for f in ck.check(r())], [])
+        ck.law.settle = lambda *a: False
+        ck.law.kept = {}
+        self.assertEqual([f.kind for f in ck.check(r())][:1], ['삭제된 조문'])
+
     def test_same_paragraph_is_quiet(self):
         self.assertEqual(run('제2조(가) 법 제5조제1항에 따른다.'), [])
 
@@ -109,6 +148,11 @@ class T(unittest.TestCase):
 
     def test_unrelated_lookup_answer_is_ignored(self):
         self.assertEqual(run('제2조(가) 「딴신고법」 제9조에 따른다.'), [])
+
+    def test_rule_written_for_a_part_about_to_take_effect(self):
+        then, coming = '보호책임자는 필요하면 처리 현황을 수시로 조사할 수 있다.', '보호책임자는 다음 각 호의 업무를 수행한다.'
+        self.assertTrue(_meant('법 제31조제3항에 따른 보호책임자의 업무에 준하여 다음 각 호의 업무를 수행한다.', then, coming))
+        self.assertFalse(_meant('법 제31조제3항에 따라 처리 현황을 수시로 조사할 수 있다.', then, coming))
 
     def test_nearer(self):
         now, to = '타당성재조사를 실시하지 아니할 수 있다.', '국회가 의결로 요구하는 사업의 결과를 보고한다.'

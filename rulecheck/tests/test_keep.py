@@ -3,11 +3,14 @@ import io
 import pathlib
 import tempfile
 import unittest
+from unittest import mock
 
+from rulecheck import __main__ as cli
 from rulecheck import report
 from rulecheck.__main__ import main
 from rulecheck.check import Checker
 from rulecheck.judge import quoted
+from rulecheck.tests.test_carry import Fake
 
 RULE = '제1조(목적) 이 규정은 신고 업무의 처리에 필요한 사항을 정하는 것을 목적으로 하며, 모든 부서의 직원에게 똑같이 적용한다.\n제2조(기한) 신고는 받은 날부터 7일 안에 처리하고 그 결과를 알린다.\n부칙\n이 규정은 2025. 1. 1.부터 시행한다.'
 # (statute, number changed)
@@ -68,6 +71,35 @@ class T(unittest.TestCase):
             self.assertEqual(report.fresh(o), o)  # empty folder is reused
             (o / '확인할곳_메모.csv').write_text('x')
             self.assertEqual(report.fresh(o).name, '결과-2')
+
+
+class Screen(unittest.TestCase):
+    def go(self, files, *more):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            (d / '규정').mkdir()
+            for n, t in files.items():
+                (d / '규정' / n).write_text(t, encoding='utf-8')
+            with mock.patch.object(cli, 'Law', Fake), mock.patch.object(Checker, '_load_orgs', lambda s: setattr(s, 'orgs', [])), \
+                    contextlib.redirect_stdout(io.StringIO()) as o, contextlib.redirect_stderr(io.StringIO()) as e:
+                n = main([str(d / '규정'), '--out', str(d / '결과'), *more])
+            return n, o.getvalue() + e.getvalue(), (d / '결과').exists()
+
+    def test_nothing_to_read(self):
+        n, s, made = self.go({})
+        self.assertEqual((n, made), (1, False))
+        self.assertIn('폴더에 파일이 없습니다', s)
+        n, s, made = self.go({'규정.hwp': 'x'})
+        self.assertEqual((n, made), (1, False))
+        self.assertIn('hwpx로 저장', s)
+        self.assertIn('읽을 수 없는 형식', s)
+
+    def test_unknown_law_is_told_on_screen(self):
+        t = '제1조(목적) 이 규정은 「없는이름법」 제3조에 따른다.\n부칙\n이 규정은 2025. 6. 1.부터 시행한다.'
+        for more in ((), ('--preview',)):
+            n, s, _ = self.go({'규정.txt': t}, *more)
+            self.assertEqual(n, 0)
+            self.assertIn('점검하지 않은 법령 1개: 「없는이름법」', s)
 
 
 if __name__ == '__main__':

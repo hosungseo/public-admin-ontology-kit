@@ -14,6 +14,7 @@ import urllib.request
 from .units import art_key, is_deleted, squash, title_of
 
 BASE = 'https://www.law.go.kr'
+FAR = '20991231'  # every date already fixed by a promulgated act
 
 
 class LawError(RuntimeError):
@@ -45,7 +46,8 @@ class Law:
         self.lock, self.last = threading.Lock(), 0.0
         self.calls = 0
         self.fails = 0
-        self._ver, self._txt = {}, {}
+        self._ver, self._txt, self._soon = {}, {}, {}
+        self._settled, self.cut_lists = set(), set()
 
     # --- transport -------------------------------------------------------
     def _get(self, req):
@@ -164,6 +166,60 @@ class Law:
                 raise LawError(f'법령 본문을 읽지 못함: {ver["name"]}')
         return self._txt[k]
 
+    def coming(self, name):
+        """Versions promulgated by the reference date that take effect after it."""
+        if name not in self._soon:
+            o = self.call('compare_law_versions', law_name=name, from_date=self.date, to_date=FAR, no='1')
+            rows = (o.get('사이에_시행된_개정') or []) + [(o.get('끝_시점') or {}).get('시행본') or {}]
+            self._soon[name] = [dict(ef=v['ef_yd'], pub=v.get('공포일자', ''), mst=v['mst'], name=norm(o['법령명']), type=v.get('제개정구분', ''), no=v.get('공포번호', ''))
+                                for v in rows if v.get('mst') and v.get('공포일자', '') <= self.date < v['ef_yd']]
+            if o.get('사이에_시행된_개정_일부'):
+                self.cut_lists.add(name)
+        return self._soon[name]
+
+    def later_parts(self, name, ver):
+        """Days after ver['ef'] on which further parts of the same act take effect. The page of `ver` prints those parts already."""
+        v = self.versions(name)
+        return sorted({x['ef'] for x in (v['vers'] if v else []) + self.coming(name) if x['mst'] == ver['mst'] and x['ef'] > ver['ef']})
+
+    def ahead_days(self, name, ver):
+        """Days whose changes the page of `ver` may already print: up to the act's last part, other acts in between included."""
+        later = self.later_parts(name, ver)
+        if not later:
+            return []
+        return sorted({x['ef'] for x in self.versions(name)['vers'] + self.coming(name) if ver['ef'] < x['ef'] <= later[-1]})
+
+    def day_list(self, name, ef):
+        """The 조 that 법제처 lists as changed on that day, or None if it gives no table (some amendments made by another act)."""
+        d = self.call('compare_law_versions', law_name=name, date=ef).get('대비')
+        if not isinstance(d, dict) or not d:
+            return None
+        t = ' '.join([str(x.get('조문', '')) for x in d.get('변경조문') or []] + [json.dumps(v, ensure_ascii=False) for k, v in d.items() if '생략' in k or '번호만' in k])
+        return {art_key(*x) for x in re.findall(r'제\s*(\d+)\s*조(?:\s*의\s*(\d+))?', t)}
+
+    def settle(self, name, ver, jo):
+        """Put one 조 as it stands on ver['ef'] into the shared text of that version. True if it was asked for."""
+        k = (ver['mst'], ver['ef'], jo)
+        if k in self._settled:
+            return False
+        later = [self.day_list(name, d) for d in self.ahead_days(name, ver)]
+        if not any(js is None or jo in js for js in later):
+            return False
+        o = self.call('get_law_as_of_date', law_name=name, date=ver['ef'], no=jo)
+        self._settled.add(k)
+        w = o.get('적용버전') or {}
+        if (w.get('mst'), w.get('ef_yd')) != (ver['mst'], ver['ef']):
+            return False
+        t = self.text(ver)
+        if o.get('조문_원문'):
+            x = dated(o['조문_원문'])
+            p = t.get(jo) or {}
+            t[jo] = dict(title=title_of(x), text=x, deleted=is_deleted(x), moved=p.get('moved', []), page=p.get('text', ''))
+            return True
+        if o.get('결과') == '없음':
+            t.pop(jo, None)
+        return False
+
     def future(self, name):
         """Text of the latest promulgated but not yet effective version, if any."""
         o = self.call('get_law_as_of_date', law_name=name, date='20991231')
@@ -205,6 +261,24 @@ class Law:
         return parse_page(self.page(self.rule_page('InfoR', seq), immutable=True), whole=True)
 
 
+def circled(n):
+    return chr(0x2460 + n - 1) if 1 <= n <= 20 else chr(0x3251 + n - 21) if n <= 35 else f'<{n}>'
+
+
+def dated(o):
+    """Article JSON of the as-of-date lookup -> plain text laid out like the page text."""
+    out = [o.get('본문') or '']
+
+    def walk(x):
+        for a in ('항', '호', '목'):
+            for y in x.get(a) or []:
+                if y.get('내용'):
+                    out.append(re.sub(r'^\s*<(\d+)>', lambda m: circled(int(m.group(1))), y['내용']))  # <16> stands for ⑯
+                walk(y)
+    walk(o)
+    return re.sub(r'[ \t]+', ' ', '\n'.join(x.strip() for x in out if x.strip())).replace('"', '“')
+
+
 def clean(x):
     x = re.sub(r'<br\s*/?>|</p>|</tr>', '\n', x)
     x = html.unescape(re.sub(r'<[^>]+>', '', x))
@@ -218,13 +292,15 @@ def parse_page(s, whole=False):
     p = re.split(r'<a name="J(\d+)(?:-(\d+))?:(\d+)"[^>]*></a>', b)
     out = {}
     for i in range(1, len(p) - 3, 4):
-        k = art_key(p[i], p[i + 1] if p[i + 1] is not None else p[i + 2])
         m = re.search(r'<div class="lawcon">(.*?)</div>', p[i + 3], re.S)
         if not m:
             continue
         t = clean(m.group(1))
-        if not re.match(r'제\s*\d+\s*조', t):
+        h = re.match(r'제\s*(\d+)\s*조(?:\s*의\s*(\d+))?', t)
+        if not h:
             continue
+        # Trust the heading: 제13조의3 is anchored J13:3 or J13-3:0 on some pages and J13-0:3 on 행정규칙 pages.
+        k = art_key(*h.groups())
         # Notes such as "[종전 제5조의4는 제5조의5로 이동 <2025. 1. 1.>]" live inside the article text.
         a = dict(title=title_of(t), text=t, deleted=is_deleted(t), moved=moves(t))
         if k in out:
